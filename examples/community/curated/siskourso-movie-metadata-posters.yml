@@ -1,0 +1,119 @@
+
+######################################################
+#              SiskoUrso Movie Metadata              #
+######################################################
+
+metadata:
+
+  # 12 Rounds
+  12 Rounds:
+    year: 2009
+    url_poster: https://theposterdb.com/api/assets/24431
+  "12 Rounds 2: Reloaded":
+    year: 2013
+    url_poster: https://theposterdb.com/api/assets/24432
+  "12 Rounds 3: Lockdown":
+    year: 2015
+    url_poster: https://theposterdb.com/api/assets/24433
+
+  # 2001 Maniacs
+  2001 Maniacs:
+    year: 2005
+    url_poster: https://theposterdb.com/api/assets/173750
+  "2001 Maniacs: Field of Screams":
+    year: 2010
+    url_poster: https://theposterdb.com/api/assets/173751
+
+  # 28 Days/Weeks/Months
+  28 Days Later:
+    year: 2002
+    url_poster: https://theposterdb.com/api/assets/79741
+  28 Weeks Later:
+    year: 2007
+    url_poster: https://theposterdb.com/api/assets/79742
+
+  # 300
+  300:
+    year: 2007
+    url_poster: https://theposterdb.com/api/assets/138690
+  "300: Rise of an Empire":
+    year: 2014
+    url_poster: https://theposterdb.com/api/assets/138691
+
+  # 3 Men
+  3 Men and a Baby:
+    year: 1987
+    url_poster: https://theposterdb.com/api/assets/231580
+  3 Men and a Little Lady:
+    year: 1990
+    url_poster: https://theposterdb.com/api/assets/231581
+
+  # 30 Days of Night
+  30 Days of Night:
+    year: 2007
+    url_poster: https://theposterdb.com/api/assets/79832
+  "30 Days of Night: Dark Days":
+    year: 2010
+    url_poster: https://theposterdb.com/api/assets/79833
+
+  # 47 Meters Down
+  47 Meters Down:
+    year: 2017
+    url_poster: https://theposterdb.com/api/assets/21611
+  "47 Meters Down: Uncaged":
+    year: 2019
+    url_poster: https://theposterdb.com/api/assets/21612
+
+  # 48 Hrs
+  48 Hrs.:
+    year: 1982
+    url_poster: https://theposterdb.com/api/assets/20770
+  Another 48 Hrs.:
+    year: 1990
+    url_poster: https://theposterdb.com/api/assets/20771
+
+  # 8MM
+  8MM:
+    year: 1999
+    url_poster: https://theposterdb.com/api/assets/95670
+  8MM 2:
+    year: 2005
+    url_poster: https://theposterdb.com/api/assets/95671
+
+  # Ace Ventura
+  "Ace Ventura: Pet Detective":
+    year: 1994
+    url_poster: https://theposterdb.com/api/assets/6613
+  "Ace Ventura: When Nature Calls":
+    year: 1995
+    url_poster: https://theposterdb.com/api/assets/6614
+  "Ace Ventura Jr: Pet Detective":
+    year: 2009
+    url_poster: https://theposterdb.com/api/assets/6615
+
+  # Addams Family
+  The Addams Family:
+    year: 1991
+    url_poster: https://theposterdb.com/api/assets/53153
+  Addams Family Values:
+    url_poster: https://theposterdb.com/api/assets/53154
+  Addams Family Reunion:
+    url_poster: https://theposterdb.com/api/assets/53155
+  The Addams Family (Animation):
+    title: The Addams Family
+    year: 2019
+    url_poster: https://theposterdb.com/api/assets/53156
+  The Addams Family 2:
+    url_poster: https://theposterdb.com/api/assets/188293
+
+  # Air Bud
+  Air Bud:
+    url_poster: https://theposterdb.com/api/assets/96173
+  "Air Bud: Golden Receiver":
+    url_poster: https://theposterdb.com/api/assets/96174
+  "Air Bud: World Pup":
+    url_poster: https://theposterdb.com/api/assets/96175
+  "Air Bud: Seventh Inning Fetch":
+    url_poster: https://theposterdb.com/api/assets/96176
+  "Air Bud: Spikes Back":
+    url_poster: https://theposterdb.com/api/assets/96177

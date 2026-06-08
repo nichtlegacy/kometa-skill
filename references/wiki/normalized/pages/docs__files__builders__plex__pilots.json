@@ -1,0 +1,23 @@
+{
+  "source_path": "docs/files/builders/plex/pilots.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/plex/pilots.md",
+  "title": "Plex Pilots",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "plex"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "pilots"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Pilots:\n    builder_level: episode\n    plex_pilots: true"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,22 @@
+{
+  "source_path": "docs/config/anidb.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/anidb.md",
+  "title": "AniDB Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml"
+  ],
+  "builder_names": [
+    "cache_expiration",
+    "enable_mature"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://anidb.net/",
+    "https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

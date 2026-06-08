@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Kometa-Team/Kometa/nightly/json-schema/config-schema.json
+# .------------------------------------------------------------.
+# | ____        _ _                                ____   ___  |
+# || __ ) _   _| | |_ __ ___   ___   ___  ___  ___|___ \ / _ \ |
+# ||  _ \| | | | | | '_ ` _ \ / _ \ / _ \/ __|/ _ \ __) | | | ||
+# || |_) | |_| | | | | | | | | (_) | (_) \__ \  __// __/| |_| ||
+# ||____/ \__,_|_|_|_| |_| |_|\___/ \___/|___/\___|_____|\___/ |
+# '------------------------------------------------------------'
+### Highly recommend using Visual Studio Code with indent-rainbow by oderwat extension and YAML by Red Hat extension. VSC will also leverage the above link to enhance Kometa yml edits.
+### Must be on Kometa Version 2.0.1-nightly1 or greater
+libraries:
+# .-------------------------------.
+# | __  __            _           |
+# ||  \/  | _____   _(_) ___  ___ |
+# || |\/| |/ _ \ \ / / |/ _ \/ __||
+# || |  | | (_) \ V /| |  __/\__ \|
+# ||_|  |_|\___/ \_/ |_|\___||___/|
+# '-------------------------------'
+  Movies:                                           # Must match a library name in your Plex
+    report_path: config/missing/Movies_report.yml
+    remove_overlays: false                          # Set to true if you want to remove overlays
+    reapply_overlays: false                         # Before setting this to true, you should know what you are doing and open a #kometa-help beforehand
+    # reset_overlays: tmdb                            # if you want to reset the poster to default poster from tmdb
+    template_variables:
+      sep_style: gray                               # use the gray separators globally for this library
+      collection_mode: hide                         # hide the collections
+      language: en                                  # could be default(which is en), da, de, fr, pt-br or another lang code that we have translated
+      placeholder_imdb_id: tt8579674                # 1917 (2019) placeholder id for the separators
+    metadata_files:                                 # These files contain metadata: attributes
+    - git: bullmoose20/godzilla                     # Custom metadata file for Godzilla stuff
+    collection_files:                               # These files contain collections: and/or dynamic_collections attributes
+    - default: based                                # collections based on a book, comic, story, video game
+    # - file: config/metadata/overlay_label.yml       # Creates collection of all items with an Overlay label (Testing only)
+    - default: aspect                               # Creates collections based on aspect ratio of media item
+    - git: bullmoose20/movies_refresh               # tells plex to refresh media items added within the last 7 days
+    - default: separator_award                      # An "index card"
+    - default: nfr                                  # National Film Registry Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: pca                                  # People's Choice Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: sag                                  # Screen Actors Guild Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: tiff                                 # Toronto International Film Festival Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: berlinale                            # Berlinale Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: razzie                               # Razzie Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: venice                               # Venice Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: cesar                                # Cesar Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: bafta                                # BAFTA Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: cannes                               # Cannes Film Festival Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: choice                               # Critic's Choice Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: emmy                                 # Emmy Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: golden                               # Golden Globes Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: oscars                               # The Oscars
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: spirit                               # Independent Spirit Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: sundance                             # Sundance Film Festival Awards
+      template_variables:                           # based on when the award show started
+        data:
+          starting: first
+    - default: separator_chart                      # An "index card"
+    - default: anilist                              # AniDB Charts (Popular, Trending, etc.)
+    - default: imdb                                 # IMDb Charts (Popular, Trending, etc.)
+    - default: myanimelist                          # MAL Charts (Popular, Trending, etc.)
+    - default: other_chart                          # Other Charts (Popular, Trending, etc.)
+    - default: tautulli                             # Tautulli Charts (Popular, Trending, etc.)
+    - default: tmdb                                 # TMDb Charts (Popular, Trending, etc.)
+    - default: trakt                                # Trakt Charts (Popular, Trending, etc.)
+    - default: basic                                # Some basic chart collections based on recently released media in your library
+    - default: collectionless                       # Collectionless collection to help Show/Hide Movies/Shows properly in your library
+    # - file: /config/metadata/both/birthday          # Actor birthdays
+    - default: actor
+      template_variables:
+        collection_section: '001'
+        use_separator: false
+        style: diiivoycolor
+        name_format: 🎂 Anniversaire de <<key_name>>
+        translation_key: birthday
+        sort_by: audience_rating.desc
+        title_format: <<key_name>>'s Birthday
+        data:
+          depth: 20
+          limit: 100
+        tmdb_birthday:
+          this_month: true
+    - default: actor                                # Actors
+      template_variables:                           # bw, rainier, diiivoy, diiivoycolor, or orig style is used. depth and limit is set low, but sometimes I boost to 10, 150
+        style: signature
+        data:
+          depth: 1
+          limit: 15
+    - default: director                             # Directors
+      template_variables:                           # bw, rainier, diiivoy, diiivoycolor, or orig style is used. depth and limit is set low, but sometimes I boost to 10, 150
+        style: signature
+        data:
+          depth: 1
+          limit: 15
+    - default: producer                             # Producers
+      template_variables:                           # bw, rainier, diiivoy, diiivoycolor, or orig style is used. depth and limit is set low, but sometimes I boost to 10, 150
+        exclude:                                    # ever have some random person... you can exclude them if you want
+        - Jeremy Kleiner
+        - Thomas Hayslip
+        style: signature
+        data:
+          depth: 1
+          limit: 15
+    - default: writer                               # Writers
+      template_variables:                           # bw, rainier, diiivoy, diiivoycolor, or orig style is used. depth and limit is set low, but sometimes I boost to 10, 150
+        exclude:                                    # ever have some random person... you can exclude them if you want
+        - Donald Kaufman
+        style: signature
+        data:
+          depth: 1
+          limit: 15
+    - default: audio_language                       # English, French, Arabic, German, etc. audio language
+    - default: content_rating_nz                    # Choose content_rating_nz, content_rating_au, content_rating_uk, content_rating_us, content_rating_de, content_rating_mal, content_rating_cs, or all
+    - default: content_rating_au                    # Choose content_rating_nz, content_rating_au, content_rating_uk, content_rating_us, content_rating_de, content_rating_mal, content_rating_cs, or all
+    - default: content_rating_cs                    # Choose content_rating_nz, content_rating_au, content_rating_uk, content_rating_us, content_rating_de, content_rating_mal, content_rating_cs, or all
+    - default: content_rating_de                    # Choose content_rating_nz, content_rating_au, content_rating_uk, content_rating_us, content_rating_de, content_rating_mal, content_rating_cs, or all
+    - default: content_rating_us                    # Choose content_rating_nz, content_rating_au, content_rating_uk, content_rating_us, content_rating_de, content_rating_mal, content_rating_cs, or all
+    - default: content_rating_uk                    # Choose content_rating_nz, content_rating_au, content_rating_uk, content_rating_us, content_rating_de, content_rating_mal, content_rating_cs, or all
+    - default: content_rating_mal                   # Choose content_rating_mal for anime ratings
+    - default: genre                                # Action, Comedy, Drama, etc.
+    - default: resolution                           # 4K HDR, 1080P FHD, etc. with the standards style
+      # template_variables:
+        # style: standards
+    - default: studio                               # DreamWorks Studios, Lucasfilm Ltd, etc.
+    - default: subtitle_language                    # English, French, Arabic, German, etc. subtitles
+    - default: year                                 # Year the media item was released starting from 1880 to current_year
+      template_variables:
+        data:
+          starting: 1880
+          ending: current_year
+    - default: country                              # Country associated to the media item
+      template_variables:
+        style: color
+    - default: region                               # Region associated to the media item
+      template_variables:
+        style: color
+    - default: continent                            # Continent associated to the media item

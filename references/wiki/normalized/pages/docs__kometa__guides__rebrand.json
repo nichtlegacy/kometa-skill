@@ -1,0 +1,21 @@
+{
+  "source_path": "docs/kometa/guides/rebrand.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/rebrand.md",
+  "title": "Switching from Plex-Meta-Manager to Kometa",
+  "topic": "yaml",
+  "subtopics": [
+    "guides"
+  ],
+  "file_types": [
+    "config.yml"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n  Movies:\n    remove_overlays: false\n    collection_files:\n      - pmm: basic\n      - pmm: imdb",
+    "libraries:\n  Movies:\n    remove_overlays: false\n    collection_files:\n      - default: basic\n      - default: imdb"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

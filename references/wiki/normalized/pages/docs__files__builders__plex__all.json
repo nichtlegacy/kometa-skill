@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/plex/all.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/plex/all.md",
+  "title": "Plex All",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "plex"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "all"
+  ],
+  "yaml_blocks": [
+    "collections:\n  9.0 Movies:\n    plex_all: true\n    filters:\n      user_rating.gte: 9"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../filters.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,55 @@
+{
+  "source_path": "docs/files/builders/tmdb/discover/show.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/discover/show.md",
+  "title": "TMDb Discover (Shows)",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "discover",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "first_air_date",
+    "first_air_date_year",
+    "include_adult",
+    "include_null_first_air_dates",
+    "screened_theatrically",
+    "show",
+    "sort_by",
+    "watch_region",
+    "with_companies",
+    "with_genres",
+    "with_keywords",
+    "with_name_translation",
+    "with_networks",
+    "with_original_language",
+    "with_status",
+    "with_type",
+    "with_watch_monetization_types",
+    "with_watch_providers",
+    "without_companies",
+    "without_genres",
+    "without_keywords",
+    "without_watch_providers"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Shows Released in October 2020:\n    tmdb_discover:\n      first_air_date.gte: 10/01/2020\n      first_air_date.lte: 10/31/2020",
+    "collections:\n  100 Most Popular Shows:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      sort_by: popularity.desc\n      limit: 100",
+    "collections:\n  Highest Rated TV-MA Shows:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      certification_country: US\n      certification: TV-MA\n      sort_by: vote_average.desc",
+    "collections:\n  Most Popular Kids Shows:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      certification_country: US\n      certification.lte: TV-G\n      sort_by: popularity.desc",
+    "collections:\n  Highest Rated Science Fiction Movies with Tom Cruise:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      with_genres: 878\n      with_cast: 500\n      sort_by: vote_average.desc",
+    "collections:\n  Streaming on Disney+ in UK:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      with_watch_providers: 337\n      region: GB",
+    "collections:\n  Top Rated Dramas:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      with_genres: 18\n      sort_by: vote_average.desc\n      vote_count.gte: 10"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://developer.themoviedb.org/docs/search-and-query-for-details",
+    "https://developers.themoviedb.org/3/discover/show-discover",
+    "https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

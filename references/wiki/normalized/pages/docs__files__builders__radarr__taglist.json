@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/radarr/taglist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/radarr/taglist.md",
+  "title": "Radarr Taglist",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "radarr"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "taglist"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Radarr Tag1 and Tag2 Movies:\n    radarr_taglist: tag1, tag2",
+    "collections:\n  Radarr Movies Without Tags:\n    radarr_taglist:"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/radarr.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

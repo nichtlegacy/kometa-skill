@@ -1,0 +1,12 @@
+{
+  "kind": "community-curated",
+  "name": "aldfeu-french-discover",
+  "author": "Aldfeu",
+  "source_path": "Aldfeu/French.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe/Aldfeu/French.yml",
+  "tags": [
+    "tmdb-builder",
+    "imdb-builder"
+  ],
+  "derived_from": "Aldfeu/French.yml"
+}

@@ -1,0 +1,47 @@
+{
+  "source_path": "docs/files/builders/boxofficemojo/domestic.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/boxofficemojo/domestic.md",
+  "title": "BoxOfficeMojo Domestic",
+  "topic": "builders",
+  "subtopics": [
+    "boxofficemojo",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "christmas_day",
+    "christmas_weekend",
+    "domestic",
+    "easter_weekend",
+    "independence_day",
+    "independence_day_weekend",
+    "indigenous_day",
+    "indigenous_day_weekend",
+    "labor_day",
+    "labor_day_weekend",
+    "memorial_day",
+    "memorial_day_weekend",
+    "mlk_day",
+    "mlk_day_weekend",
+    "mojo_domestic",
+    "new_year_weekend",
+    "new_years_day",
+    "new_years_eve",
+    "post_thanksgiving_weekend",
+    "presidents_day",
+    "presidents_day_weekend",
+    "range_data",
+    "thanksgiving_3",
+    "thanksgiving_4",
+    "thanksgiving_5"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Current Domestic Box Office:\n    mojo_domestic:\n      range: yearly\n      year: current\n\n  Last Year's Domestic Box Office:\n    mojo_domestic:\n      range: yearly\n      year: current-1\n\n  Last Month's Top 10 Domestic Box Office:\n    mojo_domestic:\n      range: monthly\n      range_data: current\n      year: current-1\n      limit: 10"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

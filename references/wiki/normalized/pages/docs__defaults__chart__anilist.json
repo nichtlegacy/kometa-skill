@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/defaults/chart/anilist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/chart/anilist.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "chart",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: anilist\n            template_variables:\n              use_season: false #(1)!\n              order_top: 01 #(2)!\n              summary_top: \"Top 10 Rated movies on AniList\" #(3)!\n              limit_top: 10 #(4)!\n              visible_library_popular: true #(5)!\n              visible_home_popular: true #(6)!\n              visible_shared_popular: true #(7)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/anilist"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

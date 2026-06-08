@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/files/builders/sonarr/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/sonarr/overview.md",
+  "title": "Sonarr Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "sonarr"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "overview",
+    "sonarr_all",
+    "sonarr_taglist"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/sonarr.md",
+    "all.md",
+    "https://sonarr.tv/",
+    "taglist.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

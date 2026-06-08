@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/defaults/chart/myanimelist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/chart/myanimelist.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "chart",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: myanimelist\n            template_variables:\n              use_season: false #(1)!\n              order_popular: 01 #(2)!\n              limit_popular: 20 #(3)!\n              visible_library_popular: true #(4)!\n              visible_home_popular: true #(5)!\n              visible_shared_popular: true #(6)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/myanimelist"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

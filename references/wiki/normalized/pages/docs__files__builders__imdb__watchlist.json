@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/imdb/watchlist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/imdb/watchlist.md",
+  "title": "IMDb Watchlist",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "imdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "sort_by",
+    "user_id",
+    "watchlist"
+  ],
+  "yaml_blocks": [
+    "collections:\n  My Watch Watchlist:\n    imdb_watchlist: \n      user_id: ur64054558\n      sort_by: rating.asc\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  My Friends Watchlists:\n    imdb_watchlist: \n      - user_id: ur64054558\n        sort_by: rating.asc\n        limit: 100\n      - user_id: ur12345678\n        sort_by: rating.asc\n        limit: 100\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,62 @@
+{
+  "source_path": "docs/files/templates.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/templates.md",
+  "title": "Templates",
+  "topic": "templates",
+  "subtopics": [
+    "plex-search"
+  ],
+  "file_types": [
+    "collection file",
+    "metadata file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "_encoded",
+    "collection_order",
+    "collection_sort",
+    "external_templates",
+    "imdb_search",
+    "key_name",
+    "mapping_sort",
+    "move_prefix",
+    "my_sync_mode",
+    "playlist_sort",
+    "plex_search",
+    "sort_title",
+    "sync_mode",
+    "tmdb_collection",
+    "tmdb_person"
+  ],
+  "yaml_blocks": [
+    "templates:\n      Actor:\n        plex_search:\n          all:\n            actor: tmdb\n        tmdb_person: <<person>>\n        sort_title: \"!_<<collection_name>>\"\n        sync_mode: sync\n        collection_order: release",
+    "external_templates:\n     - file: config/my_templates.yml       \n    collections:\n      Bruce Lee:\n        template: {name: Actor, person: 19429}\n      Chris Pratt:\n        template:\n          name: Actor\n          person: 73457",
+    "templates:\n          Actor:\n            default:\n              my_sync_mode: sync #(1)!\n            plex_search:\n              all:\n                actor: tmdb\n            tmdb_person: <<person>>\n            sort_title: \"!_<<collection_name>>\"\n            sync_mode: <<my_sync_mode>> #(2)!\n            collection_order: release\n        collections:\n          Bruce Lee:\n            template:\n              name: Actor\n              person: 19429\n              my_sync_mode: append #(3)!\n          Chris Pratt:\n            template: #(4)!\n              name: Actor\n              person: 73457",
+    "templates:\n          Actor:\n            optional:\n              - my_sync_mode #(1)!\n            plex_search:\n              all:\n                actor: tmdb\n            tmdb_person: <<person>>\n            sort_title: \"!_<<collection_name>>\"\n            sync_mode: <<my_sync_mode>> #(2)!\n            collection_order: release\n        collections:\n          Bruce Lee:\n            template:\n              name: Actor\n              person: 19429\n              my_sync_mode: append #(3)!\n          Chris Pratt:\n            template: #(4)!\n              name: Actor\n              person: 73457",
+    "templates:\n          CustomTemplate:\n            conditionals: #(1)!\n              offset: #(2)!\n                default: 15 #(3)!\n                conditions: #(4)!\n                  - align.exists: false #(5)!\n                    value: 150\n                  - align: center #(6)!\n                    value: 0\n                  - align: [top, bottom] #(7)!\n                    value: 15\n              key_name: #(8)!\n                conditions: #(9)!\n                  - style: standards #(10)!\n                    key: 1080\n                    value: Full HD\n                  - style: standards #(11)!\n                    key: 4k\n                    value: Ultra HD",
+    "templates:\n          Movies:\n            move_prefix: The, A, An\n            tmdb_collection: <<tmdb_id>>\n            sort_title: <<collection_sort>>\n            collection_order: release\n        collections:\n          The Avengers:\n            template:\n              name: Movies\n              tmdb_id: 86311\n          Iron Man:\n            template:\n              name: Movies\n              tmdb_id: 131292",
+    "templates:\n      Actor: #(1)!\n        plex_search:\n          all:\n            actor: tmdb\n        tmdb_person: <<person>>\n        sort_title: \"!_<<collection_name>>\"\n        sync_mode: sync\n        collection_order: release\n    collections:\n      Bruce Lee:\n        template: {name: Actor, person: 19429} #(2)!\n      Chris Pratt:\n        template:\n          name: Actor #(3)!\n          person: 73457",
+    "templates:\n      Actor:\n        plex_search:\n          all:\n            actor: tmdb\n        tmdb_person: <<person>> #(1)!\n        sort_title: \"!_<<collection_name>>\"\n        sync_mode: sync\n        collection_order: release\n    collections:\n      Bruce Lee:\n        template: {name: Actor, person: 19429} #(2)!\n      Chris Pratt:\n        template:\n          name: Actor\n          person: 73457 #(3)!",
+    "templates:\n      Actor:\n        plex_search:\n          all:\n            actor: tmdb\n        tmdb_person: <<person>>\n        sort_title: \"!_<<collection_name>>\"\n      Common:\n        summary: \"Movies that <<collection_name>> (TMDb ID: <<person>>) are in\"\n        sync_mode: sync\n        collection_order: release\n    collections:\n      Bruce Lee:\n        variables: {person: 19429}\n        template: [{name: Actor}, {name: Common}]\n      Chris Pratt:\n        variables:\n          person: 19429\n        template:\n         - name: Actor\n         - name: Common",
+    "collections:\n  Bruce Lee:\n    plex_search:\n      all:\n        actor: tmdb\n    tmdb_person: 19429\n    sort_title: \"!_Bruce Lee\" #(1)!\n    sync_mode: sync\n    collection_order: release\n  Chris Pratt:\n    plex_search:\n      all:\n        actor: tmdb\n    tmdb_person: 73457\n    sort_title: \"!_Chris Pratt\" #(2)!\n    sync_mode: sync\n    collection_order: release",
+    "templates:\n  Actor:\n    plex_search:\n      all:\n        actor: tmdb\n    tmdb_person: <<person>>\n    sort_title: \"!_<<collection_name>>\"\n    sync_mode: sync\n    collection_order: release",
+    "collections:\n  Chris Pratt:\n    template:\n      name: Actor\n      person: 73457",
+    "collections:\n  Bruce Lee:\n    template: {name: Actor, person: 19429}",
+    "templates:\n  Actor:\n    plex_search:\n      all:\n        actor: tmdb\n    tmdb_person: <<person>>\n    sort_title: \"!_<<collection_name>>\"\n    sync_mode: sync\n    collection_order: release\ncollections:\n  Bruce Lee:\n    template: {name: Actor, person: 19429}\n  Chris Pratt:\n    template:\n      name: Actor\n      person: 73457",
+    "templates:\n  IMDb Genre:\n    default:\n      title: feature\n      limit: 100\n    optional:\n      - poster_id\n    imdb_search:\n      type: movie\n      release.after: 1989-12-31\n      rating.gte: 5.0\n      votes.gte: 10000\n      genre.any: <<genre>>\n      limit: <<limit>>\n    sort_title: \"!_<<collection_name>>\"\n    url_poster: https://theposterdb.com/api/assets/<<poster_id>>\n    sync_mode: sync\n    collection_order: alpha\ncollections:\n  Action:\n    template:\n      name: IMDb Genre\n      genre: action\n    summary: Action film is a genre wherein physical action takes precedence in the storytelling. The film will often have continuous motion and action including physical stunts, chases, fights, battles, and races. The story usually revolves around a hero that has a goal, but is facing incredible odds to obtain it.\n  Comedy:\n    template: {name: IMDb Genre, genre: comedy, poster_id: 69200}\n    summary: Comedy is a genre of film that uses humor as a driving force. The aim of a comedy film is to illicit laughter from the audience through entertaining stories and characters. Although the comedy film may take on some serious material, most have a happy ending. Comedy film has the tendency to become a hybrid sub-genre because humor can be incorporated into many other genres. Comedies are more likely than other films to fall back on the success and popularity of an individual star.\n  Romantic Comedy:\n    template: {name: IMDb Genre, genre: \"romance,comedy\", limit: 200}\n    summary: Romantic Comedy is a genre that attempts to catch the viewer\u2019s heart with the combination of love and humor. This sub-genre is light-hearted and usually places the two protagonists in humorous situation. Romantic-Comedy film revolves around a romantic ideal, such as true love. In the end, the ideal triumphs over the situation or obstacle, thus creating a happy ending.\n    filters:\n      genre: Comedy"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../config/files.md",
+    "../kometa/yaml.md#string-literals",
+    "builders/overview.md",
+    "filters.md",
+    "https://github.com/Kometa-Team/Community-Configs/tree/master/meisnate12",
+    "item_updates.md",
+    "settings.md",
+    "updates.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

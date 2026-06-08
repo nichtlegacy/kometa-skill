@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/defaults/both/based.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/both/based.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "both",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "true_story",
+    "video_games"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: based\n            template_variables:\n              sep_style: navy #(1)!\n              use_comics: false #(2)!\n              order_true_story: 01 #(3)!\n              visible_library_video_games: true #(4)!\n              visible_home_video_games: true #(5)!\n              visible_shared_video_games: true #(6)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../separators.md#separator-styles"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

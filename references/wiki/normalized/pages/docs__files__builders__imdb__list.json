@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/files/builders/imdb/list.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/imdb/list.md",
+  "title": "IMDb List",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "imdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "imdb_list",
+    "list",
+    "list_id",
+    "sort_by"
+  ],
+  "yaml_blocks": [
+    "collections:\n  James Bonds:\n    imdb_list: \n      list_id: ls006405458\n      limit: 100\n      sort_by: rating.asc\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Christmas:\n    imdb_list:\n      - list_id: ls025976544\n        limit: 10\n        sort_by: rating.asc\n      - list_id: ls003863000\n        limit: 10\n        sort_by: rating.asc\n      - list_id: ls027454200\n        limit: 10\n        sort_by: rating.asc\n      - list_id: ls027886673\n        limit: 10\n        sort_by: rating.asc\n      - list_id: ls097998599\n        limit: 10\n        sort_by: rating.asc\n    sync_mode: sync\n    collection_order: alpha"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#imdb-search"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

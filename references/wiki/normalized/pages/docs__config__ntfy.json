@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/config/ntfy.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/ntfy.md",
+  "title": "ntfy Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://docs.ntfy.sh/config/#access-tokens",
+    "https://docs.ntfy.sh/config/#users-and-roles",
+    "https://docs.ntfy.sh/install/",
+    "https://docs.ntfy.sh/integrations/#alternative-ntfy-servers",
+    "https://ntfy.sh",
+    "https://ntfy.sh/",
+    "https://ntfy.sh/account",
+    "webhooks.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

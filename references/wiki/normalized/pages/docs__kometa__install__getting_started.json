@@ -1,0 +1,34 @@
+{
+  "source_path": "docs/kometa/install/getting_started.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/install/getting_started.md",
+  "title": "Getting Started with Kometa",
+  "topic": "config",
+  "subtopics": [
+    "install",
+    "template-variables"
+  ],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file",
+    "overlay file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n  NAME_OF_YOUR_MOVIE_LIBRARY:\n    collection_files:\n      - default: basic\n \nplex:\n  url: YOUR_PLEX_URL\n  token: YOUR_PLEX_TOKEN\n\ntmdb:\n  apikey: YOUR_TMDB_API_KEY",
+    "libraries:\n  Movies:\n    collection_files:\n      - default: oscars",
+    "libraries:\n  Movies:\n    collection_files:\n      - default: oscars\n        template_variables:\n          data:\n           starting: latest-11"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../defaults/guide.md",
+    "../install/files.md",
+    "https://github.com/Kometa-Team/Community-Configs",
+    "walkthroughs/docker.md",
+    "walkthroughs/local.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

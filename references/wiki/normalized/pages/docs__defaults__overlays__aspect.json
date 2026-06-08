@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/defaults/overlays/aspect.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/aspect.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "plex-search",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "plex_search"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        overlay_files:\n          - default: aspect\n            template_variables:\n              text_1.33: \"4:9\" #(1)!\n              text_1.77: \"16:9\" #(2)!\n      TV Shows:\n        overlay_files:\n          - default: aspect\n            template_variables:\n              text_1.33: \"4:9\" #(1)!\n              text_1.77: \"16:9\" #(2)!\n          - default: aspect\n            template_variables:\n              overlay_level: episode #(3)!\n              text_1.33: \"4:9\" #(1)!\n              text_1.77: \"16:9\" #(2)!\n          - default: aspect\n            template_variables:\n              overlay_level: season #(4)!\n              text_1.33: \"4:9\" #(1)!\n              text_1.77: \"16:9\" #(2)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-search",
+    "../../../files/filters"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

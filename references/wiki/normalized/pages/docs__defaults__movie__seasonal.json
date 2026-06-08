@@ -1,0 +1,36 @@
+{
+  "source_path": "docs/defaults/movie/seasonal.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/movie/seasonal.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "movie",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "black_history",
+    "imdb_search",
+    "letterboxd_list",
+    "mdblist_list",
+    "tmdb_collection",
+    "tmdb_movie"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: seasonal\n            template_variables:\n              use_independence: false #(1)!\n              schedule_thanksgiving: range(10/01-10/30) #(2)!\n              sort_by: random #(3)!\n              tmdb_collection_years: #(4)!\n                - 1234\n                - 5678\n              tmdb_movie_valentine: #(5)!\n                - 4321\n                - 8765\n              imdb_list_patrick: https://www.imdb.com/list/ls089196478/ #(6)!\n              imdb_search_easter: #(7)!\n                list.any:\n                  - ls075298827\n                  - ls000099714\n              trakt_list_mother: #(8)!\n                - https://trakt.tv/users/robertsnorlax/lists/arizona-westerns\n                - https://trakt.tv/users/pullsa/lists/the-96th-academy-awards-oscars-2024\n              mdblist_list_memorial: https://mdblist.com/lists/rizreflects/world-war-related-movies #(9)!\n              letterboxd_list_father: https://letterboxd.com/patrickb15/list/fathers-day/ #(10)!\n              append_data:\n                apes: Planet of the Apes Day #(11)!\n              schedule_apes: range(11/24-11/26) #(12)!\n              imdb_list_apes: https://www.imdb.com/list/ls005126084/ #(13)!\n              emoji_apes: \"\ud83d\udc35 \" #(14)!",
+    "- default: seasonal\n                template_variables:\n                  schedule_valentine: range(02/10-02/15)",
+    "- default: seasonal\n                template_variables:\n                  imdb_search_easter: \n                    list.any:\n                      - ls075298827\n                      - ls000099714",
+    "- default: seasonal\n                template_variables:\n                  tmdb_collection_years: \n                    - 1234\n                    - 5678",
+    "- default: seasonal\n                template_variables:\n                  tmdb_movie_valentine: \n                    - 4321\n                    - 8765",
+    "- default: seasonal\n                template_variables:\n                  mdblist_list_memorial: https://mdblist.com/lists/rizreflects/world-war-related-movies",
+    "- default: seasonal\n            template_variables:\n              letterboxd_list_christmas: https://letterboxd.com/patrickb15/list/christmas"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

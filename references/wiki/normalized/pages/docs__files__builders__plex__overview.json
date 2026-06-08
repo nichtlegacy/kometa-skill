@@ -1,0 +1,42 @@
+{
+  "source_path": "docs/files/builders/plex/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/plex/overview.md",
+  "title": "Plex Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "plex",
+    "plex-search"
+  ],
+  "file_types": [
+    "collection file",
+    "metadata file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "overview",
+    "plex_all",
+    "plex_collectionless",
+    "plex_pilots",
+    "plex_search",
+    "plex_watchlist",
+    "smart_filter",
+    "sort_by"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "#sort-options",
+    "../../filters.md",
+    "../../settings.md#smart-label-definitions",
+    "all.md",
+    "collectionless.md",
+    "https://support.plex.tv/articles/201273953-collections/",
+    "pilots.md",
+    "search.md",
+    "smart-filter.md",
+    "watchlist.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

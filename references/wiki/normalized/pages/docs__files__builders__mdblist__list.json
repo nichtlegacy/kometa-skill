@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/files/builders/mdblist/list.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/mdblist/list.md",
+  "title": "MDBList List",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "mdblist"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "list",
+    "mdblist_list",
+    "sort_by"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Top Movies of The Week:\n    mdblist_list: https://mdblist.com/lists/linaspurinis/top-watched-movies-of-the-week\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Top 10 Movies of The Week:\n    mdblist_list: \n      url: https://mdblist.com/lists/linaspurinis/top-watched-movies-of-the-week\n      limit: 10\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Top 10 Movies of The Week:\n    mdblist_list: \n      url: https://mdblist.com/lists/linaspurinis/top-watched-movies-of-the-week\n      sort_by: imdbrating.desc\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Esquire 60 Scariest Movies of All Time:\n    mdblist_list: https://mdblist.com/lists/chazlarson/external/2868\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://mdblist.com/toplists/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

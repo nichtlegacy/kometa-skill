@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/files/builders/anidb/tag.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anidb/tag.md",
+  "title": "AniDB Tag",
+  "topic": "builders",
+  "subtopics": [
+    "anidb",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "tag",
+    "tag_id"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Military Anime:\n    anidb_tag: 36\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Top 10 Military Anime:\n    anidb_tag:\n      tag_id: 36\n      limit: 10\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Future Setting:\n    anidb_tag:\n      tag_id: 2626\n      limit: 50\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://utilities.kometa.wiki/tags"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

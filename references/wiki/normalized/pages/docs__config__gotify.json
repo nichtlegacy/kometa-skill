@@ -1,0 +1,19 @@
+{
+  "source_path": "docs/config/gotify.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/gotify.md",
+  "title": "Gotify Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://gotify.net/",
+    "webhooks.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

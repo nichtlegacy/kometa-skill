@@ -1,0 +1,33 @@
+{
+  "source_path": "docs/defaults/overlays/audio_codec.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/audio_codec.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "dolby_atmos",
+    "plex_all",
+    "plus_atmos",
+    "truehd_atmos"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        overlay_files:\n          - default: audio_codec\n            template_variables:\n              use_opus: false #(1)!\n              use_mp3: false #(1)!\n              style: standard #(2)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-all",
+    "../../../files/filters",
+    "https://trash-guides.info/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

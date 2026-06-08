@@ -1,0 +1,43 @@
+{
+  "source_path": "docs/files/builders/letterboxd/user_films.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/letterboxd/user_films.md",
+  "title": "Letterboxd User Films",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "letterboxd"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "average_rating_highest",
+    "average_rating_lowest",
+    "length_longest",
+    "length_shortest",
+    "letterboxd_user_films",
+    "letterboxd_user_films_details",
+    "min_rating",
+    "release_date_earliest",
+    "release_date_newest",
+    "sort_by",
+    "user_films",
+    "user_rating_highest",
+    "user_rating_lowest",
+    "when_added_earliest",
+    "when_added_newest",
+    "when_rated_earliest",
+    "when_rated_newest"
+  ],
+  "yaml_blocks": [
+    "collections:\n  User Watched Films:\n    letterboxd_user_films: {username}\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  User Highly Rated Films:\n    letterboxd_user_films:\n      username: {username}\n      min_rating: 8\n      sort_by: user_rating_highest\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  User 90s Films:\n    letterboxd_user_films:\n      username: {username}\n      year: 1990-1999\n      sort_by: release_date_earliest\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Multiple Users' Watched Films:\n    letterboxd_user_films:\n      - {username1}\n      - {username2}\n      - {username3}\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Multiple Users' Highly Rated Films:\n    letterboxd_user_films:\n      - username: {username1}\n        min_rating: 8\n        sort_by: user_rating_highest\n      - username: {username2}\n        min_rating: 9\n        sort_by: user_rating_highest\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

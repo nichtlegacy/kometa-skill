@@ -1,0 +1,33 @@
+{
+  "source_path": "docs/kometa/guides/mediux.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/mediux.md",
+  "title": "Using MediUX Sets",
+  "topic": "yaml",
+  "subtopics": [
+    "guides"
+  ],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "metadata:",
+    "libraries:\n  Movies:\n    metadata_files:\n      - file: config/metadata/mediux.yml"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../assets/images/kometa/guides/mediux/copy.png",
+    "../../assets/images/kometa/guides/mediux/initial.png",
+    "../../assets/images/kometa/guides/mediux/link.png",
+    "../../assets/images/kometa/guides/mediux/metadata.png",
+    "../../assets/images/kometa/guides/mediux/posters.png",
+    "../../files/metadata.md",
+    "https://mediux.pro/sets/15639"
+  ],
+  "gotchas": [
+    "!!! danger \"Important\""
+  ],
+  "example_refs": []
+}

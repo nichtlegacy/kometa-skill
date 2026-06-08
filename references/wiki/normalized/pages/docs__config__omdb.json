@@ -1,0 +1,23 @@
+{
+  "source_path": "docs/config/omdb.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/omdb.md",
+  "title": "OMDb Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "metadata file"
+  ],
+  "builder_names": [
+    "cache_expiration"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "http://www.omdbapi.com/apikey.aspx",
+    "https://www.omdbapi.com/",
+    "settings.md#cache"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

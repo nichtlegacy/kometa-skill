@@ -1,0 +1,50 @@
+{
+  "source_path": "docs/files/collections.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/collections.md",
+  "title": "Collection Files",
+  "topic": "collections",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file",
+    "playlist file",
+    "dynamic collection file"
+  ],
+  "builder_names": [
+    "build_collection",
+    "dynamic_collections",
+    "external_templates",
+    "imdb_search",
+    "sonarr_add_missing",
+    "tmdb_list",
+    "trakt_list"
+  ],
+  "yaml_blocks": [
+    "collections: #(1)!\n      Top 50 Grossing Films of All Time (Worldwide):\n        tmdb_list: 10 #(2)!\n        collection_order: custom #(3)!\n        sync_mode: sync #(4)!",
+    "libraries:\n      Movies: #(1)!\n        collection_files:\n          - file: config/MyCollections.yml #(2)!",
+    "collections:\n          Christmas Extravaganza:\n            trakt_list: https://trakt.tv/users/k0meta/lists/christmas-extravaganza-non-tv-movie #(1)!\n            sync_mode: append #(2!)\n            collection_order: custom #(3)!",
+    "collections:\n          IMDb Top 250:\n            imdb_chart: top_movies \n            collection_order: custom #(1)!\n            radarr_add_missing: true #(2)!",
+    "collections:\n          Radarr Tags:\n            build_collection: false #(1)!\n            radarr_taglist: mytag #(2)!\n            item_label: myplextag #(3)!",
+    "collections:\n          Christmas Extravaganza:\n            trakt_list: https://trakt.tv/users/k0meta/lists/christmas-extravaganza-non-tv-movie #(1)!\n            schedule: range(12/01-12/31) #(2)!\n            delete_not_scheduled: true #(3)!",
+    "collections:\n  Trending:\n    trakt_trending: 10\n    tmdb_trending_daily: 10\n    tmdb_trending_weekly: 10\n    sort_title: +1_Trending\n    sync_mode: sync\n    smart_label: random\n    summary: Movies Trending across the internet\n  Popular:\n    tmdb_popular: 40\n    imdb_search:\n      type: movie, tv_movie\n      limit: 40\n    sort_title: +2_Popular\n    sync_mode: sync\n    smart_label: random\n    summary: Popular Movies across the internet"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#collection-operations--attributes",
+    "#dynamic-collections",
+    "../config/files.md",
+    "../config/operations.md",
+    "../config/overview.md",
+    "builders/overview.md",
+    "dynamic.md",
+    "filters.md",
+    "https://github.com/Kometa-Team/Community-Configs",
+    "item_updates.md",
+    "settings.md",
+    "templates.md",
+    "updates.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

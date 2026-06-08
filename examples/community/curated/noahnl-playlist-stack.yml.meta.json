@@ -1,0 +1,11 @@
+{
+  "kind": "community-curated",
+  "name": "noahnl-playlist-stack",
+  "author": "NoahNL",
+  "source_path": "NoahNL/Playlist.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe/NoahNL/Playlist.yml",
+  "tags": [
+    "playlist-cross-library"
+  ],
+  "derived_from": "NoahNL/Playlist.yml"
+}

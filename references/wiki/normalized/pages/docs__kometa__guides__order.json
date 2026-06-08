@@ -1,0 +1,61 @@
+{
+  "source_path": "docs/kometa/guides/order.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/order.md",
+  "title": "Sorting Guide",
+  "topic": "yaml",
+  "subtopics": [
+    "guides",
+    "plex-search",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "_",
+    "collection_order",
+    "collection_section",
+    "plex_search",
+    "smart_label",
+    "sort_by",
+    "sort_prefix",
+    "sort_title",
+    "trakt_list"
+  ],
+  "yaml_blocks": [
+    "collections:\n      Collection 1:\n        plex_all: true\n      Collection 2:\n        plex_all: true\n      Collection 3:\n        plex_all: true",
+    "collections:\n      Collection 1:\n        plex_all: true\n        sort_title: Collection 3\n      Collection 2:\n        plex_all: true\n        sort_title: Collection 1\n      Collection 3:\n        plex_all: true\n        sort_title: Collection 2",
+    "collections:\n      Collection 1:\n        plex_all: true\n        sort_title: \"()*Collection 3\"\n      Collection 2:\n        plex_all: true\n        sort_title: \"!#$Collection 1\"\n      Collection 3:\n        plex_all: true\n        sort_title: \"%&'Collection 2\"",
+    "libraries:\n      Movies:\n        collection_files:\n          - default: tmdb\n          - default: trakt\n            template_variables:\n              sort_prefix: \":\" #(1)!",
+    "libraries:\n    Movies:\n      collection_files:\n        - default: streaming\n          template_variables:\n            collection_section: \"060\" #(1)!\n        - default: universe\n          template_variables:\n            collection_section: \"050\" #(2)!\n        - default: network\n          template_variables:\n            collection_section: \"040\" #(3)!\n        - default: genre\n          template_variables:\n            collection_section: \"030\" #(4)!",
+    "libraries:\n      Movies:\n        collection_files:\n          - default: trakt\n            template_variables:\n              sort_prefix: \":\" #(1)!\n          - default: tmdb\n            template_variables: #(2)!\n              order_top: 1\n              order_popular: 2\n              order_airing: 3\n              order_air: 4\n              order_trending: 5",
+    "libraries:\n    Movies:\n      collection_files:\n        - default: basic\n          template_variables:\n            sort_by: year.desc #(1)!\n            sort_by_episodes: episode_release.asc #(2)!\n        - default: imdb\n          template_variables:\n            collection_order: release #(3)!\n            collection_order_lowest: alpha.asc #(4)!",
+    "collections:\n  Recent Horror:\n    # start with all the horror in my library, sorted in descending release order\n    plex_search:\n      sort_by: release.desc\n      any:\n        genre: horror\n    # put the first ten of those [so the most recent] in the collection\n    limit: 10\n    # Sort the items that end up in the collection by critic rating descending\n    collection_order: critic_rating.desc",
+    "collections:\n      IMDb Top 250:\n        imdb_chart: top_movies\n        collection_order: custom",
+    "collections:\n      Top Action Movies:\n        collection_order: custom\n        plex_search:\n          all:\n            genre: Action\n          sort_by: audience_rating.desc\n          limit: 50",
+    "collections:\n      Top Action Movies:\n        collection_order: audience_rating.desc\n        plex_search:\n          all:\n            genre: Action\n          limit: 50",
+    "collections:\n      IMDb Top 250:\n        imdb_chart: top_movies\n        collection_order: audience_rating.desc",
+    "collections:\n      Marvel Cinematic Universe:\n        trakt_list: https://trakt.tv/users/jawann2002/lists/marvel-cinematic-universe-movies?sort=rank,asc\n        collection_order: added.desc",
+    "collections:\n      Best 2010+ Movies:\n        smart_filter:\n          all:\n            year.gte: 2010\n          sort_by: audience_rating.desc\n          limit: 20",
+    "collections:\n      Marvel Cinematic Universe:\n        trakt_list: https://trakt.tv/users/jawann2002/lists/marvel-cinematic-universe-movies?sort=rank,asc\n        smart_label: audience_rating.desc",
+    "collections:\n      Marvel Cinematic Universe:\n        trakt_list: https://trakt.tv/users/jawann2002/lists/marvel-cinematic-universe-movies?sort=rank,asc\n        smart_label: audience_rating.desc",
+    "collections:\n      Marvel Cinematic Universe:\n        trakt_list: https://trakt.tv/users/jawann2002/lists/marvel-cinematic-universe-movies?sort=rank,asc\n        collection_order: added.desc",
+    "collections:\n      Best 2010+ Movies (By Year):\n        smart_filter:\n          all:\n            year.gte: 2010\n          sort_by:\n            - year.desc\n            - audience_rating.desc\n          limit: 20"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "#plex-sort-order",
+    "../../assets/images/kometa/guides/order/example1.png",
+    "../../assets/images/kometa/guides/order/example2.png",
+    "../../assets/images/kometa/guides/order/example3.jpg",
+    "../../assets/images/kometa/guides/order/example4.jpg",
+    "../../defaults/collections.md#collection-section-order",
+    "../../defaults/files.md",
+    "../../files/builders/overview.md",
+    "../../files/builders/plex/sort-options.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

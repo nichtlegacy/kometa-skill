@@ -1,0 +1,35 @@
+{
+  "source_path": "docs/kometa/guides/hub.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/hub.md",
+  "title": "Managing Recommendations",
+  "topic": "yaml",
+  "subtopics": [
+    "guides",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "visible_home",
+    "visible_library",
+    "visible_shared"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Test:\n    plex_all: true\n    visible_home: true\n    visible_shared: true\n    visible_library: true",
+    "libraries:\n  Movie Recommendations:\n    collection_files:\n      - default: imdb\n        template_variables:\n          visible_home: true\n          visible_shared: true\n          visible_library: true"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../assets/images/kometa/guides/hub/homepage.png",
+    "../../assets/images/kometa/guides/hub/moving.gif",
+    "../../assets/images/kometa/guides/hub/recommendations.png",
+    "../../assets/images/kometa/guides/hub/recommendations2.png",
+    "../../assets/images/kometa/guides/hub/started.gif",
+    "https://support.plex.tv/articles/manage-recommendations/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,47 @@
+{
+  "source_path": "docs/config/files.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/files.md",
+  "title": "File Blocks",
+  "topic": "config",
+  "subtopics": [
+    "template-variables"
+  ],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "asset_directory",
+    "collection_mode",
+    "custom_repo",
+    "schedule_overlays",
+    "schedule_separator"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:   # Parent Attribute\n          - default: tmdb       # Block 1\n          - default: imdb       # Block 2",
+    "libraries:\n          Movies:\n            collection_files:\n              - file: config/path/to/file.yml",
+    "libraries:\n          Movies:\n            collection_files:\n              - folder: config/path/to/folder",
+    "libraries:\n          Movies:\n            collection_files:\n              - url: https://example.com/path/to/file.yml",
+    "libraries:\n          Movies:\n            collection_files:\n              - default: oscars",
+    "libraries:\n          Movies:\n            collection_files:\n              - git: meisnate12/People # this links to https://github.com/Kometa-Team/Community-Configs/blob/master/meisnate12/People.yml",
+    "libraries:\n          Movies:\n            collection_files:\n              - repo: People",
+    "libraries:\n          TV Shows:\n            collection_files:\n              - default: genre\n                template_variables:\n                  schedule_separator: never\n                  collection_mode: hide\n              - default: actor                  # Notice how the `-` starts this block\n                template_variables:\n                  schedule_separator: never\n                  collection_mode: hide",
+    "libraries:\n          Movies:\n            collection_files:\n              - file: config/Movies.yml\n                schedule: weekly(friday)\n              - default: actors\n                schedule: weekly(saturday)\n        playlist_files:\n          - file: config/Playlists.yml\n            schedule: weekly(sunday)",
+    "libraries:\n          Movies:\n            collection_files:\n              - file: config/Movies.yml\n                asset_directory: <path_to_assets>/Movies\n              - default: actors\n                asset_directory: <path_to_assets>/people\n            overlay_files:\n              - default: ribbon\n        playlist_files:\n          - file: config/Playlists.yml\n            asset_directory:\n              - <path_to_assets>/playlists1\n              - <path_to_assets>/playlists2"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../defaults/guide.md",
+    "../files/templates.md#template-variables",
+    "https://github.com/Kometa-Team/Community-Configs",
+    "libraries.md#schedule-overlays",
+    "schedule.md",
+    "settings.md#custom-repo"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

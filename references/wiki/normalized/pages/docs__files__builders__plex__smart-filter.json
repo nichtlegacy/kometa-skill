@@ -1,0 +1,40 @@
+{
+  "source_path": "docs/files/builders/plex/smart-filter.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/plex/smart-filter.md",
+  "title": "Plex Smart Filter",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "plex"
+  ],
+  "file_types": [
+    "collection file",
+    "playlist file",
+    "dynamic collection file"
+  ],
+  "builder_names": [
+    "builder_level",
+    "smart-filter",
+    "smart_filter",
+    "sort_by",
+    "tmdb_person"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Documentaries:\n    smart_filter:\n      all:\n        genre: Documentary",
+    "collections:\n  Dave Chappelle Comedy:\n    smart_filter:\n      all:\n        actor: Dave Chappelle\n        genre: Comedy",
+    "collections:\n  Top Action Movies:\n    smart_filter:\n      all:\n        genre: Action\n      sort_by: audience_rating.desc\n      limit: 20",
+    "collections:\n  90s Movies:\n    smart_filter:\n      any:\n        year:\n          - 1990\n          - 1991\n          - 1992\n          - 1993\n          - 1994\n          - 1995\n          - 1996\n          - 1997\n          - 1998\n          - 1999",
+    "collections:\n  90s Movies:\n    smart_filter:\n      any:\n        decade: 1990",
+    "collections:\n  Robin Williams:\n    smart_filter:\n      all:\n        actor: tmdb\n    tmdb_person: 2157",
+    "collections:\n  Steven Spielberg:\n    smart_filter:\n      all:\n        director: tmdb\n    tmdb_person: https://www.themoviedb.org/person/488-steven-spielberg",
+    "collections:\n  Quentin Tarantino:\n    smart_filter:\n      any:\n        actor: tmdb\n        director: tmdb\n        producer: tmdb\n        writer: tmdb\n    tmdb_person: 138"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#sort-options",
+    "../settings.md",
+    "https://support.plex.tv/articles/201273953-collections/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

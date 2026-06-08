@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/myanimelist/tv.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/tv.md",
+  "title": "MyAnimeList Top TV Series",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "myanimelist"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "tv"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Top Anime TV Series:\n    mal_tv: 20\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/myanimelist.md",
+    "https://myanimelist.net/topanime.php?type=tv"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

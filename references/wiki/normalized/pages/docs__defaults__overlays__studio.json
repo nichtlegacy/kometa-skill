@@ -1,0 +1,34 @@
+{
+  "source_path": "docs/defaults/overlays/studio.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/studio.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "plex-search",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "plex_search"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        overlay_files:\n          - default: studio\n            template_variables:\n              vertical_offset: 390 #(1)!\n      TV Shows:\n        overlay_files:\n          - default: studio\n          - default: studio\n            template_variables:\n              builder_level: season #(2)!\n              vertical_align: bottom  #(3)!\n              vertical_offset: 15  #(1)!\n              horizontal_align: left  #(4)!\n              horizontal_offset: 15  #(1)!\n              style: bigger  #(5)!\n          - default: studio\n            template_variables:\n              builder_level: episode  #(6)!\n              vertical_align: top  #(7)!\n              vertical_offset: 15 #(1)!"
+  ],
+  "template_variables": [
+    "horizontal_align",
+    "horizontal_offset",
+    "template_variables",
+    "vertical_align",
+    "vertical_offset"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-search",
+    "../../assets/images/defaults/overlays/studio_bigger.jpg"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

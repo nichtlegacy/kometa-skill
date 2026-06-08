@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/defaults/both/universe.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/both/universe.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "both",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "imdb_url",
+    "mdblist_url"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: universe\n            template_variables:\n              sep_style: salmon #(1)!\n              collection_order: release #(2)!\n              radarr_add_missing: true #(3)!\n              append_data:\n                monster: MonsterVerse #(4)!\n              trakt_list_monster: https://trakt.tv/users/rzepkowski/lists/monsterverse-movies #(5)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../separators.md#separator-styles"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,19 @@
+{
+  "source_path": "docs/defaults/show/region.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/show/region.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "show"
+  ],
+  "file_types": [],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "./../../movie/region",
+    "https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

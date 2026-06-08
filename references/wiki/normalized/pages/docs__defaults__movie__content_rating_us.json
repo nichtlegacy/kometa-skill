@@ -1,0 +1,20 @@
+{
+  "source_path": "docs/defaults/movie/content_rating_us.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/movie/content_rating_us.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "movie"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "./../../../../show/content_rating_us"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

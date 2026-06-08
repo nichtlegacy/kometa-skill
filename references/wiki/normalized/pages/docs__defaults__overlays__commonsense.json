@@ -1,0 +1,33 @@
+{
+  "source_path": "docs/defaults/overlays/commonsense.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/commonsense.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "plex-search",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "mdb_commonsense",
+    "mdb_commonsense0",
+    "plex_search"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        overlay_files:\n          - default: commonsense\n            template_variables:\n              pre_text: \"Age \" #(1)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-search",
+    "../../../files/filters",
+    "../../config/operations.md#mass-content-rating-update"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

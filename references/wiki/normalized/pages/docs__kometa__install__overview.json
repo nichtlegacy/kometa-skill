@@ -1,0 +1,35 @@
+{
+  "source_path": "docs/kometa/install/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/install/overview.md",
+  "title": "Installing Kometa",
+  "topic": "config",
+  "subtopics": [
+    "install"
+  ],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "services:\n  kometa:\n    image: kometateam/kometa\n    volumes:\n      - /path/to/config:/config\n    restart: unless-stopped",
+    "services:\n  kometa:\n    image: kometateam/kometa\n    container_name: kometa\n    environment:\n      - KOMETA_RUN=true #(1)!\n      - KOMETA_CONFIG=/config/special-config.yml #(2)!\n      - KOMETA_OVERLAYS_ONLY=true #(3)!\n      - KOMETA_RUN_LIBRARIES=Movies #(4)!\n    volumes:\n      - /path/to/config:/config"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/overview",
+    "../environmental.md",
+    "https://github.com/Kometa-Team/Kometa/archive/refs/heads/master.zip",
+    "https://hub.docker.com/r/kometateam/kometa",
+    "https://www.docker.com/101-tutorial/",
+    "walkthroughs/docker.md",
+    "walkthroughs/kubernetes.md",
+    "walkthroughs/local.md",
+    "walkthroughs/qnap.md",
+    "walkthroughs/synology.md",
+    "walkthroughs/unraid.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/sonarr/taglist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/sonarr/taglist.md",
+  "title": "Sonarr Taglist",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "sonarr"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "taglist"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Sonarr Tag1 and Tag2 Series:\n    sonarr_taglist: tag1, tag2",
+    "collections:\n  Sonarr Series Without Tags:\n    sonarr_taglist:"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/sonarr.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

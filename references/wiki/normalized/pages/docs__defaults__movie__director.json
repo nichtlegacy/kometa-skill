@@ -1,0 +1,23 @@
+{
+  "source_path": "docs/defaults/movie/director.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/movie/director.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "movie"
+  ],
+  "file_types": [
+    "collection file",
+    "dynamic collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [
+    "tmdb_person_offset"
+  ],
+  "cross_refs": [
+    "./../../files/dynamic.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

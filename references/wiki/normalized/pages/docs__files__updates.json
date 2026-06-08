@@ -1,0 +1,63 @@
+{
+  "source_path": "docs/files/updates.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/updates.md",
+  "title": "Collection/Playlist Metadata Updates",
+  "topic": "operations",
+  "subtopics": [
+    "plex-search"
+  ],
+  "file_types": [
+    "collection file",
+    "metadata file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "collection_filtering",
+    "collection_mode",
+    "collection_order",
+    "content_rating",
+    "file_background",
+    "file_poster",
+    "file_theme",
+    "hide_items",
+    "letterboxd_description",
+    "name_mapping",
+    "plex_search",
+    "prioritize_assets",
+    "show_items",
+    "sort_title",
+    "tmdb_background",
+    "tmdb_biography",
+    "tmdb_description",
+    "tmdb_list_poster",
+    "tmdb_person",
+    "tmdb_person_offset",
+    "tmdb_poster",
+    "tmdb_profile",
+    "tmdb_summary",
+    "trakt_description",
+    "tvdb_background",
+    "tvdb_description",
+    "tvdb_list_poster",
+    "tvdb_poster",
+    "tvdb_summary",
+    "url_background",
+    "url_poster",
+    "url_theme",
+    "visible_home",
+    "visible_library",
+    "visible_shared"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [
+    "tmdb_person_offset"
+  ],
+  "cross_refs": [
+    "../config/schedule.md",
+    "../kometa/guides/assets.md",
+    "builders/plex/search",
+    "builders/plex/sort-options.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

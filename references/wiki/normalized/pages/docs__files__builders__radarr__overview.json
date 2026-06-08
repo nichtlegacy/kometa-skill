@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/files/builders/radarr/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/radarr/overview.md",
+  "title": "Radarr Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "radarr"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "overview",
+    "radarr_all",
+    "radarr_taglist"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/radarr.md",
+    "all.md",
+    "https://radarr.video/",
+    "taglist.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

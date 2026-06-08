@@ -1,0 +1,71 @@
+{
+  "source_path": "docs/files/filters.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/filters.md",
+  "title": "Filters",
+  "topic": "filters",
+  "subtopics": [
+    "plex-search"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "audio_language",
+    "content_rating",
+    "first_episode_aired",
+    "has_collection",
+    "has_dolby_vision",
+    "has_edition",
+    "has_overlay",
+    "has_stinger",
+    "imdb_keyword",
+    "imdb_list",
+    "last_episode_aired",
+    "last_episode_aired_or_never",
+    "last_played",
+    "minimum_percentage",
+    "minimum_relevant",
+    "minimum_votes",
+    "origin_country",
+    "original_language",
+    "plex_search",
+    "subtitle_language",
+    "talk_show",
+    "tmdb_genre",
+    "tmdb_keyword",
+    "tmdb_status",
+    "tmdb_type",
+    "tvdb_genre"
+  ],
+  "yaml_blocks": [
+    "filters:\n  genre: Action\n  country: Germany",
+    "filters:\n  - genre: Action\n    country: Germany\n  - genre: Comedy\n    country: France",
+    "collections:\n     Movies with Mediastingers:\n       plex_all: true\n       filters:\n         has_stinger: true",
+    "collections:\n     Movies with Editions:\n       plex_all: true\n       filters:\n         has_edition: true",
+    "collections:\n     Summer 2020 Movies:\n       plex_all: true\n       filters:\n         release.after: 5/1/2020\n         release.before: 8/31/2020",
+    "collections:\n     Movies Released in the Last 180 Days:\n       plex_all: true\n       filters:\n         release: 180",
+    "collections:\n     9.0 Movies:\n       plex_all: true\n       filters:\n         user_rating.gte: 9",
+    "collections:\n     Good Adam Sandler Romantic Comedies:\n       plex_search:\n         all:\n           genre: Romance\n           actor: Adam Sandler\n       filters:\n         genre: Comedy\n         user_rating.gte: 7",
+    "collections:\n      Movies with Commentary:\n        plex_all: true\n        filters:\n          audio_track_title: Commentary",
+    "collections:\n      Movies with Audio Codecs containing DTS:\n        plex_all: true\n        filters:\n          audio_codec: DTS",
+    "collections:\n     Daniel Craig only James Bonds:\n       imdb_list:\n         list_id: ls006405458\n       filters:\n         actor: Daniel Craig",
+    "collections:\n     French Romance:\n       plex_search:\n         all:\n           genre: Romance\n       filters:\n         audio_language: Fran\u00e7ais",
+    "collections:\n     Shows That Finished Too Soon:\n       plex_all: true\n       filters:\n         tmdb_status: canceled",
+    "collections:\n     On This Day in Previous Years:\n       plex_all: true\n       filters:\n         history: day"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#special-filters",
+    "../files/builders/plex/search.md",
+    "../files/settings.md#smart-label-definitions",
+    "builders/overview.md",
+    "http://www.mediastinger.com/",
+    "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2",
+    "https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes",
+    "overview.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

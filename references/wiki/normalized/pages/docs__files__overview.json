@@ -1,0 +1,41 @@
+{
+  "source_path": "docs/files/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/overview.md",
+  "title": "Files",
+  "topic": "collections",
+  "subtopics": [
+    "plex-search"
+  ],
+  "file_types": [
+    "collection file",
+    "metadata file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "imdb_search",
+    "only_filter_missing",
+    "plex_all",
+    "plex_search"
+  ],
+  "yaml_blocks": [
+    "collections:\n      My Test Collection 1:\n        plex_search:\n          any:\n            genre: Action\n      My Test Collection 2:\n        imdb_chart: top_movies\n      My Test Collection 3:\n        imdb_search:\n          type: movie\n          limit: 100\n          genre: action\n          votes.gte: 1000\n        plex_search:\n          any:\n            genre: Action",
+    "collections:\n      My Test Collection 1:\n        plex_all: true\n        filters:\n          tmdb_keyword: aftercreditsstinger, duringcreditsstinger",
+    "collections:\n      My Test Collection 1:\n        sync_mode: sync\n        minimum_items: 10\n        plex_search:\n          any:\n            genre: Action",
+    "collections:\n      My Test Collection 1:\n        radarr_add_missing: true\n        imdb_search:\n          type: movie\n          limit: 100\n          genre: action\n          votes.gte: 1000",
+    "collections:\n      My Test Collection 1:\n        summary: This is my test collection's summary\n        plex_search:\n          any:\n            genre: Action",
+    "collections:\n      My Test Collection 1:\n        item_genre: Credits\n        plex_all: true\n        filters:\n          tmdb_keyword: aftercreditsstinger, duringcreditsstinger"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../config/files.md",
+    "arr.md",
+    "builders/overview.md",
+    "filters.md",
+    "item_updates.md",
+    "settings.md",
+    "updates.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

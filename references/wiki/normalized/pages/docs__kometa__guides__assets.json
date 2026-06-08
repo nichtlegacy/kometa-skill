@@ -1,0 +1,41 @@
+{
+  "source_path": "docs/kometa/guides/assets.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/assets.md",
+  "title": "Image Asset Directory Guide",
+  "topic": "yaml",
+  "subtopics": [
+    "guides"
+  ],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "asset_depth",
+    "asset_directory",
+    "asset_folders",
+    "assets_for_all",
+    "assets_for_all_collections",
+    "name_mapping",
+    "show_missing_assets",
+    "trakt_list"
+  ],
+  "yaml_blocks": [
+    "settings:\n  asset_directory: config/assets",
+    "settings:\n  asset_directory:\n    - config/assets\n    - config/more_assets\n    - config/assets_ahoy",
+    "Movies:\n  operations:\n    assets_for_all: true\n    assets_for_all_collections: true",
+    "settings:\n  show_missing_assets: false",
+    "collections:\n      A24 Movies:\n        trakt_list: https://trakt.tv/users/moonilism/lists/a24",
+    "collections:\n      /// < : ** : > \\\\\\:\n        name_mapping: crazy-punctuation-collection\n        trakt_list: https://trakt.tv/users/moonilism/lists/a24"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../config/files.md",
+    "../../config/settings.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,23 @@
+{
+  "source_path": "docs/kometa/scripts/quickstart.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/scripts/quickstart.md",
+  "title": "Untitled",
+  "topic": "config",
+  "subtopics": [
+    "scripts"
+  ],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file",
+    "overlay file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://discord.com/channels/822460010649878528/1335372922306695198"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

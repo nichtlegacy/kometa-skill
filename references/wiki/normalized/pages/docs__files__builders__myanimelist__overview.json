@@ -1,0 +1,62 @@
+{
+  "source_path": "docs/files/builders/myanimelist/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/overview.md",
+  "title": "MyAnimeList Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "myanimelist"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "mal_airing",
+    "mal_all",
+    "mal_favorite",
+    "mal_id",
+    "mal_movie",
+    "mal_ova",
+    "mal_popular",
+    "mal_search",
+    "mal_season",
+    "mal_special",
+    "mal_suggested",
+    "mal_tv",
+    "mal_upcoming",
+    "mal_userlist",
+    "overview"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/myanimelist.md",
+    "airing.md",
+    "all.md",
+    "favorite.md",
+    "https://myanimelist.net/",
+    "https://myanimelist.net/anime/season",
+    "https://myanimelist.net/topanime.php",
+    "https://myanimelist.net/topanime.php?type=airing",
+    "https://myanimelist.net/topanime.php?type=bypopularity",
+    "https://myanimelist.net/topanime.php?type=favorite",
+    "https://myanimelist.net/topanime.php?type=movie",
+    "https://myanimelist.net/topanime.php?type=ova",
+    "https://myanimelist.net/topanime.php?type=special",
+    "https://myanimelist.net/topanime.php?type=tv",
+    "https://myanimelist.net/topanime.php?type=upcoming",
+    "id.md",
+    "movie.md",
+    "ova.md",
+    "popular.md",
+    "search.md",
+    "season.md",
+    "special.md",
+    "suggested.md",
+    "tv.md",
+    "upcoming.md",
+    "userlist.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

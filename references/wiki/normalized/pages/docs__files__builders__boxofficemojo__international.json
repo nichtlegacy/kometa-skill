@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/files/builders/boxofficemojo/international.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/boxofficemojo/international.md",
+  "title": "BoxOfficeMojo International",
+  "topic": "builders",
+  "subtopics": [
+    "boxofficemojo",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "international",
+    "mojo_international",
+    "range_data"
+  ],
+  "yaml_blocks": [
+    "collections:\n\n  Current International Box Office:\n    mojo_international:\n      range: yearly\n      year: current\n\n  Last Year's International Box Office:\n    mojo_international:\n      range: yearly\n      year: current-1\n\n  Last Month's Top 10 German Box Office:\n    mojo_international:\n      range: monthly\n      range_data: current\n      chart: germany\n      year: current-1\n      limit: 10"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.boxofficemojo.com/intl/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

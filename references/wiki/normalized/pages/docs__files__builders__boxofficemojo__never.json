@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/boxofficemojo/never.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/boxofficemojo/never.md",
+  "title": "BoxOfficeMojo Never Hit\"",
+  "topic": "builders",
+  "subtopics": [
+    "boxofficemojo",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "mojo_never",
+    "never"
+  ],
+  "yaml_blocks": [
+    "collections:\n\n  \"Top 100 Domestic Never #1\":\n    mojo_never:\n      chart: domestic\n      limit: 100\n\n  \"Top 100 Domestic Never #10\":\n    mojo_never:\n      chart: domestic\n      never: 10\n      limit: 100\n\n  \"Top 100 German Never #1\":\n    mojo_never:\n      chart: germany\n      limit: 100"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.boxofficemojo.com/charts/overall/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

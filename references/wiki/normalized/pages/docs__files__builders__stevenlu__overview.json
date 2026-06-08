@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/stevenlu/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/stevenlu/overview.md",
+  "title": "StevenLu Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "stevenlu"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "overview",
+    "stevenlu_popular"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://movies.stevenlu.com/",
+    "popular.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

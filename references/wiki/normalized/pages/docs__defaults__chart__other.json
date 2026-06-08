@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/defaults/chart/other.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/chart/other.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "chart",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "stevenlu_popular"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: other_chart\n            template_variables:\n              use_stevenlu: false #(1)!\n              visible_library_commonsense: true #(2)!\n              visible_home_commonsense: true #(3)!\n              visible_shared_commonsense: true #(4)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/stevenlu",
+    "https://mdblist.com/lists/hdlists/top-ten-pirated-movies-of-the-week-torrent-freak-com/",
+    "https://mdblist.com/lists/k0meta/cssfamiliesmovies",
+    "https://mdblist.com/lists/k0meta/cssfamiliesshows"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

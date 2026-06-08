@@ -1,0 +1,23 @@
+{
+  "source_path": "docs/files/builders/plex/watchlist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/plex/watchlist.md",
+  "title": "Plex Watchlist",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "plex"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "watchlist"
+  ],
+  "yaml_blocks": [
+    "collections:\n  My Watchlist:\n    plex_watchlist: critic_rating.desc\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

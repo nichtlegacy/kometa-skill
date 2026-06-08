@@ -1,0 +1,24 @@
+{
+  "source_path": "docs/files/builders/tmdb/chart/trending-daily.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/chart/trending-daily.md",
+  "title": "TMDb Trending Daily",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "chart",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "trending-daily"
+  ],
+  "yaml_blocks": [
+    "collections:\n  TMDb Daily Trending:\n    tmdb_trending_daily: 30\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

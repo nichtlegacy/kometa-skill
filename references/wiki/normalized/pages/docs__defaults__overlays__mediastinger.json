@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/defaults/overlays/mediastinger.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/mediastinger.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "plex_all"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        overlay_files:\n          - default: mediastinger\n            template_variables:\n              font_color: \"#FFFFFF99\" #(1)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-all",
+    "../../../files/filters"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

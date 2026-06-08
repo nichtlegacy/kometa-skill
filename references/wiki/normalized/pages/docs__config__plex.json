@@ -1,0 +1,31 @@
+{
+  "source_path": "docs/config/plex.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/plex.md",
+  "title": "Plex Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file"
+  ],
+  "builder_names": [
+    "clean_bundles",
+    "db_cache",
+    "empty_trash",
+    "verify_ssl"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://github.com/BrenekH/go-plexauth",
+    "https://github.com/Kometa-Team/Plex-OAuth",
+    "https://support.plex.tv/articles/200289326-emptying-library-trash/",
+    "https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/",
+    "https://support.plex.tv/articles/226836308-help/",
+    "https://utilities.kometa.wiki/plex-oauth",
+    "https://www.plex.tv/",
+    "schedule.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

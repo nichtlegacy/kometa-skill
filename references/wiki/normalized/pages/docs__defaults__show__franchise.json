@@ -1,0 +1,31 @@
+{
+  "source_path": "docs/defaults/show/franchise.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/show/franchise.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "show",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "dynamic collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n      TV Shows:\n        collection_files:\n          - default: franchise\n            template_variables:\n              append_data:\n                \"31917\": Pretty Little Liars #(1)!\n              append_addons:\n                31917: [46958, 79863, 110531] #(2)!\n              sonarr_add_missing: true #(3)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/dynamic",
+    "./../../../../movie/franchise",
+    "https://www.themoviedb.org/tv/110531",
+    "https://www.themoviedb.org/tv/31917-pretty-little-liars",
+    "https://www.themoviedb.org/tv/46958",
+    "https://www.themoviedb.org/tv/79863"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

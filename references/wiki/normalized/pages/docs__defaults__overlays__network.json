@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/defaults/overlays/network.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/network.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "plex-search",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "plex_search"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      TV Shows:\n        overlay_files:\n          - default: network\n            template_variables:\n              style: white #(1)!\n              vertical_offset: 390 #(2)!\n          - default: network\n            template_variables:\n              vertical_offset: 390 #(2)!\n              builder_level: season #(3)!\n          - default: network\n            template_variables:\n              vertical_offset: 390 #(2)!\n              builder_level: episode #(4)!"
+  ],
+  "template_variables": [
+    "template_variables",
+    "vertical_offset"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-search"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

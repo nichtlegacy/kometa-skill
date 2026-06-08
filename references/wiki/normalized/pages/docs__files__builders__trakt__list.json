@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/files/builders/trakt/list.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/trakt/list.md",
+  "title": "Trakt List",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "trakt"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "list",
+    "trakt_list",
+    "trakt_list_details"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Christmas:\n    trakt_list:\n      - https://trakt.tv/users/movistapp/lists/christmas-movies\n      - https://trakt.tv/users/2borno2b/lists/christmas-movies-extravanganza\n    sync_mode: sync",
+    "collections:\n  Reddit Top 250:\n    trakt_list: https://trakt.tv/users/jaygreene/lists/reddit-top-250-2019-edition\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Reddit Top 250:\n    trakt_list_details: https://trakt.tv/users/jaygreene/lists/reddit-top-250-2019-edition\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/trakt.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

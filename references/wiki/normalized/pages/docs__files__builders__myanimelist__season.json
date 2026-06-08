@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/files/builders/myanimelist/season.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/season.md",
+  "title": "MyAnimeList Seasonal",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "myanimelist"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "season",
+    "sort_by",
+    "starting_only"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Current Anime Season:\n    mal_season:\n      sort_by: members\n      limit: 50\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Fall 2020 Anime:\n    mal_season:\n      season: fall\n      year: 2020\n      limit: 50\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/myanimelist.md",
+    "https://myanimelist.net/anime/season",
+    "https://myanimelist.net/forum/?topicid=2030371"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

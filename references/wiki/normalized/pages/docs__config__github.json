@@ -1,0 +1,21 @@
+{
+  "source_path": "docs/config/github.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/github.md",
+  "title": "GitHub Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token",
+    "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic",
+    "https://github.com/",
+    "https://github.com/settings/tokens"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

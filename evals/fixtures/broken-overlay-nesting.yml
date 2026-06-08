@@ -1,0 +1,6 @@
+overlays:
+  Resolution:
+  builder_level: show
+    plex_search:
+      all:
+        resolution.not: 4K

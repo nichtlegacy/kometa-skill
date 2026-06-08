@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/kometa/environmental.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/environmental.md",
+  "title": "Run Commands & Environment Variables",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "trakt_list"
+  ],
+  "yaml_blocks": [
+    "collections:\n              Marvel Cinematic Universe:\n                test: true                  # HERE\n                trakt_list: https://trakt.tv/users/jawann2002/lists/marvel-cinematic-universe-movies?sort=rank,asc\n                smart_label: release.desc",
+    "tmdb:\n          apikey: <<mysecret>>"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#collections-only",
+    "#debug",
+    "#run",
+    "../files/settings/#smart-label-definitions"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

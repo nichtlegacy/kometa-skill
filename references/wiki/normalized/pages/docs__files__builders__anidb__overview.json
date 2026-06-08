@@ -1,0 +1,31 @@
+{
+  "source_path": "docs/files/builders/anidb/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anidb/overview.md",
+  "title": "AniDB Builders",
+  "topic": "builders",
+  "subtopics": [
+    "anidb",
+    "builders"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "anidb_id",
+    "anidb_relation",
+    "anidb_tag",
+    "anidb_tag_name",
+    "overview"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://anidb.net/",
+    "id.md",
+    "relation.md",
+    "tag.md",
+    "tag_name.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

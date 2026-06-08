@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/config/tmdb.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/tmdb.md",
+  "title": "TMDb Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml"
+  ],
+  "builder_names": [
+    "cache_expiration"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../files/builders/tmdb/overview.md#tmdb-chart-builders",
+    "https://developer.themoviedb.org/reference/authentication-validate-key",
+    "https://developers.themoviedb.org/3/getting-started/introduction",
+    "https://en.wikipedia.org/wiki/ISO_3166-1#Current_codes",
+    "https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes",
+    "https://www.themoviedb.org/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

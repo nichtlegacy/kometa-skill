@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/anilist/trending.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anilist/trending.md",
+  "title": "AniList Trending",
+  "topic": "builders",
+  "subtopics": [
+    "anilist",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "trending"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Trending Anime:\n    anilist_trending: 10\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://anilist.co/search/anime/trending"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

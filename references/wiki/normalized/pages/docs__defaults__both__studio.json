@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/defaults/both/studio.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/both/studio.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "both",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "dynamic collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: studio\n            template_variables:\n              append_include:\n                - Big Bull Productions #(1)!\n              sort_by: title.asc\n              collection_mode: show_items #(2)!\n              sep_style: gray #(3)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/dynamic",
+    "../separators.md#separator-styles"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

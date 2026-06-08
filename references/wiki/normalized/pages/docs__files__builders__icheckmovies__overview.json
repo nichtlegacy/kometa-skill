@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/icheckmovies/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/icheckmovies/overview.md",
+  "title": "ICheckMovies Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "icheckmovies"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "icheckmovies_list",
+    "overview"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.icheckmovies.com/",
+    "list.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

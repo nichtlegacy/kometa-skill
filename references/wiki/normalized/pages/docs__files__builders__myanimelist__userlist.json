@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/files/builders/myanimelist/userlist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/userlist.md",
+  "title": "MyAnimeList UserList",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "myanimelist"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "last_updated",
+    "on_hold",
+    "plan_to_watch",
+    "sort_by",
+    "start_date",
+    "userlist"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Currently Watching Anime:\n    mal_userlist:\n      username: \"@me\"\n      status: watching\n      sort_by: score\n      limit: 500\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/myanimelist.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

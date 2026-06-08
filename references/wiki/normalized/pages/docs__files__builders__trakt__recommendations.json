@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/files/builders/trakt/recommendations.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/trakt/recommendations.md",
+  "title": "Trakt Recommendations",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "trakt"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "recommendations"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Trakt Recommendations:\n    trakt_recommendations: 30\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/trakt.md",
+    "https://trakt.docs.apiary.io/#reference/recommendations/movies/get-movie-recommendations",
+    "https://trakt.docs.apiary.io/#reference/recommendations/shows/get-show-recommendations"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

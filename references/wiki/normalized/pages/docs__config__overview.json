@@ -1,0 +1,40 @@
+{
+  "source_path": "docs/config/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/overview.md",
+  "title": "Config File",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "playlist file"
+  ],
+  "builder_names": [
+    "playlist_files"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../kometa/scripts/quickstart.md",
+    "anidb.md",
+    "github.md",
+    "gotify.md",
+    "https://github.com/Kometa-Team/Kometa/blob/master/config/config.yml.template",
+    "libraries.md",
+    "mdblist.md",
+    "myanimelist.md",
+    "notifiarr.md",
+    "ntfy.md",
+    "omdb.md",
+    "playlists.md",
+    "plex.md",
+    "radarr.md",
+    "settings.md",
+    "sonarr.md",
+    "tautulli.md",
+    "tmdb.md",
+    "trakt.md",
+    "webhooks.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

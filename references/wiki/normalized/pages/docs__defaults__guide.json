@@ -1,0 +1,41 @@
+{
+  "source_path": "docs/defaults/guide.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/guide.md",
+  "title": "Defaults Usage Guide",
+  "topic": "defaults",
+  "subtopics": [
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "overlay_files",
+    "template_variable",
+    "visible_home",
+    "visible_library",
+    "visible_shared"
+  ],
+  "yaml_blocks": [
+    "libraries:\n  Movies:\n    collection_files:\n    - default: actor\n    - default: genre\n    overlay_files:\n    - default: ribbon\n    - default: ratings",
+    "libraries:\n  TV Shows:\n    collection_files:\n      - default: imdb\n        template_variables:\n          use_popular: false\n          use_lowest: false\n          visible_library_top: true\n          visible_home_top: true\n          visible_shared_top: true\n          collection_order: alpha #(1)!\n          schedule: weekly(wednesday) #(2)!\n    overlay_files:\n      - default: resolution\n        template_variables:\n          use_480p: false\n          use_edition: false #(3)!\n          horizontal_align: right #(4)!"
+  ],
+  "template_variables": [
+    "horizontal_align",
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../files/collections.md",
+    "../files/overlays.md",
+    "collections.md",
+    "https://github.com/Kometa-Team/Default-Images",
+    "https://github.com/sponsors/meisnate12",
+    "overlay_variables.md",
+    "overlays.md",
+    "overlays/resolution.md",
+    "shared.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

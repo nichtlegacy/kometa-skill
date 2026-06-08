@@ -1,0 +1,10 @@
+{
+  "upstream_repo": "Kometa-Team/Community-Configs",
+  "upstream_branch": "master",
+  "upstream_commit_sha": "10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe",
+  "upstream_path": "cpt-kuesel/__OverlayCreation/english_lozenges.txt",
+  "upstream_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe/cpt-kuesel/__OverlayCreation/english_lozenges.txt",
+  "author": "cpt-kuesel",
+  "role": "overlay",
+  "mirrored_at": "2026-06-08T15:53:55+00:00"
+}

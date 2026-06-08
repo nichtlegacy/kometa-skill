@@ -1,0 +1,36 @@
+{
+  "source_path": "docs/defaults/chart/letterboxd.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/chart/letterboxd.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "chart",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "1001_movies",
+    "afi_100",
+    "black_directors",
+    "boxofficemojo_100",
+    "cache_builders",
+    "imdb_top_250",
+    "most_fans",
+    "sight_sound",
+    "top_500",
+    "women_directors"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: letterboxd\n            template_variables:\n              use_imdb_top_250: true #(1)!\n              use_oscars: true #(2)!\n              use_cannes: true #(3)!\n              visible_library_top_250: true #(4)!\n              visible_home_top_250: true #(5)!\n              visible_shared_top_250: true #(6)!\n              cache_builders: 7 #(7)!\n              cache_builders_1001_movies: 30 #(8)!\n              cache_builders_edgarwright: 30 #(9)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/letterboxd"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

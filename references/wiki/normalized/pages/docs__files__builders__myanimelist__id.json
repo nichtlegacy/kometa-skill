@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/myanimelist/id.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/id.md",
+  "title": "MyAnimeList ID",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "myanimelist"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "id"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Cowboy Bebop:\n    mal_id: 23, 219"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/myanimelist.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

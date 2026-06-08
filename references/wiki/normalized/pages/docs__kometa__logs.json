@@ -1,0 +1,31 @@
+{
+  "source_path": "docs/kometa/logs.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/logs.md",
+  "title": "Log files and where to find them",
+  "topic": "debug",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "trakt_list"
+  ],
+  "yaml_blocks": [
+    "templates:\n  Collection:\n    cache_builders: 30\n    sync_mode: sync\n    sort_title: ZZZ-<<source>>-<<collection_name>>\n\ncollections:   <<< THIS LINE WAS MISSING\n  Cached for 30 Days:\n    template: {name: Collection, source: Looper}\n    summary: \"\"\n    trakt_list:\n      - https://trakt.tv/users/kesleyalfa/lists/year-2011",
+    "templates:\n  Collection:\n    cache_builders: 30\n    sync_mode: sync\n    sort_title: ZZZ-<<source>>-<<collection_name>>\n\ncollections:   <<< THIS LINE WAS MISSING\n  Cached for 30 Days:\n    template: {name: Collection, source: Looper}\n    collection_order: custom                         <<<<  THIS KEY\n    summary: \"\"\n    collection_order: custom                         <<<<  DUPLICATED HERE\n    trakt_list:\n      - https://trakt.tv/users/kesleyalfa/lists/year-2011"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#checking-kometa-version",
+    "#locating-log-files",
+    "https://code.visualstudio.com/",
+    "https://kometa.wiki/en/latest/discord/",
+    "https://www.sublimetext.com/",
+    "install/walkthroughs/local.md#i-want-to-update-to-the-latest-version-of-the-current-kometa-branch"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

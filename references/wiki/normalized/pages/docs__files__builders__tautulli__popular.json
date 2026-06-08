@@ -1,0 +1,31 @@
+{
+  "source_path": "docs/files/builders/tautulli/popular.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tautulli/popular.md",
+  "title": "Tautulli Popular",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "tautulli"
+  ],
+  "file_types": [
+    "collection file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "list_days",
+    "list_minimum",
+    "list_size",
+    "popular"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Most Popular Movies (30 Days):\n    sync_mode: sync\n    collection_order: custom\n    tautulli_popular:\n      list_days: 30\n      list_size: 10",
+    "collections:\n  Plex Popular:\n    tautulli_popular:\n      list_days: 30\n      list_size: 20\n    tautulli_watched:\n      list_days: 30\n      list_size: 20\n    sync_mode: sync\n    summary: Movies Popular on Plex\n    collection_order: alpha",
+    "playlists:\n  Plex Popular:\n    libraries: Movies\n    tautulli_popular:\n      list_days: 30\n      list_size: 20\n    sync_mode: sync\n    summary: Movies Popular on Plex"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/tautulli.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,50 @@
+{
+  "source_path": "docs/kometa/install/walkthroughs/synology.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/install/walkthroughs/synology.md",
+  "title": "Untitled",
+  "topic": "config",
+  "subtopics": [
+    "install",
+    "walkthroughs"
+  ],
+  "file_types": [
+    "config.yml"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../environmental.md",
+    "./../../../assets/images/kometa/install/synology/dsm72-01.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-02.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-03.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-04.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-05.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-06.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-07.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-08.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-09.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-10.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-11.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-12.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-13.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-14.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-15.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-16.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-17.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-18.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-19.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-20.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-21.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-22.png",
+    "./../../../assets/images/kometa/install/synology/dsm72-23.png",
+    "./../../../assets/images/kometa/install/synology/synology-01.png",
+    "./../../../assets/images/kometa/install/synology/synology-02.png",
+    "./../../../assets/images/kometa/install/synology/synology-03.png",
+    "./../../../assets/images/kometa/install/synology/synology-04.png",
+    "./../../../assets/images/kometa/install/synology/synology-05.png",
+    "./../../../assets/images/kometa/install/synology/synology-06.png"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

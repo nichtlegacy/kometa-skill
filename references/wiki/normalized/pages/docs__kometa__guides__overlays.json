@@ -1,0 +1,35 @@
+{
+  "source_path": "docs/kometa/guides/overlays.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/overlays.md",
+  "title": "Overlays Guide",
+  "topic": "yaml",
+  "subtopics": [
+    "guides",
+    "plex-search"
+  ],
+  "file_types": [
+    "collection file",
+    "metadata file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "assets_for_all",
+    "build_collection",
+    "plex_search",
+    "prioritize_assets",
+    "reapply_overlays"
+  ],
+  "yaml_blocks": [
+    "collections:\n      Remove Overlay Labels:\n        build_collection: false\n        builder_level: season\n        item_label.remove: Overlay\n        plex_search:\n          all:\n            season_label: Overlay\n            title:  NAME OF SHOW HERE",
+    "collections:\n      Remove Overlay Labels:\n        build_collection: false\n        builder_level: episode\n        item_label.remove: Overlay\n        plex_search:\n          all:\n            episode_label: Overlay\n            title:  NAME OF SHOW HERE"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../defaults/overlays.md",
+    "../../files/overlays.md",
+    "./assets.md",
+    "https://raw.githubusercontent.com/Kometa-Team/Cookbook/refs/heads/main/cookbook/overlay-application-workflow.png"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

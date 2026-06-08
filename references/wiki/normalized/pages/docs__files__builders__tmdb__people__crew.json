@@ -1,0 +1,24 @@
+{
+  "source_path": "docs/files/builders/tmdb/people/crew.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/people/crew.md",
+  "title": "TMDb Crew",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "people",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "crew",
+    "tmdb_crew",
+    "tmdb_crew_details"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,23 @@
+{
+  "source_path": "docs/files/builders/imdb/id.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/imdb/id.md",
+  "title": "IMDb ID",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "imdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "id"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Star Wars (Animated Shows):\n    imdb_id: tt0458290, tt2930604"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

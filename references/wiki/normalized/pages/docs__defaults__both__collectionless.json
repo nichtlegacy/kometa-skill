@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/defaults/both/collectionless.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/both/collectionless.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "both",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "plex_collectionless"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        template_variables:\n          collection_mode: hide_items #(1)!\n        collection_files:\n          - default: collectionless\n            template_variables:\n              exclude:\n                - Marvel Cinematic Universe #(2)!\n              collection_order: release #(3)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-collectionless",
+    "../../files/builders/plex/collectionless.md",
+    "../movie/franchise.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

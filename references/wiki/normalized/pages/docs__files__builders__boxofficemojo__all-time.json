@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/files/builders/boxofficemojo/all-time.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/boxofficemojo/all-time.md",
+  "title": "BoxOfficeMojo All Time",
+  "topic": "builders",
+  "subtopics": [
+    "boxofficemojo",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "all-time",
+    "content_rating_filter",
+    "mojo_all_time"
+  ],
+  "yaml_blocks": [
+    "collections:\n\n  Top 100 Domestic All Time Grosses:\n    mojo_all_time:\n      chart: domestic\n      limit: 100\n\n  Top 100 Worldwide All Time Grosses:\n    mojo_all_time:\n      chart: worldwide\n      limit: 100\n\n  Top 10 Domestic All Time G Movie Grosses:\n    mojo_all_time:\n      chart: domestic\n      content_rating_filter: g\n      limit: 10"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.boxofficemojo.com/charts/overall/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/files/builders/tvdb/list.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tvdb/list.md",
+  "title": "TVDb List",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "tvdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "list",
+    "tvdb_list",
+    "tvdb_list_details"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Arrowverse:\n    tvdb_list: https://www.thetvdb.com/lists/arrowverse\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Saved by the Bell:\n    tvdb_list: https://www.thetvdb.com/lists/6957\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Arrowverse:\n    tvdb_list_details: https://www.thetvdb.com/lists/arrowverse\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.thetvdb.com/lists",
+    "https://www.thetvdb.com/lists/custom"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

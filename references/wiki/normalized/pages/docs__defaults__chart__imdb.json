@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/defaults/chart/imdb.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/chart/imdb.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "chart",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "imdb_chart"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: imdb\n            template_variables:\n              use_lowest: false #(1)!\n              visible_library_top: true #(2)!\n              visible_home_top: true #(3)!\n              visible_shared_top: true #(4)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/imdb#imdb-chart"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

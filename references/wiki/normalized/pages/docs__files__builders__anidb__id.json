@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/anidb/id.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anidb/id.md",
+  "title": "AniDB ID",
+  "topic": "builders",
+  "subtopics": [
+    "anidb",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "id"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Sword Art Online Shows:\n    anidb_id: 8692, 8691, 13494",
+    "collections:\n  Sword Art Online Shows:\n    anidb_id: \n     - 8692\n     - 8691\n     - 13494",
+    "collections:\n  Sword Art Online Shows:\n    anidb_id: https://anidb.net/anime/8692, https://anidb.net/anime/8691, https://anidb.net/anime/13494"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

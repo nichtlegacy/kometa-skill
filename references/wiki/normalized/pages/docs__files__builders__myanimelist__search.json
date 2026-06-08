@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/files/builders/myanimelist/search.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/search.md",
+  "title": "MyAnimeList Search",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "myanimelist"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "content_rating",
+    "mal_search",
+    "search",
+    "sort_by"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Top Action Anime:\n    mal_search:\n      limit: 100\n      sort_by: score.desc\n      genre: Action\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/myanimelist.md",
+    "https://myanimelist.net/anime.php"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

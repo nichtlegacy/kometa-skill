@@ -1,0 +1,70 @@
+{
+  "source_path": "docs/config/libraries.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/libraries.md",
+  "title": "Library Attributes",
+  "topic": "config",
+  "subtopics": [
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "metadata file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "cutoff_search",
+    "library_name",
+    "overlay_files",
+    "reapply_overlays",
+    "remove_overlays",
+    "report_path",
+    "reset_overlays",
+    "schedule_overlays"
+  ],
+  "yaml_blocks": [
+    "libraries:\n          Movies01:\n            library_name: Movies\n          Movies02:\n            library_name: Movies\n            plex:\n              url: http://192.168.1.35:32400\n              token: ####################\n          TV Shows:\n          Anime:\n        plex:\n          url: http://192.168.1.12:32400\n          token: ####################",
+    "libraries:\n          FrenchLibrary:\n            library_name: Films\n            template_variables:\n              language: fr\n              sep_style: gray",
+    "libraries:\n          TV Shows:\n            collection_files:\n              - file: config/TV Shows.yml\n              - default: tmdb\n              - default: network",
+    "libraries:\n          TV Shows:",
+    "libraries:\n          TV Shows:\n            metadata_files:\n              - file: config/metadata.yml",
+    "libraries:\n          TV Shows:\n            collection_files:\n              - file: config/TV Shows.yml\n            overlay_files:\n              - file: config/Overlays.yml",
+    "libraries:\n          Movies:\n            report_path: /config/My Movie Report.yml",
+    "libraries:\n          Movies:\n            report_path: /config/reports/Movies.yml\n            collection_files:\n              - file: config/Movies.yml\n            overlay_files:\n              - file: config/Overlays.yml",
+    "libraries:\n          Movies:\n            template_variables:\n              collection_mode: hide_items\n            collection_files:\n              - file: config/Movies.yml\n            overlay_files:\n              - file: config/Overlays.yml",
+    "libraries:\n          TV Shows:\n            schedule: weekly(sunday)\n            collection_files:\n              - file: config/TV Shows.yml\n            overlay_files:\n              - file: config/Overlays.yml",
+    "libraries:\n          Movies:\n            collection_files:\n              - default: imdb\n            operations:\n              mass_critic_rating_update: tmdb\n              split_duplicates: true",
+    "libraries:\n              Movies:\n                remove_overlays: true\n                collection_files:\n                  - file: config/Movies.yml\n                overlay_files:\n                  - file: config/Overlays.yml",
+    "libraries:\n              Movies:\n                reapply_overlays: true\n                collection_files:\n                  - file: config/Movies.yml\n                overlay_files:\n                  - file: config/Overlays.yml",
+    "libraries:\n              Movies:\n                reset_overlays: tmdb\n                collection_files:\n                  - file: config/Movies.yml\n                overlay_files:\n                  - file: config/Overlays.yml",
+    "libraries:\n          TV Shows:\n            schedule_overlays: weekly(sunday)\n            collection_files:\n              - file: config/TV Shows.yml\n            overlay_files:\n              - file: config/Overlays.yml",
+    "libraries:\n          Movies:\n            collection_files:\n              - default: imdb\n            settings:\n              asset_directory: config/assets/Movies",
+    "libraries:\n          Movies:\n            collection_files:\n              - file: config/Movies.yml\n          Movies_on_Second_Plex:\n            library_name: Movies\n            collection_files:\n              - file: config/Movies.yml\n            plex:\n              url: http://plex.boing.bong\n              token: SOME_TOKEN\n              timeout: 360\n              db_cache: 8192\n        ...\n        plex:\n          url: http://plex.bing.bang\n          token: SOME_TOKEN\n          timeout: 60\n          db_cache: 4096\n          clean_bundles: false\n          empty_trash: false\n          optimize: false\n        ...",
+    "libraries:\n          Library01:     # this library uses the default radarr config\n            collection_files:\n              - file: config/Movies.yml\n\n          Library02:     # this library overrides radarr root path and profile\n            collection_files:\n              - file: config/Movies.yml\n            radarr:\n              root_folder_path: /data/media/movies/tony\n              quality_profile: Better\n\n          Library03:      # this library overrides radarr quality profile\n            collection_files:\n              - file: config/Movies.yml\n            radarr:\n              quality_profile: Best\n\n          Library04:      # this library uses the 4K radarr instance\n            collection_files:\n              - file: config/Movies.yml\n            radarr:\n              url: https://radarr-4k.bing.bang\n              token: SOME_OTHER_TOKEN\n              root_folder_path: /data/media/movies/geezer\n              quality_profile: Bestest\n\n          Library05:      # movies get added by a custom script so they should get added to radarr-4k\n            collection_files:\n              - file: config/Movies.yml\n            radarr:\n              url: https://radarr-4k.bing.bang\n              token: SOME_OTHER_TOKEN\n              root_folder_path: /data/media/movies/bill\n              quality_profile: Bestest\n              add_existing: true\n              radarr_path: /data/media/movies/bill\n              plex_path: /mnt/unionfs/movies/bill\n        ...\n        radarr:\n          url: https://radarr.bing.bang\n          token: SOME_TOKEN\n          quality_profile: Good\n          add_missing: true\n          add_existing: false\n          upgrade_existing: false\n          monitor_existing: false\n          root_folder_path: /movies\n          monitor: false\n          availability: released\n          tag:\n          search: false\n          radarr_path:\n          plex_path:\n        ...",
+    "libraries:\n          Library01:     # this library uses the default sonarr config\n            collection_files:\n              - file: config/TV.yml\n\n          Library02:     # this library overrides sonarr root path and profile\n            collection_files:\n              - file: config/TV.yml\n            sonarr:\n              root_folder_path: /data/media/shows/tony\n              quality_profile: Better\n\n          Library03:      # this library overrides sonarr quality profile\n            collection_files:\n              - file: config/TV.yml\n            sonarr:\n              quality_profile: Best\n\n          Library04:      # this library uses the 4K sonarr instance\n            collection_files:\n              - file: config/TV.yml\n            sonarr:\n              url: https://sonarr-4k.bing.bang\n              token: SOME_OTHER_TOKEN\n              root_folder_path: /data/media/shows/geezer\n              quality_profile: Bestest\n\n          Library05:      # shows get added by a custom script so they should get added to sonarr-4k\n            collection_files:\n              - file: config/TV.yml\n            sonarr:\n              url: https://sonarr-4k.bing.bang\n              token: SOME_OTHER_TOKEN\n              root_folder_path: /data/media/shows/bill\n              quality_profile: Bestest\n              add_existing: true\n              sonarr_path: /data/media/shows/bill\n              plex_path: /mnt/unionfs/shows/bill\n\n        ...\n        sonarr:\n          url: https://sonarr.bing.bang\n          token: SOME_TOKEN\n          add_missing: false\n          add_existing: false\n          upgrade_existing: false\n          monitor_existing: false\n          root_folder_path: /data/media/shows/ozzy\n          monitor: all\n          quality_profile: Good\n          language_profile: English\n          series_type: standard\n          season_folder: true\n          tag:\n          search: false\n          cutoff_search: false\n          sonarr_path:\n          plex_path:\n        ...",
+    "libraries:\n              Movies:\n                collection_files:\n                  - file: config/Movies.yml\n              TV Shows:\n                collection_files:\n                  - file: config/TV.yml\n                tautulli:\n                  url: http://192.168.1.14:8659\n                  apikey: SOME_KEY\n            ...\n            tautulli:\n              url: http://192.168.1.12:8659\n              apikey: SOME_KEY\n            ...",
+    "libraries:\n      Movies:\n        collection_files:\n          - file: config/Movies.yml\n          - default: imdb\n          - default: studio\n          - default: genre\n          - default: actor\n        operations:\n          mass_critic_rating_update: tmdb\n          split_duplicates: true\n      TV Shows:\n        collection_files:\n          - file: config/TV Shows.yml\n          - default: tmdb\n          - default: network\n        remove_overlays: false\n        overlay_files:\n          - file: config/Overlays.yml\n      TV Shows On Second Plex:\n        library_name: TV Shows\n        plex:\n          url: http://192.168.1.98:32400\n          token: ####################\n        collection_files:\n          - file: config/TV Shows.yml\n          - default: tmdb\n          - default: network\n      Anime:\n        collection_files:\n          - file: config/Anime.yml\n          - default: myanimelist\n        radarr:\n          url: http://192.168.1.45:7878\n          token: ################################\n          root_folder_path: S:/Anime\n        settings:\n          asset_directory: config/assets/anime\n    plex:\n      url: http://192.168.1.12:32400\n      token: ####################\n    radarr:\n      url: http://192.168.1.12:7878\n      token: ################################\n      add: true\n      root_folder_path: S:/Movies\n      monitor: true\n      availability: announced\n      quality_profile: HD-1080p\n      tag: kometa\n      search: false"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../files/collections.md",
+    "../files/metadata.md",
+    "../files/overlays.md",
+    "../files/templates.md#template-variables",
+    "../kometa/scripts/imagemaid.md",
+    "files.md",
+    "https://translations.kometa.wiki/",
+    "operations.md",
+    "overview.md",
+    "plex.md",
+    "radarr.md",
+    "schedule.md",
+    "settings.md",
+    "sonarr.md",
+    "tautulli.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

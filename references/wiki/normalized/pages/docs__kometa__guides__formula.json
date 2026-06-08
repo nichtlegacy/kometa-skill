@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/kometa/guides/formula.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/formula.md",
+  "title": "Formula 1 Metadata Guide",
+  "topic": "yaml",
+  "subtopics": [
+    "guides"
+  ],
+  "file_types": [
+    "collection file",
+    "metadata file"
+  ],
+  "builder_names": [
+    "f1_season"
+  ],
+  "yaml_blocks": [
+    "metadata:\n  Season 2021:\n    f1_season: 2021\n    round_prefix: true\n  Season 2020:\n    f1_season: 2020\n    round_prefix: true"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.reddit.com/r/PleX/comments/tdzp8x/formula_1_library_with_automatic_metadata/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

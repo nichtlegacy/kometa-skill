@@ -1,0 +1,56 @@
+{
+  "source_path": "docs/kometa/install/files.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/install/files.md",
+  "title": "Configuration Files",
+  "topic": "config",
+  "subtopics": [
+    "install",
+    "plex-search",
+    "template-variables"
+  ],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "collection_order",
+    "content_rating",
+    "playlist_files",
+    "plex_search",
+    "tmdb_list",
+    "trakt_list"
+  ],
+  "yaml_blocks": [
+    "libraries:\n  Movies:\n    collection_files:\n      - default: imdb\n      - default: genre\n    overlay_files:\n      - default: resolution\n      - default: ribbon",
+    "libraries:\n  Movies:\n    collection_files:\n      - default: imdb\n        template_variables:\n          use_lowest: false \n      - default: genre\n        template_variables:\n          sep_style: red \n    overlay_files:\n      - default: resolution\n        template_variables:\n          use_576p: false\n          use_480p: false\n      - default: ribbon\n        template_variables:\n          style: black\n          weight_metacritic: 35\n          use_common: false",
+    "- default: whatever",
+    "- file: internal/path/to/whatever.yml",
+    "collections: \n  Top 50 Grossing Films of All Time (Worldwide):\n    tmdb_list: 10",
+    "libraries:\n  Movies:\n    collection_files:\n      - file: config/my-neat-collection.yml",
+    "overlays:\n  4K:\n    plex_search:\n      all:\n        resolution: 4K",
+    "libraries:\n  Movies:\n    overlay_files:\n      - file: config/my-neat-overlay.yml",
+    "metadata:\n  Godzilla (1954):\n    match:\n      title: Godzilla\n      year: 1954\n    content_rating: R",
+    "libraries:\n  Movies:\n    metadata_files:\n      - file: config/my-neat-metadata.yml",
+    "playlists: \n  Marvel Cinematic Universe Chronological Order:\n    trakt_list: https://trakt.tv/users/donxy/lists/marvel-cinematic-universe",
+    "playlists: \n  Marvel Cinematic Universe Chronological Order:\n    libraries: My Movie Library, My TV Library, My 4K Library  \n    trakt_list: https://trakt.tv/users/donxy/lists/marvel-cinematic-universe",
+    "libraries:\n  Movies:\n    ...\n  TV Shows:\n    ...\nplaylist_files:\n  - file: config/my-neat-playlist.yml"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../config/overview.md",
+    "../../defaults/guide.md",
+    "../../files/builders/overview.md",
+    "../../files/collections.md",
+    "../../files/metadata.md",
+    "../../files/overlays.md",
+    "../../files/overview.md",
+    "../../files/playlists.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

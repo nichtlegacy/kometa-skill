@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/defaults/both/resolution.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/both/resolution.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "both",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "dynamic collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: resolution\n            template_variables:\n              sep_style: green #(1)!\n              exclude:\n                - sd #(2)!\n              sort_by: title.asc"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/dynamic",
+    "../separators.md#separator-styles"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

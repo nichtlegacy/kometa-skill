@@ -1,0 +1,100 @@
+############################
+#        LGBT / Pride      #
+############################
+
+# Note: You need at least 1 film in your collection with LGBTQ+ in its Plex Genres or it may fail
+# OR remove all LGBTQ+ in the 'item_genre:' below.
+
+templates:
+  Collection:
+    optional:
+      - poster
+    url_poster: <<poster>>
+    sync_mode: sync
+    collection_order: release
+    sort_title: "+!016_<<collection_name>>"
+
+collections: 
+
+################ LGBTQ+ Film Collections / Sets ########
+
+  Another Gay Movie Collection:   # 
+     template:
+      name: Collection  
+     tmdb_collection: 102008 # https://www.themoviedb.org/collection/102008-another-gay-movie-collection
+     url_poster: "https://www.themoviedb.org/t/p/w1280/xbPefIXNaCwLcSdiHkOOmGQdYg5.jpg"
+     sort_title: "!AnGay" 
+     item_genre: [ LGBTQ+, Comedy, Romance ] 
+     item_label: [ LGBTQ+, LGBT  ] 
+     summary: "Both Another Gay movies including Another Gay Movie and Another Gay Sequel. Laugh out loud gay comedy bitches!"
+
+  Bearcity Collection:   # 
+     template:
+      name: Collection  
+     tmdb_collection: 192999 # https://www.themoviedb.org/collection/192999-bearcity-collection
+     url_poster: "https://www.themoviedb.org/t/p/w1280/wnUhC9KvYtsELi1jsJb1D3x4HNt.jpg"
+     sort_title: "!Bear" 
+     item_genre: [ LGBTQ+, Drama, Comedy, Romance ] 
+     item_label: [ LGBTQ+ ] 
+     summary: "The BearCity films, directed by Douglas Langway, beginning with Bearcity in 2010. Romance can be hairy."
+
+  Boys Briefs 1:   # https://www.imdb.com/title/tt0346647/mediaviewer/rm4285546753/?ref_=tt_ph_2
+     imdb_id: 
+      - tt0344787  # The Absolution of Anthony (1997) 
+      - tt0257187  # Smear (1998)
+      - tt0347028  # Front Room (1997)
+      - tt0346961  # Fairy Tale (1998)
+      - tt0346979  # Ferkel (also Piglets) (1999)
+      - tt0348110  # Stanley Beloved (1998)
+     url_poster: "https://www.themoviedb.org/t/p/w1280/cIqAQiNFRI4wfUrBYM6Ks7I0t6j.jpg"
+     sort_title: "!BB01" 
+     item_genre: [ LGBTQ+ ] 
+     item_label: [ LGBTQ+, LGBT, Shorts, Boys Briefs ] 
+     summary: "Reunion of six short films having homosexuality as theme: The Absolution of Anthony, by Dean Slotar, depicting a 16-year-old boy living with a Catholic grandfather in Bronx; Smear, by Sam Zalutsky, telling the story of a boy who is in love with a straight friend; Front Room, by Pierre Yves Clouin, an experimental short showing a gay physical relationship; Fairy Tale, by David Kittredge, when a man decides to introduce his boyfriend to his homophobic family; Ferkel or Piglets, by Luc Feit, showing an old lady who tries to ruin a sexual encounter; and Stanley Beloved, by Simon Chung, telling the story of a boy who, before going to study abroad, decides to spend a summer day with his best friend."
+
+  Boys Briefs 2:   # in " " to accomidate the : in the name
+     imdb_id: 
+      - tt0291887  # Doors Cut Down (2016) {original title-En malas compañías}
+      - tt0272034  # Chicken (2001)
+      - tt0231210  # Back Room (1999)
+      - tt0326564  # *Breakfast {original title-Frühstück?} ( )
+      - tt0303403  # Touch (2002)
+      - tt0283033  # Take-Out (2000)
+     url_poster: "https://www.themoviedb.org/t/p/w1280/2tXqtAGrrKIfGOjOcG1QKxYxYvG.jpg"
+     sort_title: "!BB02" 
+     item_genre: [ LGBTQ+ ] 
+     item_label: [ LGBTQ+, LGBT, Shorts, Boys Briefs ] 
+     summary: "The long-awaited sequel to Boys Briefs, the successful compilation of six outstanding short films about gay first love. Hosted by DANNY ROBERTS, star of MTV's THE REAL WORLD NEW ORLEANS. Films included are: Doors Cut Down [En malas compañías] (2000); Chicken (2001); Back Room (1999); Breakfast [Frühstück] (2002); Touch (2001); and Take-Out (2000)"
+
+  Boys Briefs 3:   
+     imdb_id: 
+      - tt0489453  # Boys Grammar (2005)
+      - tt0464083  # Latch key (2024)
+      - tt0463668  # Postmortem (2005)
+      - tt0451697  # David (2005)
+      - tt0476470  # Little Boy Blues (2005)
+      - tt0421722  # Between the Boys (2004)
+      - tt0819684  # Cabalerno (2006)
+      - tt0469183  # Shakespeare’s Sonnets (2005)
+     url_poster: "https://www.themoviedb.org/t/p/w1280/hbN5mPkmomYtKUuV2idmLzUG5R9.jpg"
+     sort_title: "!BB03" 
+     item_genre: [ LGBTQ+ ] 
+     item_label: [ LGBTQ+, LGBT, Shorts, Boys Briefs ] 
+     summary: "Getting intimate can be challenging, especially when two guys are involved. Explore the sometimes charming, sometimes sadistic world of hooking up in Boys Briefs 3: Between The Boys. From the very first glance in Cabalerno to post-breakup sex in Postmortem, the films of this most recent Boys Briefs compilation explore the wild, sometimes conniving things boys will do to get what they want. 8 Shorts: Cabalerno (2006); Shakespeare's Sonnets (2005); David (2005); Boys Grammar (2005); Latch Key (2005); Little Boy Blues (2005); Between the Boys (2004); Postmortem (2005)."
+
+  Boys Briefs 4:   
+     imdb_id: 
+      - tt0345440  # Into the Night (Short 2002)
+      - tt0434818  # Boy (short 2004)
+      - tt0453673  # Gigolo (2005)
+      - tt0426420  # Build (Short 2004)
+      - tt0330831  # Rock Bottom (2002)
+      - tt0462891  # Gold (2005)
+     url_poster: "https://www.themoviedb.org/t/p/w1280/jwVVI3oouMh0NDJHXVqZNyr7aRo.jpg"
+     sort_title: "!BB04" 
+     item_genre: [ LGBTQ+ ] 
+     item_label: [ LGBTQ+, LGBT, Shorts, Boys Briefs ] 
+     summary: "BOYS BRIEFS 4 is a collection of six short films about gay male hustlers. While sex plays a key role in these films they aren't mere exploitation vehicles. Instead BOYS BRIEFS 4 reveals the true experiences of the hustler resulting in a series of slice-of-life vignettes that are surprisingly poignant and emotionally compelling."
+
+  Boys Briefs 5:   
+     imdb_id:

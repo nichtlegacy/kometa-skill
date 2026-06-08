@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/defaults/overlays/streaming.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/streaming.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "originals_only",
+    "tmdb_discover"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        overlay_files:\n          - default: streaming\n            template_variables:\n              originals_only: true #(1)!\n              use_disney: false #(2)!\n              weight_amazon: 170 #(3)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/mdblist#mdblist-list",
+    "../../../files/builders/tmdb#tmdb-discover"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

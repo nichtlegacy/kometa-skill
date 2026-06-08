@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/defaults/both/streaming.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/both/streaming.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "both",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "originals_only",
+    "tmdb_discover"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: streaming\n            template_variables:\n              region: FR #(1)!\n              sep_style: amethyst #(2)!\n              visible_library_disney: true #(3)!\n              visible_home_disney: true #(4)!\n              visible_shared_disney: true #(5)!\n              sonarr_add_missing_hulu: true #(6)!\n              radarr_add_missing_amazon: true #(7)!\n              sort_by: random #(8)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/tmdb#discover",
+    "../separators.md#separator-styles"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

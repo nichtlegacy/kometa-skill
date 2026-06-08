@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/tmdb/standard/collection.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/standard/collection.md",
+  "title": "TMDb Collection",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "standard",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "collection",
+    "tmdb_background",
+    "tmdb_collection",
+    "tmdb_collection_details",
+    "tmdb_poster"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,24 @@
+{
+  "source_path": "docs/files/builders/tmdb/chart/trending-weekly.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/chart/trending-weekly.md",
+  "title": "TMDb Trending Weekly",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "chart",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "trending-weekly"
+  ],
+  "yaml_blocks": [
+    "collections:\n  TMDb Weekly Trending:\n    tmdb_trending_weekly: 30\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

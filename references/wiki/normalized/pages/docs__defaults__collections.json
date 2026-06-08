@@ -1,0 +1,45 @@
+{
+  "source_path": "docs/defaults/collections.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/collections.md",
+  "title": "Collection Defaults",
+  "topic": "defaults",
+  "subtopics": [
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "metadata file"
+  ],
+  "builder_names": [
+    "audio_language",
+    "collection_section",
+    "content_rating_cs",
+    "content_rating_de",
+    "content_rating_mal",
+    "content_rating_uk",
+    "content_rating_us",
+    "other_chart",
+    "radarr_add_missing",
+    "subtitle_language"
+  ],
+  "yaml_blocks": [
+    "libraries:\n  Movies:\n    collection_files:\n      - default: actor\n      - default: genre",
+    "libraries:\n  LIBRARYNAME:\n    template_variables:\n      use_separator: false\n    collection_files:\n      - default: actor\n      - default: genre",
+    "libraries:\n  TV Shows:\n    collection_files:\n      - default: imdb\n        template_variables:\n          use_popular: false\n          use_lowest: false\n          visible_library_top: true\n          visible_home_top: true\n          visible_shared_top: true",
+    "libraries:\n  Movies:\n    collection_files:\n      - default: oscars\n        template_variables:\n          radarr_add_missing: true\n          data:\n            starting: latest-10\n            ending: latest",
+    "libraries:\n  Movies:\n    overlay_files:\n      - default: actor\n        template_variables:\n          collection_mode: hide\n          data:\n            depth: 5\n            limit: 50",
+    "libraries:\n  Movies:\n    collection_files:\n      - default: genre\n        template_variables:\n          collection_section: 11",
+    "libraries:\n  LIBRARYNAME:\n    template_variables:\n      use_separator: false\n    collection_files:\n      - ...",
+    "libraries:\n  LIBRARYNAME:\n    collection_files:\n      - default: <file1>    # separator is disabled\n        template_variables:\n          use_separator: false\n      - default: <file2>    # separator is enabled by default\n      - default: <file3>    # separator is disabled\n        template_variables:\n          use_separator: false"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "#customizing-configs",
+    "./shared.md",
+    "both/genre.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

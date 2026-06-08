@@ -1,0 +1,24 @@
+{
+  "source_path": "docs/kometa/install/walkthroughs/unraid.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/install/walkthroughs/unraid.md",
+  "title": "Untitled",
+  "topic": "config",
+  "subtopics": [
+    "install",
+    "walkthroughs"
+  ],
+  "file_types": [
+    "config.yml"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../images.md",
+    "./../../../assets/images/kometa/install/unraid-appdata.png",
+    "./../../../assets/images/kometa/install/unraid-options.png",
+    "https://forums.unraid.net/topic/38582-plug-in-community-applications/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

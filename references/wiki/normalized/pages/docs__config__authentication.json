@@ -1,0 +1,18 @@
+{
+  "source_path": "docs/config/authentication.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/authentication.md",
+  "title": "Trakt and MyAnimeList Authentication",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://github.com/Kometa-Team/Kometa-Utilities"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

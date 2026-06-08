@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/tmdb/chart/airing-today.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/chart/airing-today.md",
+  "title": "TMDb Airing Today",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "chart",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "airing-today"
+  ],
+  "yaml_blocks": [
+    "collections:\n  TMDb Airing Today:\n    tmdb_airing_today: 30\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.themoviedb.org/tv/airing-today"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

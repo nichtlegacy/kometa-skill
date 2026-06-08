@@ -1,0 +1,38 @@
+{
+  "source_path": "docs/config/sonarr.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/sonarr.md",
+  "title": "Sonarr Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file"
+  ],
+  "builder_names": [
+    "add_existing",
+    "add_missing",
+    "cutoff_search",
+    "ignore_cache",
+    "language_profile",
+    "monitor_existing",
+    "plex_path",
+    "quality_profile",
+    "root_folder_path",
+    "season_folder",
+    "series_type",
+    "sonarr_add_all",
+    "sonarr_path",
+    "upgrade_existing"
+  ],
+  "yaml_blocks": [
+    "sonarr:\n  url: #\n  token: #\n  add_missing: #\n  add_existing: #\n  upgrade_existing: #\n  monitor_existing: #\n  root_folder_path: /share\n  monitor: all\n  quality_profile: Any\n  language_profile: English\n  series_type: standard\n  season_folder: true\n  tag: \n  search: false\n  cutoff_search: false\n  sonarr_path: #\n  plex_path: #"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../assets/images/config/sonarr.png",
+    "../files/arr.md#sonarr-definition-settings",
+    "https://sonarr.tv/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

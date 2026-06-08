@@ -1,0 +1,12 @@
+{
+  "kind": "community-curated",
+  "name": "0x5f3-library-wiring",
+  "author": "0x5f3",
+  "source_path": "0x5f3/_config.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe/0x5f3/_config.yml",
+  "tags": [
+    "config-minimal",
+    "library-wiring"
+  ],
+  "derived_from": "0x5f3/_config.yml"
+}

@@ -1,0 +1,23 @@
+{
+  "source_path": "docs/files/builders/anilist/id.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anilist/id.md",
+  "title": "AniList ID",
+  "topic": "builders",
+  "subtopics": [
+    "anilist",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "id"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Cowboy Bebop:\n    anilist_id: 23, 219"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/config/trakt.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/trakt.md",
+  "title": "Trakt Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file"
+  ],
+  "builder_names": [
+    "client_id",
+    "client_secret",
+    "force_refresh"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../assets/images/config/trakt.png",
+    "https://trakt.tv/",
+    "https://trakt.tv/oauth/applications/new"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

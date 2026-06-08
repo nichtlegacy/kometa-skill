@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/tmdb/standard/show.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/standard/show.md",
+  "title": "TMDb Show",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "standard",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "show",
+    "tmdb_background",
+    "tmdb_poster",
+    "tmdb_show",
+    "tmdb_show_details"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/files/builders/letterboxd/list.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/letterboxd/list.md",
+  "title": "Letterboxd List",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "letterboxd"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "letterboxd_list",
+    "letterboxd_list_details",
+    "list"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Vulture\u2019s 101 Best Movie Endings:\n    letterboxd_list: https://letterboxd.com/brianformo/list/vultures-101-best-movie-endings/\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Vulture\u2019s 101 Best Movie Endings:\n    letterboxd_list_details: https://letterboxd.com/brianformo/list/vultures-101-best-movie-endings/\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Vulture\u2019s 101 Best Movie Endings From the 90s:\n    letterboxd_list_details: \n      url: https://letterboxd.com/brianformo/list/vultures-101-best-movie-endings/\n      year: 1990-1999\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://letterboxd.com/films/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/kometa/scripts/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/scripts/overview.md",
+  "title": "Companion Scripts",
+  "topic": "config",
+  "subtopics": [
+    "scripts"
+  ],
+  "file_types": [
+    "overlay file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://github.com/Kometa-Team/ImageMaid",
+    "https://github.com/Kometa-Team/Overlay-Reset",
+    "https://github.com/Kometa-Team/Quickstart",
+    "imagemaid.md",
+    "overlay-reset.md",
+    "quickstart"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

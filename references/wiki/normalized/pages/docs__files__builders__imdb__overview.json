@@ -1,0 +1,38 @@
+{
+  "source_path": "docs/files/builders/imdb/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/imdb/overview.md",
+  "title": "IMDb Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "imdb"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "imdb_award",
+    "imdb_chart",
+    "imdb_id",
+    "imdb_list",
+    "imdb_search",
+    "imdb_watchlist",
+    "overview"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "award.md",
+    "chart.md",
+    "https://www.imdb.com/",
+    "https://www.imdb.com/chart/top",
+    "https://www.imdb.com/event/",
+    "https://www.imdb.com/search/title/",
+    "id.md",
+    "list.md",
+    "search.md",
+    "watchlist.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

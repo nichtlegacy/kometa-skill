@@ -1,0 +1,37 @@
+{
+  "source_path": "docs/files/builders/anilist/search.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anilist/search.md",
+  "title": "AniList Search",
+  "topic": "builders",
+  "subtopics": [
+    "anilist",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "anilist_search",
+    "light_novel",
+    "min_tag_percent",
+    "not_yet_aired",
+    "search",
+    "sort_by",
+    "tag_category",
+    "video_game",
+    "visual_novel"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Current Anime Season:\n    anilist_search:\n      season:\n      year:\n      sort_by: popular\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Fall 2020 Anime:\n    anilist_search:\n      season: fall\n      year: 2020\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Pirates Anime:\n    anilist_search:\n      tag: Pirates\n      sort_by: popular\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Top Sports Anime:\n    anilist_genre:\n      genre: Sports\n      limit: 20\n      sort_by: popular\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://anilist.co/search/anime",
+    "https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

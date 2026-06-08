@@ -1,0 +1,40 @@
+{
+  "source_path": "docs/defaults/overlays/ratings.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/ratings.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "plex-search",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "horizontal_offset",
+    "plex_search",
+    "rating1_",
+    "rating2_",
+    "rating3_",
+    "rt_popcorn",
+    "vertical_offset"
+  ],
+  "yaml_blocks": [
+    "Movies:\n        overlay_files:\n          - default: ratings\n            template_variables:\n              rating1: critic #(1)!\n              rating1_image: imdb #(2)!\n              rating2: audience #(3)!\n              rating2_image: rt_popcorn #(4)!\n              rating3: user #(5)!\n              rating3_image: tmdb #(6)!\n              horizontal_position: right #(7)!\n        operations: #(8)!\n          mass_critic_rating_update: imdb\n          mass_audience_rating_update: mdb_tomatoesaudience\n          mass_user_rating_update: tmdb\n      TV Shows:\n        overlay_files:\n          - default: ratings\n            template_variables:\n              rating1: critic #(1)!\n              rating1_image: imdb #(2)!\n              rating2: audience #(3)!\n              rating2_image: rt_popcorn #(4)!\n              rating3: user #(5)!\n              rating3_image: tmdb #(6)!\n              horizontal_position: right #(7)!\n          - default: ratings\n            template_variables:\n              builder_level: episode\n              rating1: critic #(1)!\n              rating1_image: imdb #(2)!\n              rating2: audience #(3)!\n              rating2_image: tmdb #(9)!\n              horizontal_position: right #(7)!\n        operations: #(8)!\n          mass_critic_rating_update: imdb\n          mass_audience_rating_update: mdb_tomatoesaudience\n          mass_user_rating_update: tmdb\n          mass_episode_critic_rating_update: imdb\n          mass_episode_audience_rating_update: tmdb"
+  ],
+  "template_variables": [
+    "horizontal_offset",
+    "template_variables",
+    "vertical_offset"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-search",
+    "../../config/operations.md#mass-episode-rating-update",
+    "../../config/operations.md#mass-rating-update",
+    "../../kometa/guides/ratings.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

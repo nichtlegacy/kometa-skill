@@ -1,0 +1,31 @@
+{
+  "source_path": "docs/files/builders/tvdb/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tvdb/overview.md",
+  "title": "TVDb Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "tvdb"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "overview",
+    "tvdb_list",
+    "tvdb_movie",
+    "tvdb_show"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.thetvdb.com/",
+    "https://www.thetvdb.com/lists",
+    "https://www.thetvdb.com/lists/custom",
+    "list.md",
+    "movie.md",
+    "show.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

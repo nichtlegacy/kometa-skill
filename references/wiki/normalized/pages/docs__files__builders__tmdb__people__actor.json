@@ -1,0 +1,24 @@
+{
+  "source_path": "docs/files/builders/tmdb/people/actor.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/people/actor.md",
+  "title": "TMDb Actor",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "people",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "actor",
+    "tmdb_actor",
+    "tmdb_actor_details"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

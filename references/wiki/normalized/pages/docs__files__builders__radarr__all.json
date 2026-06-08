@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/radarr/all.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/radarr/all.md",
+  "title": "Radarr All",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "radarr"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "all"
+  ],
+  "yaml_blocks": [
+    "collections:\n  ALL Radarr Movies:\n    radarr_all: true"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/radarr.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

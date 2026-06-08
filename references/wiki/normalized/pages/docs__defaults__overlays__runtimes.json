@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/defaults/overlays/runtimes.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/runtimes.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "plex_all"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      TV Shows:\n        overlay_files:\n          - default: runtimes\n            template_variables:\n              builder_level: episode #(1)!\n              vertical_align: top #(2)!"
+  ],
+  "template_variables": [
+    "template_variables",
+    "vertical_align"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-all"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

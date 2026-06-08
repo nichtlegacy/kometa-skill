@@ -1,0 +1,12 @@
+{
+  "kind": "community-curated",
+  "name": "magic815-resolution-overlay",
+  "author": "Magic815",
+  "source_path": "Magic815/resolution.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe/Magic815/resolution.yml",
+  "tags": [
+    "resolution-overlay",
+    "custom-image-overlay"
+  ],
+  "derived_from": "Magic815/resolution.yml"
+}

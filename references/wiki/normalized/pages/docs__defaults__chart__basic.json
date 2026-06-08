@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/defaults/chart/basic.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/chart/basic.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "chart",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "in_the_last"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: basic\n            template_variables:\n              in_the_last_episodes: 14 #(1)!\n              visible_library_released: true #(2)!\n              visible_home_released: true #(3)!\n              visible_shared_released: true #(4)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "./../../../files/builders/plex#smart-filter-builder"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

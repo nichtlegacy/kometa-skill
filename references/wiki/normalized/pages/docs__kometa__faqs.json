@@ -1,0 +1,51 @@
+{
+  "source_path": "docs/kometa/faqs.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/faqs.md",
+  "title": "FAQ & Knowledge Base",
+  "topic": "debug",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "imdb_list",
+    "imdb_search",
+    "metadata_path",
+    "other_award",
+    "overlay_files",
+    "overlay_path",
+    "reapply_",
+    "reapply_overlays",
+    "remove_",
+    "remove_overlays",
+    "reset_",
+    "reset_overlays",
+    "schedule_",
+    "schedule_overlays"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movie Operations:           # NAME DOESN'T MATTER BUT MUST BE UNIQUE\n        library_name: Movies      # THIS MUST MATCH A LIBRARY IN PLEX\n        schedule: weekly(monday)\n        operations:\n          split_duplicates: true\n        overlay_files:\n          - default: resolution",
+    "libraries:\n      Movies:\n        collection_files: #(1)!\n          - file: config/Movies.yml #(2)!\n          - default: imdb #(2)!\n        metadata_files: #(3)!\n          - file: config/MetadataEdits.yml #(4)!\n        overlay_files: #(5)!\n          - file: config/Overlays.yml #(6)!\n          - default: audio_codec #(6)!",
+    "libraries:\n      Movies:\n        remove_overlays: false\n        reapply_overlays: false #(1)!\n        # reset_overlays: plex #(2)!\n        schedule_overlays: daily\n        overlay_files:\n          - default: audio_codec",
+    "collections:\n      Christmas Movies:\n        imdb_search:\n          keyword: christmas movie",
+    "collections:\n      Spy Movies:\n        imdb_search:\n          type: movie, tv_movie, tv_special, video\n          votes.gte: 100\n          keyword.any: spy, espionage"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../config/authentication",
+    "../config/libraries.md#attributes",
+    "../defaults/collections.md#award-collections",
+    "../files/builders/imdb.md#imdb-search",
+    "../files/metadata.md/#movies",
+    "./?q=cache&check_keywords=yes&area=default",
+    "https://kometa.wiki/en/latest/discord/",
+    "https://support.plex.tv/articles/repair-a-corrupted-database/",
+    "https://www.reddit.com/r/PleX/comments/ic3cjr/anyone_try_giving_sqlite3_more_cache_to_help/",
+    "scripts/imagemaid.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

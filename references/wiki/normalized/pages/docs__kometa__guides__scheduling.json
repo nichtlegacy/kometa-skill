@@ -1,0 +1,42 @@
+{
+  "source_path": "docs/kometa/guides/scheduling.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/scheduling.md",
+  "title": "Scheduling Kometa Runs Guide",
+  "topic": "yaml",
+  "subtopics": [
+    "guides"
+  ],
+  "file_types": [
+    "config.yml",
+    "playlist file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/schedule",
+    "../../environmental#times",
+    "../../install/walkthroughs/docker",
+    "../../install/walkthroughs/local",
+    "../../install/walkthroughs/local#setting-up-a-virtual-environment",
+    "./../../assets/images/kometa/guides/scheduling/background-action.png",
+    "./../../assets/images/kometa/guides/scheduling/background-create.png",
+    "./../../assets/images/kometa/guides/scheduling/background-script.png",
+    "./../../assets/images/kometa/guides/scheduling/background-start.png",
+    "./../../assets/images/kometa/guides/scheduling/background-trigger.png",
+    "./../../assets/images/kometa/guides/scheduling/main.png",
+    "./../../assets/images/kometa/guides/scheduling/open.png",
+    "./../../assets/images/kometa/guides/scheduling/run-action.png",
+    "./../../assets/images/kometa/guides/scheduling/run-browse.png",
+    "./../../assets/images/kometa/guides/scheduling/run-check.png",
+    "./../../assets/images/kometa/guides/scheduling/run-confirm.png",
+    "./../../assets/images/kometa/guides/scheduling/run-create.png",
+    "./../../assets/images/kometa/guides/scheduling/run-daily.png",
+    "./../../assets/images/kometa/guides/scheduling/run-script.png",
+    "./../../assets/images/kometa/guides/scheduling/run-trigger.png",
+    "https://crontab-generator.org/",
+    "https://en.wikipedia.org/wiki/List_of_tz_database_time_zones"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

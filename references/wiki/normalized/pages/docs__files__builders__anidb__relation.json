@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/anidb/relation.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anidb/relation.md",
+  "title": "AniDB Relation",
+  "topic": "builders",
+  "subtopics": [
+    "anidb",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "relation"
+  ],
+  "yaml_blocks": [
+    "collections:\n  All Sword Art Online:\n    anidb_relation: 8692",
+    "collections:\n  All Sword Art Online:\n    anidb_relation: https://anidb.net/anime/8692",
+    "collections:\n  All Sword Art Online:\n    anidb_relation: https://anidb.net/anime/8692/relation/graph"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

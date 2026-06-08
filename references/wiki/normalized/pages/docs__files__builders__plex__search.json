@@ -1,0 +1,43 @@
+{
+  "source_path": "docs/files/builders/plex/search.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/plex/search.md",
+  "title": "Plex Search",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "plex",
+    "plex-search"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "builder_level",
+    "plex_search",
+    "search",
+    "sort_by",
+    "tmdb_person"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Documentaries:\n    plex_search:\n      all:\n        genre: Documentary",
+    "collections:\n  Dave Chappelle Comedy:\n    plex_search:\n      all:\n        actor: Dave Chappelle\n        genre: Comedy",
+    "collections:\n  Top Action Movies:\n    collection_order: custom\n    plex_search:\n      all:\n        genre: Action\n      sort_by: audience_rating.desc\n      limit: 20",
+    "collections:\n  90s Movies:\n    plex_search:\n      any:\n        year:\n          - 1990\n          - 1991\n          - 1992\n          - 1993\n          - 1994\n          - 1995\n          - 1996\n          - 1997\n          - 1998\n          - 1999",
+    "collections:\n  90s Movies:\n    plex_search:\n      any:\n        decade: 1990",
+    "collections:\n  Best 2010+ Movies:\n    collection_order: custom\n    plex_search:\n      all:\n        year.gte: 2010\n      sort_by:\n        - year.desc\n        - audience_rating.desc\n      limit: 20",
+    "collections:\n   Top 100 Simpsons Episodes:\n     collection_order: custom\n     builder_level: episode\n     plex_search:\n       type: episode\n       sort_by: audience_rating.desc\n       limit: 100\n       all:\n         title.ends: \"Simpsons\"\n     summary: A collection of the highest rated simpsons episodes.",
+    "collections:\n  Robin Williams:\n    plex_search:\n      all:\n        actor: tmdb\n    tmdb_person: 2157",
+    "collections:\n  Steven Spielberg:\n    plex_search:\n      all:\n        director: tmdb\n    tmdb_person: https://www.themoviedb.org/person/488-steven-spielberg",
+    "collections:\n  Quentin Tarantino:\n    plex_search:\n      any:\n        actor: tmdb\n        director: tmdb\n        producer: tmdb\n        writer: tmdb\n    tmdb_person: 138"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#sort-options",
+    "../settings.md",
+    "https://github.com/Kometa-Team/Kometa/discussions",
+    "https://kometa.wiki/en/latest/discord/",
+    "https://support.plex.tv/articles/201273953-collections/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

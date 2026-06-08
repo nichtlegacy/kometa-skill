@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/tmdb/standard/movie.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/standard/movie.md",
+  "title": "TMDb Movie",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "standard",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "movie",
+    "tmdb_background",
+    "tmdb_movie",
+    "tmdb_movie_details",
+    "tmdb_poster"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

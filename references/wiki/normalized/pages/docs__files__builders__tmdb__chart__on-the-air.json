@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/tmdb/chart/on-the-air.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/chart/on-the-air.md",
+  "title": "TMDb On the Air",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "chart",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "on-the-air"
+  ],
+  "yaml_blocks": [
+    "collections:\n  TMDb On the Air:\n    tmdb_on_the_air: 30\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.themoviedb.org/tv/on-the-air"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

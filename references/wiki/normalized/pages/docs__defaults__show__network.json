@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/defaults/show/network.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/show/network.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "plex-search",
+    "show",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "dynamic collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n      TV Shows:\n        collection_files:\n          - default: network\n            template_variables:\n              style: white\n              append_exclude:\n                - BBC #(1)!\n              sort_by: title.asc\n              collection_mode: show_items #(2)!\n              sep_style: gray #(3)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/dynamic.md",
+    "../separators.md#separator-styles"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

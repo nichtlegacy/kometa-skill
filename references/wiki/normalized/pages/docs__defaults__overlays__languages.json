@@ -1,0 +1,35 @@
+{
+  "source_path": "docs/defaults/overlays/languages.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/languages.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "overlays",
+    "plex-search",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "overlay file"
+  ],
+  "builder_names": [
+    "plex_search"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        overlay_files:\n          - default: languages\n            template_variables:\n              languages: #(1)!\n                - en\n                - ja\n              use_subtitles: true #(2)!\n              style: square #(3)!"
+  ],
+  "template_variables": [
+    "back_align",
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/builders/plex#plex-search",
+    "../../assets/images/defaults/overlays/languages.png",
+    "../../assets/images/defaults/overlays/languages2.png",
+    "../../assets/images/defaults/overlays/languages3.png",
+    "https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes",
+    "https://trash-guides.info/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "community-curated",
+  "name": "draper-anime-charts",
+  "author": "Draper",
+  "source_path": "Draper/Anime/Charts.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe/Draper/Anime/Charts.yml",
+  "tags": [
+    "template-driven",
+    "chart-builder"
+  ],
+  "derived_from": "Draper/Anime/Charts.yml"
+}

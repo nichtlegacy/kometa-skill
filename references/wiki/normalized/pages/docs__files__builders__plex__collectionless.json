@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/files/builders/plex/collectionless.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/plex/collectionless.md",
+  "title": "Plex Collectionless",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "plex"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "collectionless",
+    "exclude_prefix",
+    "plex_collectionless"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Collectionless:\n    plex_collectionless:\n      exclude_prefix:\n        - \"!\"\n        - \"+\"\n        - \"~\"\n      exclude: \n        - Marvel Cinematic Universe\n    sort_title: ~_Collectionless\n    collection_order: alpha\n    collection_mode: hide"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#smart-label",
+    "https://forums.plex.tv/t/collection-display-issue/305406"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

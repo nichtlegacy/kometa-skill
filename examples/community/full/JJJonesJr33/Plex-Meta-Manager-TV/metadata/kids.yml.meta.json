@@ -1,0 +1,10 @@
+{
+  "upstream_repo": "Kometa-Team/Community-Configs",
+  "upstream_branch": "master",
+  "upstream_commit_sha": "10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe",
+  "upstream_path": "JJJonesJr33/Plex-Meta-Manager-TV/metadata/kids.yml",
+  "upstream_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe/JJJonesJr33/Plex-Meta-Manager-TV/metadata/kids.yml",
+  "author": "JJJonesJr33",
+  "role": "metadata",
+  "mirrored_at": "2026-06-08T15:53:55+00:00"
+}

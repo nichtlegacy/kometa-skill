@@ -1,0 +1,140 @@
+##############################################################################
+#                         Region Collections                                 #
+#          Created by Adam Pope, bartolomesorianol, & Bullmoose20            #
+#         Artwork Credit to Duhniel, Bullmoose20, and Wiki Commons           #
+#          EDITING THIS FILE MAY CAUSE PULLING NEW UPDATES TO FAIL           #
+#       https://metamanager.wiki/en/latest/defaults/movie/region.html        #
+##############################################################################
+
+external_templates:
+  pmm: templates
+  template_variables:
+    collection_section: "081"
+
+collections:
+  Region Collections:
+    template:
+      - name: separator
+        separator: region
+        key_name: Region
+        translation_key: separator
+
+dynamic_collections:
+  Region:
+    type: country
+    title_format: <<key_name>>
+    other_name: Other Regions
+    template:
+      - smart_filter
+      - shared
+    other_template:
+      - other_collection
+      - smart_filter
+      - shared
+    template_variables:
+      search_term:
+        default: country
+      image:
+        default: country/<<style>>/<<original_key_name_encoded>>
+      style:
+        default: white
+      translation_key:
+        default: country
+        other: country_other
+      dynamic:
+        default: true
+
+    include:
+      - Andean
+      - Balkan
+      - Benelux
+      - Canadian
+      - Caribbean
+      - Caucasian
+      - Central African
+      - Central American
+      - Central Asian
+      - Central European
+      - Chinese and Mongolian
+      - Eastern African
+      - Eastern European
+      - German
+      - Greek
+      - Hong Kong and Macao
+      - Iberian
+      - Irish
+      - Japanese
+      - Mexican
+      - Middle Eastern
+      - Nordic
+      - Northern African
+      - Pacific Island
+      - South Asian
+      - Southern African
+      - Southern Cone
+      - South-East Asia
+      - Western African
+      - Antarctica Region
+      - Australian
+      - Brazilian
+      - French
+      - Italian
+      - Korean
+      - UK
+      - USA
+      - Taiwanese
+      - Russian
+      
+    addons:
+
+# Grouping of countries into sub-regions. Some license has been taken here to ensure all countries are included, and the groupings won't fit well with everyone's collections.
+# Western, Southern, and Central Europe, Oceania, and North America could be useful groupings for those libraries with more of an Asian focus, for instance
+# Comments added where a decision point might seen as controversial
+
+      Andean:
+        - Bolivarian Republic of Venezuela
+        - Bolivia
+        - Colombia
+        - Ecuador
+        - Peru
+        - Plurinational State of Bolivia
+        - Venezuela
+      Balkan:
+        - Albania
+        - Bosnia and Herzegovina
+        - Bulgaria
+        - Croatia
+        - Kosovo
+        - Macedonia
+        - Montenegro
+        - Republic of North Macedonia
+        - Romania
+        - Serbia
+        - Slovenia
+      Benelux:
+        - Belgium
+        - Luxembourg
+        - Netherlands
+      Canadian:
+        - Canada
+      Caribbean:
+        - Anguilla
+        - Antigua
+        - Aruba
+        - Bahamas
+        - Barbados
+        - Bermuda
+        - Bonaire
+        - Cayman Islands
+        - Cuba
+        - Curaçao
+        - Dominica
+        - Dominican Republic
+        - Grenada
+        - Guadeloupe
+        - Haiti
+        - Jamaica
+        - Martinique
+        - Montserrat
+        - Puerto Rico
+        - Saint Barthélemy

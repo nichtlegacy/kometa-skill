@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+tmp/
+.cache/
+dist/
+build/
+*.log
+artifacts/
+eval-workspace/
+references/wiki/raw/nightly/
+references/wiki/raw/develop/
+examples/community/inbox/
+

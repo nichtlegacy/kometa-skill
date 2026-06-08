@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/files/builders/textfile/text-file.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/textfile/text-file.md",
+  "title": "Text File",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "textfile"
+  ],
+  "file_types": [
+    "collection file",
+    "metadata file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "text-file",
+    "text_file",
+    "tvdb_episode",
+    "tvdb_season"
+  ],
+  "yaml_blocks": [
+    "collections:\n  My Hand Curated List:\n    text_file: config/lists/hand-curated.txt\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Tracker Episodes:\n    builder_level: episode\n    text_file: config/lists/tracker-episodes.txt\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  My Combined Text Files:\n    text_file:\n      - config/lists/priority.txt\n      - config/lists/overflow.txt\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

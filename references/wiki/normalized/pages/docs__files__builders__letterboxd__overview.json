@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/files/builders/letterboxd/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/letterboxd/overview.md",
+  "title": "Letterboxd Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "letterboxd"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "letterboxd_list",
+    "letterboxd_user_films",
+    "letterboxd_user_reviews",
+    "overview"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://letterboxd.com/",
+    "list.md",
+    "user_films.md",
+    "user_reviews.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

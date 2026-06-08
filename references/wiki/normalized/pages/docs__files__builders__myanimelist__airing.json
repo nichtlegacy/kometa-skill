@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/myanimelist/airing.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/airing.md",
+  "title": "MyAnimeList Top Airing",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "myanimelist"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "airing"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Top Airing Anime:\n    mal_airing: 10\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/myanimelist.md",
+    "https://myanimelist.net/topanime.php?type=airing"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/defaults/both/subtitle_language.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/both/subtitle_language.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "both",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "key_name_override"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: subtitle_language\n            template_variables:\n              use_other: false #(1)!\n              use_separator: false #(2)!\n              exclude:\n                - fr #(3)!\n              sort_by: title.asc"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes",
+    "https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

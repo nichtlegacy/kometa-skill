@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/trakt/box-office.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/trakt/box-office.md",
+  "title": "Trakt Box Office",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "trakt"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "box-office"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Trakt Collected:\n    trakt_boxoffice: true\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/trakt.md",
+    "https://trakt.tv/movies/boxoffice"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

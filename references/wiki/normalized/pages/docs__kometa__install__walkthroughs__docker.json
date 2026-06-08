@@ -1,0 +1,22 @@
+{
+  "source_path": "docs/kometa/install/walkthroughs/docker.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/install/walkthroughs/docker.md",
+  "title": "Untitled",
+  "topic": "config",
+  "subtopics": [
+    "install",
+    "walkthroughs"
+  ],
+  "file_types": [
+    "config.yml",
+    "metadata file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://docs.docker.com/engine/install/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

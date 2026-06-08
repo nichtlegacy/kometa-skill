@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/files/builders/tvdb/movie.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tvdb/movie.md",
+  "title": "TVDb Movie",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "tvdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "movie",
+    "tvdb_background",
+    "tvdb_movie",
+    "tvdb_movie_details",
+    "tvdb_poster"
+  ],
+  "yaml_blocks": [
+    "collections:\n  The Lord of the Rings:\n    tvdb_movie: 107, 157, 74",
+    "collections:\n  The Lord of the Rings:\n    tvdb_movie:\n      - https://www.thetvdb.com/movies/the-lord-of-the-rings-the-fellowship-of-the-ring\n      - https://www.thetvdb.com/movies/the-lord-of-the-rings-the-two-towers\n      - https://www.thetvdb.com/movies/the-lord-of-the-rings-the-return-of-the-king",
+    "collections:\n  The Lord of the Rings:\n    tvdb_movie_details:\n      - https://www.thetvdb.com/movies/the-lord-of-the-rings-the-fellowship-of-the-ring\n      - https://www.thetvdb.com/movies/the-lord-of-the-rings-the-two-towers\n      - https://www.thetvdb.com/movies/the-lord-of-the-rings-the-return-of-the-king"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,18 @@
+{
+  "source_path": "docs/defaults/movie/country.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/movie/country.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "movie"
+  ],
+  "file_types": [],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "./../../show/country"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

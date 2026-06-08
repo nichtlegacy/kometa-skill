@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/files/builders/trakt/userlist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/trakt/userlist.md",
+  "title": "Trakt UserList",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "trakt"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "sort_by",
+    "userlist"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Trakt Watchlist:\n    trakt_userlist: \n      userlist: watchlist\n      user: me\n      sort_by: released\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Trakt Watchlist:\n    trakt_userlist:\n      - userlist: watched\n        user: me\n      - userlist: collection\n        user: me\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/trakt.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

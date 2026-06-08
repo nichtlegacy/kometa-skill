@@ -1,0 +1,42 @@
+{
+  "source_path": "docs/config/webhooks.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/webhooks.md",
+  "title": "Webhooks Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "run_end",
+    "run_start"
+  ],
+  "yaml_blocks": [
+    "webhooks:\n    error: https://www.myspecialdomain.com/kometa\n    version: notifiarr\n    run_start:\n      - notifiarr\n      - gotify\n      - ntfy\n    run_end:\n      - https://www.myspecialdomain.com/kometa\n      - https://www.myotherdomain.com/kometa",
+    "{\n  \"event\": \"error\",             // Event\n  \"error\": str,                 // Error Message\n  \"critical\": bool              // Critical Error\n}",
+    "{\n  \"event\": \"error\",             // Event\n  \"error\": str,                 // Error Message\n  \"critical\": bool,             // Critical Error\n  \"server_name\": str,           // Server Name\n  \"library_name\": str           // Library Name\n}",
+    "{\n  \"event\": \"error\",             // Event\n  \"error\": str,                 // Error Message\n  \"critical\": bool,             // Critical Error\n  \"server_name\": str,           // Server Name\n  \"library_name\": str,          // Library Name\n  \"collection\": str             // Collection Name\n}",
+    "{\n  \"event\": \"error\",             // Event\n  \"error\": str,                 // Error Message\n  \"critical\": bool,             // Critical Error\n  \"server_name\": str,           // Server Name\n  \"playlist\": str               // Playlist Name\n}",
+    "{\n  \"event\": \"version\",           // Event\n  \"current\": str,               // Current Version\n  \"latest\": str,                // Latest Version \n  \"notes\": str                  // Sends the latest release notes or new commits to develop since your version\n}",
+    "{\n  \"event\": \"run_start\",         // Event\n  \"start_time\": str,            // Time Run is started Format \"YY-mm-dd HH:MM:SS\"\n}",
+    "{\n  \"event\": \"run_end\",           // Event\n  \"start_time\": str,            // Time Run started Format \"YY-mm-dd HH:MM:SS\"\n  \"end_time\": str,              // Time Run ended Format \"YY-mm-dd HH:MM:SS\"\n  \"run_time\": str,              // Time Run took to complete Format \"HH:MM\"\n  \"collections_created\": int,   // Number of Collections/Playlists Created\n  \"collections_modified\": int,  // Number of Collections/Playlists Modified\n  \"collections_deleted\": int,   // Number of Collections/Playlists Removed\n  \"items_added\": int,           // Number of Items added across all Collections/Playlists\n  \"items_removed\": int,         // Number of Items removed across all Collections/Playlists\n  \"added_to_radarr\": int,       // Number of Items added to Radarr\n  \"added_to_sonarr\": int,       // Number of Items added to Sonarr\n  \"names\": [                    // List of Dictionaries\n    \"name\": str,                // Name of collection or playlist in the run \n    \"library\": str              // Library the collection is in or PLAYLIST\n  ]\n}",
+    "{\n  \"event\": \"delete\",            // Event\n  \"message\": str,               // Status Message\n  \"server_name\": str,           // Server Name\n  \"library_name\": str,          // Library Name (Only if a Collection is deleted)\n}",
+    "{\n  \"event\": \"changes\",           // Event\n  \"server_name\": str,           // Server Name\n  \"library_name\": str,          // Library Name\n  \"collection\": str,            // Collection Name only in payload for a collection\n  \"playlist\": str,              // Playlist Name only in payload for a playlist\n  \"created\": bool,              // Was the Collection/Playlist Created on this run\n  \"poster\": str,                // Base64 Encoded Collection/Playlist Poster if no poster_url is found\n  \"poster_url\": str,            // Collection/Playlist Poster URL if available\n  \"background\": str,            // Base64 Encoded Collection/Playlist Background if no poster_url is found\n  \"background_url\": str,        // Collection/Playlist Background URL if available\n  \"additions\": [                // List of Dictionaries\n    \"title\": str,               // Title of addition\n    \"tmdb_id\": int,             // TMDb ID of addition only appears if it's a Movie\n    \"tvdb_id\": int              // TVDb ID of addition only appears if it's a Show\n  ],\n  \"removals\": [                 // List of Dictionaries\n    \"title\": str,               // Title of removal\n    \"tmdb_id\": int,             // TMDb ID of removal only appears if it's a Movie\n    \"tvdb_id\": int              // TVDb ID of removal only appears if it's a Show\n  ],\n  \"radarr_adds\": [              // List of Dictionaries\n    \"title\": str,               // Title of the Radarr Add\n    \"id\":  int                  // TMDb ID of the Radarr Add\n  ],\n  \"sonarr_adds\": [              // List of Dictionaries\n    \"title\": str,               // Title of the Sonarr Add\n    \"id\":  int                  // TVDb ID of the Sonarr Add\n  ]\n}"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#changes-notifications",
+    "#delete-notifications",
+    "#error-notifications",
+    "#run-end-notifications",
+    "#run-start-notifications",
+    "#version-notifications",
+    "gotify.md",
+    "notifiarr.md",
+    "ntfy.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

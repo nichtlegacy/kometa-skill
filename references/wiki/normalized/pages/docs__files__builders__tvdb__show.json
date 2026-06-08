@@ -1,0 +1,29 @@
+{
+  "source_path": "docs/files/builders/tvdb/show.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tvdb/show.md",
+  "title": "TVDb Show",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "tvdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "show",
+    "tvdb_background",
+    "tvdb_poster",
+    "tvdb_show",
+    "tvdb_show_details"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Star Wars (Animated Shows):\n    tvdb_show: 83268, 283468",
+    "collections:\n  Star Wars (Animated Shows):\n    tvdb_show:\n      - https://www.thetvdb.com/series/star-wars-the-clone-wars\n      - https://www.thetvdb.com/series/star-wars-rebels",
+    "collections:\n  Star Wars (Animated Shows):\n    tvdb_show_details: 83268, 283468"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

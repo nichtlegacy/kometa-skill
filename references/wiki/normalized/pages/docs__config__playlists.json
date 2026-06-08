@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/config/playlists.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/playlists.md",
+  "title": "Playlist Files Attribute",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "playlist_files"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - file: config/Movies.yml\n          - default: imdb\n          - default: studio\n          - default: genre\n          - default: actor\n        operations:\n          mass_critic_rating_update: tmdb\n          split_duplicates: true\n      TV Shows:\n        collection_files:\n          - file: config/TV Shows.yml\n          - default: tmdb\n          - default: network\n        remove_overlays: false\n        overlay_files:\n          - file: config/Overlays.yml\n    playlist_files:\n      - file: config/playlists.yml\n      - default: playlist"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../config/files.md#blocks",
+    "../files/playlists.md",
+    "overview.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

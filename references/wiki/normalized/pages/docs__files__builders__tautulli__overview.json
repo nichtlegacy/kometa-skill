@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/files/builders/tautulli/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tautulli/overview.md",
+  "title": "Tautulli Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "tautulli"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "overview",
+    "tautulli_popular",
+    "tautulli_watched"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/tautulli.md",
+    "https://tautulli.com/",
+    "popular.md",
+    "watched.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

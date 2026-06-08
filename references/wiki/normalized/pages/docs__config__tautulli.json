@@ -1,0 +1,21 @@
+{
+  "source_path": "docs/config/tautulli.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/tautulli.md",
+  "title": "Tautulli Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n  Movies:\n    collection_files:\n      - file: config/Movies.yml\n  TV Shows:\n    collection_files:\n      - file: config/TV.yml\n    tautulli:\n      url: http://192.168.1.14:8659\n      apikey: SOME_KEY\n...\ntautulli:\n  url: http://192.168.1.12:8659\n  apikey: SOME_KEY\n..."
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://tautulli.com/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,101 @@
+{
+  "skill_name": "kometa-skill-library",
+  "generated_from_curated_examples": 20,
+  "evals": [
+    {
+      "id": "generate-minimal-movies-config",
+      "prompt": "Create a minimal config.yml for a Movies library using Plex and TMDb.",
+      "expected_output": "A valid-looking config.yml with Plex, TMDb, and one Movies library block.",
+      "skill": "kometa-config-core",
+      "files": []
+    },
+    {
+      "id": "generate-multi-library-config",
+      "prompt": "Create a config.yml with Movies and TV libraries that reference collection, metadata, overlay, and playlist files.",
+      "expected_output": "A config.yml that wires multiple file types cleanly under each library.",
+      "skill": "kometa-config-core",
+      "files": []
+    },
+    {
+      "id": "generate-default-overlay-block",
+      "prompt": "Create a default resolution overlay block with template_variables for top-left placement and transparent background.",
+      "expected_output": "An overlay_files entry using a built-in default and template_variables.",
+      "skill": "kometa-defaults",
+      "files": []
+    },
+    {
+      "id": "generate-custom-text-overlay",
+      "prompt": "Create a custom text overlay file that marks recently added movies with a NEW ribbon.",
+      "expected_output": "A custom overlay file with text overlay structure and a sane selector.",
+      "skill": "kometa-custom-overlays",
+      "files": []
+    },
+    {
+      "id": "generate-builder-collection",
+      "prompt": "Create a collection file for trending sci-fi movies using TMDb or Trakt and include at least one filter.",
+      "expected_output": "A collection file with a builder and a filter.",
+      "skill": "kometa-custom-collections",
+      "files": []
+    },
+    {
+      "id": "generate-multi-builder-collection",
+      "prompt": "Create a collection file that combines multiple builders and filters for a Top Heist Movies collection.",
+      "expected_output": "A collection file with multiple builders and filters.",
+      "skill": "kometa-custom-collections",
+      "files": []
+    },
+    {
+      "id": "generate-metadata-edit",
+      "prompt": "Create a metadata file that matches The Matrix and updates summary, labels, and audience rating.",
+      "expected_output": "A metadata file using the metadata top-level key and match.",
+      "skill": "kometa-metadata-files",
+      "files": []
+    },
+    {
+      "id": "generate-playlist",
+      "prompt": "Create a playlist file for Family Movie Night spanning multiple libraries.",
+      "expected_output": "A playlist file with valid-looking structure and cross-library guidance.",
+      "skill": "kometa-playlists",
+      "files": []
+    },
+    {
+      "id": "generate-dynamic-collection",
+      "prompt": "Create a dynamic collections file that builds genre collections with a shared template.",
+      "expected_output": "A dynamic collection example using template-driven generation.",
+      "skill": "kometa-dynamic-collections",
+      "files": []
+    },
+    {
+      "id": "review-broken-config",
+      "prompt": "Review the broken config fixture and explain what belongs in config.yml vs a separate collection file.",
+      "expected_output": "A diagnosis that flags wrong file type placement.",
+      "skill": "kometa-debug-review",
+      "files": [
+        "evals/fixtures/broken-config-file-boundary.yml"
+      ]
+    },
+    {
+      "id": "review-broken-overlay",
+      "prompt": "Review the broken overlay fixture and explain the nesting issue.",
+      "expected_output": "A diagnosis that flags wrong nesting.",
+      "skill": "kometa-debug-review",
+      "files": [
+        "evals/fixtures/broken-overlay-nesting.yml"
+      ]
+    },
+    {
+      "id": "explain-community-example",
+      "prompt": "Explain why a curated community example works and which file type it belongs in.",
+      "expected_output": "A routed explanation that identifies the right file type and the important keys.",
+      "skill": "kometa-router",
+      "files": []
+    },
+    {
+      "id": "reduce-large-example",
+      "prompt": "Reduce a larger community config snippet into the smallest working example for the same task.",
+      "expected_output": "A routed answer that trims noise while keeping the required shape.",
+      "skill": "kometa-router",
+      "files": []
+    }
+  ]
+}

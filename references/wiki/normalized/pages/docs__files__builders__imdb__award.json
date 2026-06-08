@@ -1,0 +1,32 @@
+{
+  "source_path": "docs/files/builders/imdb/award.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/imdb/award.md",
+  "title": "IMDb Award",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "imdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "award",
+    "award_filter",
+    "category_filter",
+    "event_id",
+    "event_year"
+  ],
+  "yaml_blocks": [
+    "{%    \n  include-markdown \"https://raw.githubusercontent.com/Kometa-Team/IMDb-Awards/master/event_ids.yml\"\n  comments=false\n%}",
+    "collections:\n  Academy Award Winners 2023:\n    imdb_award: \n      event_id: ev0000003\n      event_year: 2023\n      winning: true",
+    "collections:\n  Academy Award 2023 Best Picture Nominees:\n    imdb_award: \n      event_id: ev0000003\n      event_year: 2023\n      category_filter: Best Motion Picture of the Year"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../assets/images/files/builders/imdb-award-filters.png",
+    "https://www.imdb.com/event/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

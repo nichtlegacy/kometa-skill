@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/files/builders/tmdb/chart/popular.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/chart/popular.md",
+  "title": "TMDb Popular",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "chart",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "popular",
+    "tmdb_region"
+  ],
+  "yaml_blocks": [
+    "collections:\n  TMDb Popular:\n    tmdb_popular: 30\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.themoviedb.org/movie",
+    "https://www.themoviedb.org/tv"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

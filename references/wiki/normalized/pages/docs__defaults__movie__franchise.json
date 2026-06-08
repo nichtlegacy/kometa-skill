@@ -1,0 +1,36 @@
+{
+  "source_path": "docs/defaults/movie/franchise.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/movie/franchise.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "movie",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "dynamic collection file"
+  ],
+  "builder_names": [
+    "build_collection",
+    "delete_collections",
+    "name_mapping",
+    "title_override"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: franchise\n            template_variables:\n              build_collection: false #(1)!\n              movie_105995: 336560 #(2)!\n              radarr_add_missing: true #(3)!",
+    "- default: franchise\n                template_variables:\n                  movie_131292:\n                    - 1234\n                    - 5678"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../files/dynamic",
+    "./../../../../config/operations.md#delete-collections",
+    "./../../../../show/franchise",
+    "https://www.themoviedb.org/collection/105995-anaconda-collection",
+    "https://www.themoviedb.org/movie/336560-lake-placid-vs-anaconda"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

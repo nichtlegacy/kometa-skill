@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/config/myanimelist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/myanimelist.md",
+  "title": "MyAnimeList Attributes",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file"
+  ],
+  "builder_names": [
+    "client_id",
+    "client_secret",
+    "localhost_url"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../assets/images/config/localhost-fail.png",
+    "../assets/images/config/mal.png",
+    "https://myanimelist.net/",
+    "https://myanimelist.net/apiconfig/create"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

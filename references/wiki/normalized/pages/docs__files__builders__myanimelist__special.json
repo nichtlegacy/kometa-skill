@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/files/builders/myanimelist/special.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/special.md",
+  "title": "MyAnimeList Top Specials",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "myanimelist"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "special"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Top Anime Specials:\n    mal_special: 20\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/myanimelist.md",
+    "https://myanimelist.net/topanime.php?type=special"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

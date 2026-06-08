@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/sonarr/all.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/sonarr/all.md",
+  "title": "Sonarr All",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "sonarr"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "all"
+  ],
+  "yaml_blocks": [
+    "collections:\n  ALL Sonarr Series:\n    sonarr_all: true"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/sonarr.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

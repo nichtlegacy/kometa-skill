@@ -1,0 +1,41 @@
+{
+  "source_path": "docs/defaults/overlay_variables.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlay_variables.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "template-variables"
+  ],
+  "file_types": [
+    "overlay file"
+  ],
+  "builder_names": [
+    "back_align",
+    "back_color",
+    "back_height",
+    "back_line_color",
+    "back_line_width",
+    "back_padding",
+    "back_radius",
+    "back_width",
+    "horizontal_align",
+    "horizontal_offset",
+    "vertical_align",
+    "vertical_offset"
+  ],
+  "yaml_blocks": [
+    "libraries:\n  Movies:\n    overlay_files:\n      - default: resolution\n        template_variables:\n          horizontal_align: left\n          horizontal_offset: 247\n          vertical_align: bottom\n          vertical_offset: 40%",
+    "libraries:\n  Movies:\n    overlay_files:\n      - default: resolution\n        template_variables:\n          back_width: 198\n          back_height: 47"
+  ],
+  "template_variables": [
+    "back_align",
+    "horizontal_align",
+    "horizontal_offset",
+    "template_variables",
+    "vertical_align",
+    "vertical_offset"
+  ],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

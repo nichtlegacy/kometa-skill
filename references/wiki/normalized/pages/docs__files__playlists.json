@@ -1,0 +1,49 @@
+{
+  "source_path": "docs/files/playlists.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/playlists.md",
+  "title": "Playlist Files",
+  "topic": "playlists",
+  "subtopics": [],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "metadata file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "delete_playlist",
+    "exclude_users",
+    "external_templates",
+    "playlist_excude_users",
+    "playlist_files",
+    "playlist_report",
+    "playlist_sync_to_users",
+    "sync_to_users",
+    "trakt_list"
+  ],
+  "yaml_blocks": [
+    "playlists: #(1)!\n      Marvel Cinematic Universe Chronological Order:\n        sync_mode: sync\n        libraries: Movies, TV Shows #(2)!\n        sync_to_users: User1, someone@somewhere.com, User3 #(3)!\n        trakt_list: https://trakt.tv/users/donxy/lists/marvel-cinematic-universe\n        summary: Marvel Cinematic Universe In Chronological Order",
+    "libraries:\n      Movies:\n        # Metadata and Overlay files here\n      TV Shows:\n        # Metadata and Overlay files here\n    playlist_files: #(1)!\n      - file: config/MyPlaylists.yml #(2)!",
+    "playlists:\n  Marvel Cinematic Universe Chronological Order:\n    # ... builder, details, and filters for this playlist\n  Star Wars Clone Wars Chronological Order:\n    # ... builder, details, and filters for this playlist\n  etc:\n    # ... builder, details, and filters for this playlist",
+    "playlists:\n  Marvel Cinematic Universe Chronological Order:\n    sync_mode: sync\n    libraries: Movies, TV Shows\n    sync_to_users: User1, someone@somewhere.com, User3\n    trakt_list: https://trakt.tv/users/donxy/lists/marvel-cinematic-universe?sort=rank,asc\n    summary: Marvel Cinematic Universe In Chronological Order\n  Star Wars Clone Wars Chronological Order:\n    sync_to_users: all\n    sync_mode: sync\n    libraries: Movies, TV Shows\n    trakt_list: https://trakt.tv/users/tomfin46/lists/star-wars-the-clone-wars-chronological-episode-order"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "#playlist-attributes",
+    "../config/files.md",
+    "../config/overview.md",
+    "../config/playlists.md",
+    "../config/settings.md",
+    "../config/settings.md#playlist-report",
+    "builders/overview.md",
+    "filters.md",
+    "https://forums.plex.tv/t/playlists-remember-position-for-subsequent-resume/84866/39",
+    "https://github.com/Kometa-Team/Community-Configs",
+    "settings.md",
+    "templates.md",
+    "updates.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

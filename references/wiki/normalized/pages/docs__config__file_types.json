@@ -1,0 +1,32 @@
+{
+  "source_path": "docs/config/file_types.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/file_types.md",
+  "title": "Untitled",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "collection file",
+    "metadata file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "external_templates",
+    "overlay_files",
+    "playlist_files"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      TV Shows:\n        collection_files:\n          - file: config/TVShows.yml\n          - folder: config/TV Shows/\n        overlay_files:\n          - default: ribbon\n          - repo: overlays\n    playlist_files:\n      - url: https://somewhere.com/Playlists.yml"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../files/collections.md",
+    "../files/metadata.md",
+    "../files/overlays.md",
+    "../files/playlists.md",
+    "../files/templates.md",
+    "https://github.com/Kometa-Team/Kometa/tree/master/defaults"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

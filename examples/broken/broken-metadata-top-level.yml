@@ -1,0 +1,5 @@
+collections:
+  The Matrix:
+    match:
+      title: The Matrix
+    summary: Wrong top level for metadata edits

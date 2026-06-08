@@ -1,0 +1,1656 @@
+{
+  "upstream": {
+    "owner": "Kometa-Team",
+    "repo": "Kometa",
+    "branch": "master",
+    "commit_sha": "15b1e1f21aaf5d5e07f2afe28eac95e1556d158c"
+  },
+  "fetched_at": "2026-06-08T15:40:27+00:00",
+  "file_count": 274,
+  "files": [
+    {
+      "source_path": "docs/config/anidb.md",
+      "destination_path": "docs/config/anidb.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/anidb.md",
+      "size": 1758
+    },
+    {
+      "source_path": "docs/config/authentication.md",
+      "destination_path": "docs/config/authentication.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/authentication.md",
+      "size": 991
+    },
+    {
+      "source_path": "docs/config/file_types.md",
+      "destination_path": "docs/config/file_types.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/file_types.md",
+      "size": 3210
+    },
+    {
+      "source_path": "docs/config/files.md",
+      "destination_path": "docs/config/files.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/files.md",
+      "size": 9523
+    },
+    {
+      "source_path": "docs/config/github.md",
+      "destination_path": "docs/config/github.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/github.md",
+      "size": 2074
+    },
+    {
+      "source_path": "docs/config/gotify.md",
+      "destination_path": "docs/config/gotify.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/gotify.md",
+      "size": 1158
+    },
+    {
+      "source_path": "docs/config/libraries.md",
+      "destination_path": "docs/config/libraries.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/libraries.md",
+      "size": 26057
+    },
+    {
+      "source_path": "docs/config/mdblist.md",
+      "destination_path": "docs/config/mdblist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/mdblist.md",
+      "size": 1310
+    },
+    {
+      "source_path": "docs/config/myanimelist.md",
+      "destination_path": "docs/config/myanimelist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/myanimelist.md",
+      "size": 7795
+    },
+    {
+      "source_path": "docs/config/notifiarr.md",
+      "destination_path": "docs/config/notifiarr.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/notifiarr.md",
+      "size": 1017
+    },
+    {
+      "source_path": "docs/config/ntfy.md",
+      "destination_path": "docs/config/ntfy.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/ntfy.md",
+      "size": 3329
+    },
+    {
+      "source_path": "docs/config/omdb.md",
+      "destination_path": "docs/config/omdb.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/omdb.md",
+      "size": 1307
+    },
+    {
+      "source_path": "docs/config/operations.md",
+      "destination_path": "docs/config/operations.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/operations.md",
+      "size": 44973
+    },
+    {
+      "source_path": "docs/config/overview.md",
+      "destination_path": "docs/config/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/overview.md",
+      "size": 7257
+    },
+    {
+      "source_path": "docs/config/playlists.md",
+      "destination_path": "docs/config/playlists.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/playlists.md",
+      "size": 1464
+    },
+    {
+      "source_path": "docs/config/plex.md",
+      "destination_path": "docs/config/plex.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/plex.md",
+      "size": 6660
+    },
+    {
+      "source_path": "docs/config/radarr.md",
+      "destination_path": "docs/config/radarr.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/radarr.md",
+      "size": 10544
+    },
+    {
+      "source_path": "docs/config/schedule.md",
+      "destination_path": "docs/config/schedule.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/schedule.md",
+      "size": 10049
+    },
+    {
+      "source_path": "docs/config/settings.md",
+      "destination_path": "docs/config/settings.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/settings.md",
+      "size": 36443
+    },
+    {
+      "source_path": "docs/config/sonarr.md",
+      "destination_path": "docs/config/sonarr.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/sonarr.md",
+      "size": 18371
+    },
+    {
+      "source_path": "docs/config/tautulli.md",
+      "destination_path": "docs/config/tautulli.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/tautulli.md",
+      "size": 1704
+    },
+    {
+      "source_path": "docs/config/tmdb.md",
+      "destination_path": "docs/config/tmdb.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/tmdb.md",
+      "size": 2657
+    },
+    {
+      "source_path": "docs/config/trakt.md",
+      "destination_path": "docs/config/trakt.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/trakt.md",
+      "size": 3134
+    },
+    {
+      "source_path": "docs/config/webhooks.md",
+      "destination_path": "docs/config/webhooks.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/config/webhooks.md",
+      "size": 8040
+    },
+    {
+      "source_path": "docs/defaults/award/bafta.md",
+      "destination_path": "docs/defaults/award/bafta.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/bafta.md",
+      "size": 356
+    },
+    {
+      "source_path": "docs/defaults/award/berlinale.md",
+      "destination_path": "docs/defaults/award/berlinale.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/berlinale.md",
+      "size": 359
+    },
+    {
+      "source_path": "docs/defaults/award/cannes.md",
+      "destination_path": "docs/defaults/award/cannes.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/cannes.md",
+      "size": 327
+    },
+    {
+      "source_path": "docs/defaults/award/cesar.md",
+      "destination_path": "docs/defaults/award/cesar.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/cesar.md",
+      "size": 318
+    },
+    {
+      "source_path": "docs/defaults/award/choice.md",
+      "destination_path": "docs/defaults/award/choice.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/choice.md",
+      "size": 477
+    },
+    {
+      "source_path": "docs/defaults/award/emmy.md",
+      "destination_path": "docs/defaults/award/emmy.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/emmy.md",
+      "size": 326
+    },
+    {
+      "source_path": "docs/defaults/award/golden.md",
+      "destination_path": "docs/defaults/award/golden.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/golden.md",
+      "size": 524
+    },
+    {
+      "source_path": "docs/defaults/award/nfr.md",
+      "destination_path": "docs/defaults/award/nfr.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/nfr.md",
+      "size": 348
+    },
+    {
+      "source_path": "docs/defaults/award/oscars.md",
+      "destination_path": "docs/defaults/award/oscars.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/oscars.md",
+      "size": 339
+    },
+    {
+      "source_path": "docs/defaults/award/pca.md",
+      "destination_path": "docs/defaults/award/pca.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/pca.md",
+      "size": 351
+    },
+    {
+      "source_path": "docs/defaults/award/razzie.md",
+      "destination_path": "docs/defaults/award/razzie.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/razzie.md",
+      "size": 322
+    },
+    {
+      "source_path": "docs/defaults/award/sag.md",
+      "destination_path": "docs/defaults/award/sag.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/sag.md",
+      "size": 342
+    },
+    {
+      "source_path": "docs/defaults/award/separator.md",
+      "destination_path": "docs/defaults/award/separator.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/separator.md",
+      "size": 214
+    },
+    {
+      "source_path": "docs/defaults/award/spirit.md",
+      "destination_path": "docs/defaults/award/spirit.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/spirit.md",
+      "size": 346
+    },
+    {
+      "source_path": "docs/defaults/award/sundance.md",
+      "destination_path": "docs/defaults/award/sundance.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/sundance.md",
+      "size": 358
+    },
+    {
+      "source_path": "docs/defaults/award/tiff.md",
+      "destination_path": "docs/defaults/award/tiff.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/tiff.md",
+      "size": 376
+    },
+    {
+      "source_path": "docs/defaults/award/venice.md",
+      "destination_path": "docs/defaults/award/venice.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/award/venice.md",
+      "size": 336
+    },
+    {
+      "source_path": "docs/defaults/both/actor.md",
+      "destination_path": "docs/defaults/both/actor.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/actor.md",
+      "size": 2056
+    },
+    {
+      "source_path": "docs/defaults/both/aspect.md",
+      "destination_path": "docs/defaults/both/aspect.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/aspect.md",
+      "size": 2774
+    },
+    {
+      "source_path": "docs/defaults/both/audio_language.md",
+      "destination_path": "docs/defaults/both/audio_language.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/audio_language.md",
+      "size": 3359
+    },
+    {
+      "source_path": "docs/defaults/both/based.md",
+      "destination_path": "docs/defaults/both/based.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/based.md",
+      "size": 3040
+    },
+    {
+      "source_path": "docs/defaults/both/collectionless.md",
+      "destination_path": "docs/defaults/both/collectionless.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/collectionless.md",
+      "size": 3582
+    },
+    {
+      "source_path": "docs/defaults/both/content_rating_au.md",
+      "destination_path": "docs/defaults/both/content_rating_au.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/content_rating_au.md",
+      "size": 1039
+    },
+    {
+      "source_path": "docs/defaults/both/content_rating_cs.md",
+      "destination_path": "docs/defaults/both/content_rating_cs.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/content_rating_cs.md",
+      "size": 1298
+    },
+    {
+      "source_path": "docs/defaults/both/content_rating_de.md",
+      "destination_path": "docs/defaults/both/content_rating_de.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/content_rating_de.md",
+      "size": 1039
+    },
+    {
+      "source_path": "docs/defaults/both/content_rating_mal.md",
+      "destination_path": "docs/defaults/both/content_rating_mal.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/content_rating_mal.md",
+      "size": 1262
+    },
+    {
+      "source_path": "docs/defaults/both/content_rating_nz.md",
+      "destination_path": "docs/defaults/both/content_rating_nz.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/content_rating_nz.md",
+      "size": 1046
+    },
+    {
+      "source_path": "docs/defaults/both/content_rating_uk.md",
+      "destination_path": "docs/defaults/both/content_rating_uk.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/content_rating_uk.md",
+      "size": 1043
+    },
+    {
+      "source_path": "docs/defaults/both/genre.md",
+      "destination_path": "docs/defaults/both/genre.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/genre.md",
+      "size": 3461
+    },
+    {
+      "source_path": "docs/defaults/both/resolution.md",
+      "destination_path": "docs/defaults/both/resolution.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/resolution.md",
+      "size": 3424
+    },
+    {
+      "source_path": "docs/defaults/both/streaming.md",
+      "destination_path": "docs/defaults/both/streaming.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/streaming.md",
+      "size": 6867
+    },
+    {
+      "source_path": "docs/defaults/both/studio.md",
+      "destination_path": "docs/defaults/both/studio.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/studio.md",
+      "size": 3191
+    },
+    {
+      "source_path": "docs/defaults/both/subtitle_language.md",
+      "destination_path": "docs/defaults/both/subtitle_language.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/subtitle_language.md",
+      "size": 3409
+    },
+    {
+      "source_path": "docs/defaults/both/universe.md",
+      "destination_path": "docs/defaults/both/universe.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/universe.md",
+      "size": 5064
+    },
+    {
+      "source_path": "docs/defaults/both/year.md",
+      "destination_path": "docs/defaults/both/year.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/both/year.md",
+      "size": 2279
+    },
+    {
+      "source_path": "docs/defaults/chart/anilist.md",
+      "destination_path": "docs/defaults/chart/anilist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/anilist.md",
+      "size": 2839
+    },
+    {
+      "source_path": "docs/defaults/chart/basic.md",
+      "destination_path": "docs/defaults/chart/basic.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/basic.md",
+      "size": 2336
+    },
+    {
+      "source_path": "docs/defaults/chart/imdb.md",
+      "destination_path": "docs/defaults/chart/imdb.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/imdb.md",
+      "size": 2400
+    },
+    {
+      "source_path": "docs/defaults/chart/letterboxd.md",
+      "destination_path": "docs/defaults/chart/letterboxd.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/letterboxd.md",
+      "size": 6213
+    },
+    {
+      "source_path": "docs/defaults/chart/myanimelist.md",
+      "destination_path": "docs/defaults/chart/myanimelist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/myanimelist.md",
+      "size": 2786
+    },
+    {
+      "source_path": "docs/defaults/chart/other.md",
+      "destination_path": "docs/defaults/chart/other.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/other.md",
+      "size": 4112
+    },
+    {
+      "source_path": "docs/defaults/chart/separator.md",
+      "destination_path": "docs/defaults/chart/separator.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/separator.md",
+      "size": 214
+    },
+    {
+      "source_path": "docs/defaults/chart/tautulli.md",
+      "destination_path": "docs/defaults/chart/tautulli.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/tautulli.md",
+      "size": 2524
+    },
+    {
+      "source_path": "docs/defaults/chart/tmdb.md",
+      "destination_path": "docs/defaults/chart/tmdb.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/tmdb.md",
+      "size": 2741
+    },
+    {
+      "source_path": "docs/defaults/chart/trakt.md",
+      "destination_path": "docs/defaults/chart/trakt.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/chart/trakt.md",
+      "size": 2859
+    },
+    {
+      "source_path": "docs/defaults/collections.md",
+      "destination_path": "docs/defaults/collections.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/collections.md",
+      "size": 6921
+    },
+    {
+      "source_path": "docs/defaults/files.md",
+      "destination_path": "docs/defaults/files.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/files.md",
+      "size": 835
+    },
+    {
+      "source_path": "docs/defaults/guide.md",
+      "destination_path": "docs/defaults/guide.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/guide.md",
+      "size": 6787
+    },
+    {
+      "source_path": "docs/defaults/movie/content_rating_us.md",
+      "destination_path": "docs/defaults/movie/content_rating_us.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/content_rating_us.md",
+      "size": 1331
+    },
+    {
+      "source_path": "docs/defaults/movie/continent.md",
+      "destination_path": "docs/defaults/movie/continent.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/continent.md",
+      "size": 980
+    },
+    {
+      "source_path": "docs/defaults/movie/country.md",
+      "destination_path": "docs/defaults/movie/country.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/country.md",
+      "size": 972
+    },
+    {
+      "source_path": "docs/defaults/movie/decade.md",
+      "destination_path": "docs/defaults/movie/decade.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/decade.md",
+      "size": 340
+    },
+    {
+      "source_path": "docs/defaults/movie/director.md",
+      "destination_path": "docs/defaults/movie/director.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/director.md",
+      "size": 2071
+    },
+    {
+      "source_path": "docs/defaults/movie/franchise.md",
+      "destination_path": "docs/defaults/movie/franchise.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/franchise.md",
+      "size": 5386
+    },
+    {
+      "source_path": "docs/defaults/movie/producer.md",
+      "destination_path": "docs/defaults/movie/producer.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/producer.md",
+      "size": 2072
+    },
+    {
+      "source_path": "docs/defaults/movie/region.md",
+      "destination_path": "docs/defaults/movie/region.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/region.md",
+      "size": 968
+    },
+    {
+      "source_path": "docs/defaults/movie/seasonal.md",
+      "destination_path": "docs/defaults/movie/seasonal.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/seasonal.md",
+      "size": 10930
+    },
+    {
+      "source_path": "docs/defaults/movie/writer.md",
+      "destination_path": "docs/defaults/movie/writer.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/movie/writer.md",
+      "size": 2034
+    },
+    {
+      "source_path": "docs/defaults/overlay_text_variables.md",
+      "destination_path": "docs/defaults/overlay_text_variables.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlay_text_variables.md",
+      "size": 3282
+    },
+    {
+      "source_path": "docs/defaults/overlay_variables.md",
+      "destination_path": "docs/defaults/overlay_variables.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlay_variables.md",
+      "size": 8434
+    },
+    {
+      "source_path": "docs/defaults/overlays.md",
+      "destination_path": "docs/defaults/overlays.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays.md",
+      "size": 13589
+    },
+    {
+      "source_path": "docs/defaults/overlays/aspect.md",
+      "destination_path": "docs/defaults/overlays/aspect.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/aspect.md",
+      "size": 2785
+    },
+    {
+      "source_path": "docs/defaults/overlays/audio_codec.md",
+      "destination_path": "docs/defaults/overlays/audio_codec.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/audio_codec.md",
+      "size": 4059
+    },
+    {
+      "source_path": "docs/defaults/overlays/commonsense.md",
+      "destination_path": "docs/defaults/overlays/commonsense.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/commonsense.md",
+      "size": 2792
+    },
+    {
+      "source_path": "docs/defaults/overlays/content_rating_au.md",
+      "destination_path": "docs/defaults/overlays/content_rating_au.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/content_rating_au.md",
+      "size": 2397
+    },
+    {
+      "source_path": "docs/defaults/overlays/content_rating_de.md",
+      "destination_path": "docs/defaults/overlays/content_rating_de.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/content_rating_de.md",
+      "size": 2403
+    },
+    {
+      "source_path": "docs/defaults/overlays/content_rating_nz.md",
+      "destination_path": "docs/defaults/overlays/content_rating_nz.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/content_rating_nz.md",
+      "size": 2519
+    },
+    {
+      "source_path": "docs/defaults/overlays/content_rating_uk.md",
+      "destination_path": "docs/defaults/overlays/content_rating_uk.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/content_rating_uk.md",
+      "size": 2419
+    },
+    {
+      "source_path": "docs/defaults/overlays/content_rating_us_movie.md",
+      "destination_path": "docs/defaults/overlays/content_rating_us_movie.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/content_rating_us_movie.md",
+      "size": 2386
+    },
+    {
+      "source_path": "docs/defaults/overlays/content_rating_us_show.md",
+      "destination_path": "docs/defaults/overlays/content_rating_us_show.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/content_rating_us_show.md",
+      "size": 2806
+    },
+    {
+      "source_path": "docs/defaults/overlays/direct_play.md",
+      "destination_path": "docs/defaults/overlays/direct_play.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/direct_play.md",
+      "size": 1835
+    },
+    {
+      "source_path": "docs/defaults/overlays/episode_info.md",
+      "destination_path": "docs/defaults/overlays/episode_info.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/episode_info.md",
+      "size": 1726
+    },
+    {
+      "source_path": "docs/defaults/overlays/language_count.md",
+      "destination_path": "docs/defaults/overlays/language_count.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/language_count.md",
+      "size": 2155
+    },
+    {
+      "source_path": "docs/defaults/overlays/languages.md",
+      "destination_path": "docs/defaults/overlays/languages.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/languages.md",
+      "size": 10790
+    },
+    {
+      "source_path": "docs/defaults/overlays/mediastinger.md",
+      "destination_path": "docs/defaults/overlays/mediastinger.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/mediastinger.md",
+      "size": 1811
+    },
+    {
+      "source_path": "docs/defaults/overlays/network.md",
+      "destination_path": "docs/defaults/overlays/network.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/network.md",
+      "size": 2593
+    },
+    {
+      "source_path": "docs/defaults/overlays/ratings.md",
+      "destination_path": "docs/defaults/overlays/ratings.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/ratings.md",
+      "size": 5187
+    },
+    {
+      "source_path": "docs/defaults/overlays/resolution.md",
+      "destination_path": "docs/defaults/overlays/resolution.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/resolution.md",
+      "size": 7579
+    },
+    {
+      "source_path": "docs/defaults/overlays/ribbon.md",
+      "destination_path": "docs/defaults/overlays/ribbon.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/ribbon.md",
+      "size": 3387
+    },
+    {
+      "source_path": "docs/defaults/overlays/runtimes.md",
+      "destination_path": "docs/defaults/overlays/runtimes.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/runtimes.md",
+      "size": 1995
+    },
+    {
+      "source_path": "docs/defaults/overlays/status.md",
+      "destination_path": "docs/defaults/overlays/status.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/status.md",
+      "size": 2056
+    },
+    {
+      "source_path": "docs/defaults/overlays/streaming.md",
+      "destination_path": "docs/defaults/overlays/streaming.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/streaming.md",
+      "size": 4802
+    },
+    {
+      "source_path": "docs/defaults/overlays/studio.md",
+      "destination_path": "docs/defaults/overlays/studio.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/studio.md",
+      "size": 3030
+    },
+    {
+      "source_path": "docs/defaults/overlays/versions.md",
+      "destination_path": "docs/defaults/overlays/versions.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/versions.md",
+      "size": 1999
+    },
+    {
+      "source_path": "docs/defaults/overlays/video_format.md",
+      "destination_path": "docs/defaults/overlays/video_format.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/overlays/video_format.md",
+      "size": 2505
+    },
+    {
+      "source_path": "docs/defaults/playlist.md",
+      "destination_path": "docs/defaults/playlist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/playlist.md",
+      "size": 4520
+    },
+    {
+      "source_path": "docs/defaults/separators.md",
+      "destination_path": "docs/defaults/separators.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/separators.md",
+      "size": 4644
+    },
+    {
+      "source_path": "docs/defaults/show/content_rating_us.md",
+      "destination_path": "docs/defaults/show/content_rating_us.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/show/content_rating_us.md",
+      "size": 1364
+    },
+    {
+      "source_path": "docs/defaults/show/continent.md",
+      "destination_path": "docs/defaults/show/continent.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/show/continent.md",
+      "size": 1111
+    },
+    {
+      "source_path": "docs/defaults/show/country.md",
+      "destination_path": "docs/defaults/show/country.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/show/country.md",
+      "size": 1103
+    },
+    {
+      "source_path": "docs/defaults/show/decade.md",
+      "destination_path": "docs/defaults/show/decade.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/show/decade.md",
+      "size": 342
+    },
+    {
+      "source_path": "docs/defaults/show/franchise.md",
+      "destination_path": "docs/defaults/show/franchise.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/show/franchise.md",
+      "size": 3777
+    },
+    {
+      "source_path": "docs/defaults/show/network.md",
+      "destination_path": "docs/defaults/show/network.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/show/network.md",
+      "size": 3324
+    },
+    {
+      "source_path": "docs/defaults/show/region.md",
+      "destination_path": "docs/defaults/show/region.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/defaults/show/region.md",
+      "size": 1099
+    },
+    {
+      "source_path": "docs/files/arr.md",
+      "destination_path": "docs/files/arr.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/arr.md",
+      "size": 12845
+    },
+    {
+      "source_path": "docs/files/builders.json",
+      "destination_path": "docs/files/builders.json",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders.json",
+      "size": 31751
+    },
+    {
+      "source_path": "docs/files/builders/anidb/id.md",
+      "destination_path": "docs/files/builders/anidb/id.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anidb/id.md",
+      "size": 664
+    },
+    {
+      "source_path": "docs/files/builders/anidb/overview.md",
+      "destination_path": "docs/files/builders/anidb/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anidb/overview.md",
+      "size": 1738
+    },
+    {
+      "source_path": "docs/files/builders/anidb/relation.md",
+      "destination_path": "docs/files/builders/anidb/relation.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anidb/relation.md",
+      "size": 854
+    },
+    {
+      "source_path": "docs/files/builders/anidb/tag.md",
+      "destination_path": "docs/files/builders/anidb/tag.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anidb/tag.md",
+      "size": 1363
+    },
+    {
+      "source_path": "docs/files/builders/anidb/tag_name.md",
+      "destination_path": "docs/files/builders/anidb/tag_name.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anidb/tag_name.md",
+      "size": 2822
+    },
+    {
+      "source_path": "docs/files/builders/anilist/id.md",
+      "destination_path": "docs/files/builders/anilist/id.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anilist/id.md",
+      "size": 377
+    },
+    {
+      "source_path": "docs/files/builders/anilist/overview.md",
+      "destination_path": "docs/files/builders/anilist/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anilist/overview.md",
+      "size": 3109
+    },
+    {
+      "source_path": "docs/files/builders/anilist/popular.md",
+      "destination_path": "docs/files/builders/anilist/popular.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anilist/popular.md",
+      "size": 518
+    },
+    {
+      "source_path": "docs/files/builders/anilist/relations.md",
+      "destination_path": "docs/files/builders/anilist/relations.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anilist/relations.md",
+      "size": 467
+    },
+    {
+      "source_path": "docs/files/builders/anilist/search.md",
+      "destination_path": "docs/files/builders/anilist/search.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anilist/search.md",
+      "size": 12247
+    },
+    {
+      "source_path": "docs/files/builders/anilist/studio.md",
+      "destination_path": "docs/files/builders/anilist/studio.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anilist/studio.md",
+      "size": 392
+    },
+    {
+      "source_path": "docs/files/builders/anilist/top-rated.md",
+      "destination_path": "docs/files/builders/anilist/top-rated.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anilist/top-rated.md",
+      "size": 536
+    },
+    {
+      "source_path": "docs/files/builders/anilist/trending.md",
+      "destination_path": "docs/files/builders/anilist/trending.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anilist/trending.md",
+      "size": 523
+    },
+    {
+      "source_path": "docs/files/builders/anilist/userlist.md",
+      "destination_path": "docs/files/builders/anilist/userlist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/anilist/userlist.md",
+      "size": 8055
+    },
+    {
+      "source_path": "docs/files/builders/boxofficemojo/all-time.md",
+      "destination_path": "docs/files/builders/boxofficemojo/all-time.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/boxofficemojo/all-time.md",
+      "size": 1528
+    },
+    {
+      "source_path": "docs/files/builders/boxofficemojo/domestic.md",
+      "destination_path": "docs/files/builders/boxofficemojo/domestic.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/boxofficemojo/domestic.md",
+      "size": 6637
+    },
+    {
+      "source_path": "docs/files/builders/boxofficemojo/international.md",
+      "destination_path": "docs/files/builders/boxofficemojo/international.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/boxofficemojo/international.md",
+      "size": 2855
+    },
+    {
+      "source_path": "docs/files/builders/boxofficemojo/never.md",
+      "destination_path": "docs/files/builders/boxofficemojo/never.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/boxofficemojo/never.md",
+      "size": 1490
+    },
+    {
+      "source_path": "docs/files/builders/boxofficemojo/overview.md",
+      "destination_path": "docs/files/builders/boxofficemojo/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/boxofficemojo/overview.md",
+      "size": 1862
+    },
+    {
+      "source_path": "docs/files/builders/boxofficemojo/record.md",
+      "destination_path": "docs/files/builders/boxofficemojo/record.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/boxofficemojo/record.md",
+      "size": 5211
+    },
+    {
+      "source_path": "docs/files/builders/boxofficemojo/world.md",
+      "destination_path": "docs/files/builders/boxofficemojo/world.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/boxofficemojo/world.md",
+      "size": 1509
+    },
+    {
+      "source_path": "docs/files/builders/icheckmovies/list.md",
+      "destination_path": "docs/files/builders/icheckmovies/list.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/icheckmovies/list.md",
+      "size": 1310
+    },
+    {
+      "source_path": "docs/files/builders/icheckmovies/overview.md",
+      "destination_path": "docs/files/builders/icheckmovies/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/icheckmovies/overview.md",
+      "size": 792
+    },
+    {
+      "source_path": "docs/files/builders/imdb/award.md",
+      "destination_path": "docs/files/builders/imdb/award.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/imdb/award.md",
+      "size": 3431
+    },
+    {
+      "source_path": "docs/files/builders/imdb/chart.md",
+      "destination_path": "docs/files/builders/imdb/chart.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/imdb/chart.md",
+      "size": 3753
+    },
+    {
+      "source_path": "docs/files/builders/imdb/id.md",
+      "destination_path": "docs/files/builders/imdb/id.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/imdb/id.md",
+      "size": 379
+    },
+    {
+      "source_path": "docs/files/builders/imdb/list.md",
+      "destination_path": "docs/files/builders/imdb/list.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/imdb/list.md",
+      "size": 3111
+    },
+    {
+      "source_path": "docs/files/builders/imdb/overview.md",
+      "destination_path": "docs/files/builders/imdb/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/imdb/overview.md",
+      "size": 2459
+    },
+    {
+      "source_path": "docs/files/builders/imdb/search.md",
+      "destination_path": "docs/files/builders/imdb/search.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/imdb/search.md",
+      "size": 53210
+    },
+    {
+      "source_path": "docs/files/builders/imdb/watchlist.md",
+      "destination_path": "docs/files/builders/imdb/watchlist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/imdb/watchlist.md",
+      "size": 2543
+    },
+    {
+      "source_path": "docs/files/builders/letterboxd/list.md",
+      "destination_path": "docs/files/builders/letterboxd/list.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/letterboxd/list.md",
+      "size": 3697
+    },
+    {
+      "source_path": "docs/files/builders/letterboxd/overview.md",
+      "destination_path": "docs/files/builders/letterboxd/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/letterboxd/overview.md",
+      "size": 1222
+    },
+    {
+      "source_path": "docs/files/builders/letterboxd/user_films.md",
+      "destination_path": "docs/files/builders/letterboxd/user_films.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/letterboxd/user_films.md",
+      "size": 5492
+    },
+    {
+      "source_path": "docs/files/builders/letterboxd/user_reviews.md",
+      "destination_path": "docs/files/builders/letterboxd/user_reviews.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/letterboxd/user_reviews.md",
+      "size": 5509
+    },
+    {
+      "source_path": "docs/files/builders/mdblist/list.md",
+      "destination_path": "docs/files/builders/mdblist/list.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/mdblist/list.md",
+      "size": 5485
+    },
+    {
+      "source_path": "docs/files/builders/mdblist/overview.md",
+      "destination_path": "docs/files/builders/mdblist/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/mdblist/overview.md",
+      "size": 854
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/airing.md",
+      "destination_path": "docs/files/builders/myanimelist/airing.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/airing.md",
+      "size": 735
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/all.md",
+      "destination_path": "docs/files/builders/myanimelist/all.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/all.md",
+      "size": 723
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/favorite.md",
+      "destination_path": "docs/files/builders/myanimelist/favorite.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/favorite.md",
+      "size": 755
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/id.md",
+      "destination_path": "docs/files/builders/myanimelist/id.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/id.md",
+      "size": 558
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/movie.md",
+      "destination_path": "docs/files/builders/myanimelist/movie.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/movie.md",
+      "size": 733
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/ova.md",
+      "destination_path": "docs/files/builders/myanimelist/ova.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/ova.md",
+      "size": 745
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/overview.md",
+      "destination_path": "docs/files/builders/myanimelist/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/overview.md",
+      "size": 5008
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/popular.md",
+      "destination_path": "docs/files/builders/myanimelist/popular.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/popular.md",
+      "size": 750
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/search.md",
+      "destination_path": "docs/files/builders/myanimelist/search.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/search.md",
+      "size": 8463
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/season.md",
+      "destination_path": "docs/files/builders/myanimelist/season.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/season.md",
+      "size": 4325
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/special.md",
+      "destination_path": "docs/files/builders/myanimelist/special.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/special.md",
+      "size": 745
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/suggested.md",
+      "destination_path": "docs/files/builders/myanimelist/suggested.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/suggested.md",
+      "size": 697
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/tv.md",
+      "destination_path": "docs/files/builders/myanimelist/tv.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/tv.md",
+      "size": 739
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/upcoming.md",
+      "destination_path": "docs/files/builders/myanimelist/upcoming.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/upcoming.md",
+      "size": 747
+    },
+    {
+      "source_path": "docs/files/builders/myanimelist/userlist.md",
+      "destination_path": "docs/files/builders/myanimelist/userlist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/myanimelist/userlist.md",
+      "size": 3357
+    },
+    {
+      "source_path": "docs/files/builders/overview.md",
+      "destination_path": "docs/files/builders/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/overview.md",
+      "size": 11449
+    },
+    {
+      "source_path": "docs/files/builders/plex/all.md",
+      "destination_path": "docs/files/builders/plex/all.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/plex/all.md",
+      "size": 328
+    },
+    {
+      "source_path": "docs/files/builders/plex/collectionless.md",
+      "destination_path": "docs/files/builders/plex/collectionless.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/plex/collectionless.md",
+      "size": 2288
+    },
+    {
+      "source_path": "docs/files/builders/plex/overview.md",
+      "destination_path": "docs/files/builders/plex/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/plex/overview.md",
+      "size": 8178
+    },
+    {
+      "source_path": "docs/files/builders/plex/pilots.md",
+      "destination_path": "docs/files/builders/plex/pilots.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/plex/pilots.md",
+      "size": 305
+    },
+    {
+      "source_path": "docs/files/builders/plex/search-options.md",
+      "destination_path": "docs/files/builders/plex/search-options.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/plex/search-options.md",
+      "size": 36730
+    },
+    {
+      "source_path": "docs/files/builders/plex/search.md",
+      "destination_path": "docs/files/builders/plex/search.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/plex/search.md",
+      "size": 4973
+    },
+    {
+      "source_path": "docs/files/builders/plex/smart-filter.md",
+      "destination_path": "docs/files/builders/plex/smart-filter.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/plex/smart-filter.md",
+      "size": 4497
+    },
+    {
+      "source_path": "docs/files/builders/plex/sort-options.md",
+      "destination_path": "docs/files/builders/plex/sort-options.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/plex/sort-options.md",
+      "size": 12276
+    },
+    {
+      "source_path": "docs/files/builders/plex/watchlist.md",
+      "destination_path": "docs/files/builders/plex/watchlist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/plex/watchlist.md",
+      "size": 994
+    },
+    {
+      "source_path": "docs/files/builders/radarr/all.md",
+      "destination_path": "docs/files/builders/radarr/all.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/radarr/all.md",
+      "size": 309
+    },
+    {
+      "source_path": "docs/files/builders/radarr/overview.md",
+      "destination_path": "docs/files/builders/radarr/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/radarr/overview.md",
+      "size": 1124
+    },
+    {
+      "source_path": "docs/files/builders/radarr/taglist.md",
+      "destination_path": "docs/files/builders/radarr/taglist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/radarr/taglist.md",
+      "size": 709
+    },
+    {
+      "source_path": "docs/files/builders/sonarr/all.md",
+      "destination_path": "docs/files/builders/sonarr/all.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/sonarr/all.md",
+      "size": 313
+    },
+    {
+      "source_path": "docs/files/builders/sonarr/overview.md",
+      "destination_path": "docs/files/builders/sonarr/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/sonarr/overview.md",
+      "size": 1121
+    },
+    {
+      "source_path": "docs/files/builders/sonarr/taglist.md",
+      "destination_path": "docs/files/builders/sonarr/taglist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/sonarr/taglist.md",
+      "size": 710
+    },
+    {
+      "source_path": "docs/files/builders/stevenlu/overview.md",
+      "destination_path": "docs/files/builders/stevenlu/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/stevenlu/overview.md",
+      "size": 931
+    },
+    {
+      "source_path": "docs/files/builders/stevenlu/popular.md",
+      "destination_path": "docs/files/builders/stevenlu/popular.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/stevenlu/popular.md",
+      "size": 504
+    },
+    {
+      "source_path": "docs/files/builders/tautulli/overview.md",
+      "destination_path": "docs/files/builders/tautulli/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tautulli/overview.md",
+      "size": 1228
+    },
+    {
+      "source_path": "docs/files/builders/tautulli/popular.md",
+      "destination_path": "docs/files/builders/tautulli/popular.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tautulli/popular.md",
+      "size": 1645
+    },
+    {
+      "source_path": "docs/files/builders/tautulli/watched.md",
+      "destination_path": "docs/files/builders/tautulli/watched.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tautulli/watched.md",
+      "size": 1467
+    },
+    {
+      "source_path": "docs/files/builders/textfile/overview.md",
+      "destination_path": "docs/files/builders/textfile/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/textfile/overview.md",
+      "size": 937
+    },
+    {
+      "source_path": "docs/files/builders/textfile/text-file.md",
+      "destination_path": "docs/files/builders/textfile/text-file.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/textfile/text-file.md",
+      "size": 4512
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/chart/airing-today.md",
+      "destination_path": "docs/files/builders/tmdb/chart/airing-today.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/chart/airing-today.md",
+      "size": 536
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/chart/now-playing.md",
+      "destination_path": "docs/files/builders/tmdb/chart/now-playing.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/chart/now-playing.md",
+      "size": 584
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/chart/on-the-air.md",
+      "destination_path": "docs/files/builders/tmdb/chart/on-the-air.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/chart/on-the-air.md",
+      "size": 519
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/chart/popular.md",
+      "destination_path": "docs/files/builders/tmdb/chart/popular.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/chart/popular.md",
+      "size": 611
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/chart/top-rated.md",
+      "destination_path": "docs/files/builders/tmdb/chart/top-rated.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/chart/top-rated.md",
+      "size": 644
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/chart/trending-daily.md",
+      "destination_path": "docs/files/builders/tmdb/chart/trending-daily.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/chart/trending-daily.md",
+      "size": 501
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/chart/trending-weekly.md",
+      "destination_path": "docs/files/builders/tmdb/chart/trending-weekly.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/chart/trending-weekly.md",
+      "size": 505
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/chart/upcoming.md",
+      "destination_path": "docs/files/builders/tmdb/chart/upcoming.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/chart/upcoming.md",
+      "size": 573
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/discover/movie.md",
+      "destination_path": "docs/files/builders/tmdb/discover/movie.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/discover/movie.md",
+      "size": 21257
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/discover/show.md",
+      "destination_path": "docs/files/builders/tmdb/discover/show.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/discover/show.md",
+      "size": 27070
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/overview.md",
+      "destination_path": "docs/files/builders/tmdb/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/overview.md",
+      "size": 10947
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/people/actor.md",
+      "destination_path": "docs/files/builders/tmdb/people/actor.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/people/actor.md",
+      "size": 973
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/people/crew.md",
+      "destination_path": "docs/files/builders/tmdb/people/crew.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/people/crew.md",
+      "size": 1017
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/people/director.md",
+      "destination_path": "docs/files/builders/tmdb/people/director.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/people/director.md",
+      "size": 984
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/people/producer.md",
+      "destination_path": "docs/files/builders/tmdb/people/producer.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/people/producer.md",
+      "size": 992
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/people/writer.md",
+      "destination_path": "docs/files/builders/tmdb/people/writer.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/people/writer.md",
+      "size": 1015
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/standard/collection.md",
+      "destination_path": "docs/files/builders/tmdb/standard/collection.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/standard/collection.md",
+      "size": 1258
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/standard/company.md",
+      "destination_path": "docs/files/builders/tmdb/standard/company.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/standard/company.md",
+      "size": 506
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/standard/keyword.md",
+      "destination_path": "docs/files/builders/tmdb/standard/keyword.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/standard/keyword.md",
+      "size": 281
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/standard/list.md",
+      "destination_path": "docs/files/builders/tmdb/standard/list.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/standard/list.md",
+      "size": 1148
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/standard/movie.md",
+      "destination_path": "docs/files/builders/tmdb/standard/movie.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/standard/movie.md",
+      "size": 1057
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/standard/network.md",
+      "destination_path": "docs/files/builders/tmdb/standard/network.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/standard/network.md",
+      "size": 495
+    },
+    {
+      "source_path": "docs/files/builders/tmdb/standard/show.md",
+      "destination_path": "docs/files/builders/tmdb/standard/show.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tmdb/standard/show.md",
+      "size": 1104
+    },
+    {
+      "source_path": "docs/files/builders/trakt/box-office.md",
+      "destination_path": "docs/files/builders/trakt/box-office.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/trakt/box-office.md",
+      "size": 614
+    },
+    {
+      "source_path": "docs/files/builders/trakt/chart.md",
+      "destination_path": "docs/files/builders/trakt/chart.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/trakt/chart.md",
+      "size": 58674
+    },
+    {
+      "source_path": "docs/files/builders/trakt/list.md",
+      "destination_path": "docs/files/builders/trakt/list.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/trakt/list.md",
+      "size": 2328
+    },
+    {
+      "source_path": "docs/files/builders/trakt/overview.md",
+      "destination_path": "docs/files/builders/trakt/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/trakt/overview.md",
+      "size": 3448
+    },
+    {
+      "source_path": "docs/files/builders/trakt/recommendations.md",
+      "destination_path": "docs/files/builders/trakt/recommendations.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/trakt/recommendations.md",
+      "size": 839
+    },
+    {
+      "source_path": "docs/files/builders/trakt/userlist.md",
+      "destination_path": "docs/files/builders/trakt/userlist.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/trakt/userlist.md",
+      "size": 2812
+    },
+    {
+      "source_path": "docs/files/builders/tvdb/list.md",
+      "destination_path": "docs/files/builders/tvdb/list.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tvdb/list.md",
+      "size": 1390
+    },
+    {
+      "source_path": "docs/files/builders/tvdb/movie.md",
+      "destination_path": "docs/files/builders/tvdb/movie.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tvdb/movie.md",
+      "size": 1593
+    },
+    {
+      "source_path": "docs/files/builders/tvdb/overview.md",
+      "destination_path": "docs/files/builders/tvdb/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tvdb/overview.md",
+      "size": 1569
+    },
+    {
+      "source_path": "docs/files/builders/tvdb/show.md",
+      "destination_path": "docs/files/builders/tvdb/show.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/builders/tvdb/show.md",
+      "size": 1238
+    },
+    {
+      "source_path": "docs/files/collections.md",
+      "destination_path": "docs/files/collections.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/collections.md",
+      "size": 8460
+    },
+    {
+      "source_path": "docs/files/dynamic.md",
+      "destination_path": "docs/files/dynamic.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/dynamic.md",
+      "size": 23171
+    },
+    {
+      "source_path": "docs/files/dynamic_types.md",
+      "destination_path": "docs/files/dynamic_types.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/dynamic_types.md",
+      "size": 49602
+    },
+    {
+      "source_path": "docs/files/filters.md",
+      "destination_path": "docs/files/filters.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/filters.md",
+      "size": 56740
+    },
+    {
+      "source_path": "docs/files/item_updates.md",
+      "destination_path": "docs/files/item_updates.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/item_updates.md",
+      "size": 20447
+    },
+    {
+      "source_path": "docs/files/metadata.md",
+      "destination_path": "docs/files/metadata.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/metadata.md",
+      "size": 40410
+    },
+    {
+      "source_path": "docs/files/overlays.md",
+      "destination_path": "docs/files/overlays.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/overlays.md",
+      "size": 50130
+    },
+    {
+      "source_path": "docs/files/overview.md",
+      "destination_path": "docs/files/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/overview.md",
+      "size": 4270
+    },
+    {
+      "source_path": "docs/files/playlists.md",
+      "destination_path": "docs/files/playlists.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/playlists.md",
+      "size": 8400
+    },
+    {
+      "source_path": "docs/files/settings.md",
+      "destination_path": "docs/files/settings.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/settings.md",
+      "size": 39100
+    },
+    {
+      "source_path": "docs/files/templates.md",
+      "destination_path": "docs/files/templates.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/templates.md",
+      "size": 21013
+    },
+    {
+      "source_path": "docs/files/updates.md",
+      "destination_path": "docs/files/updates.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/files/updates.md",
+      "size": 18562
+    },
+    {
+      "source_path": "docs/kometa/acknowledgements.md",
+      "destination_path": "docs/kometa/acknowledgements.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/acknowledgements.md",
+      "size": 10270
+    },
+    {
+      "source_path": "docs/kometa/environmental.md",
+      "destination_path": "docs/kometa/environmental.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/environmental.md",
+      "size": 34164
+    },
+    {
+      "source_path": "docs/kometa/faqs.md",
+      "destination_path": "docs/kometa/faqs.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/faqs.md",
+      "size": 24667
+    },
+    {
+      "source_path": "docs/kometa/guides/assets.md",
+      "destination_path": "docs/kometa/guides/assets.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/assets.md",
+      "size": 16723
+    },
+    {
+      "source_path": "docs/kometa/guides/formula.md",
+      "destination_path": "docs/kometa/guides/formula.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/formula.md",
+      "size": 4509
+    },
+    {
+      "source_path": "docs/kometa/guides/hub.md",
+      "destination_path": "docs/kometa/guides/hub.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/hub.md",
+      "size": 2211
+    },
+    {
+      "source_path": "docs/kometa/guides/mediux.md",
+      "destination_path": "docs/kometa/guides/mediux.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/mediux.md",
+      "size": 2764
+    },
+    {
+      "source_path": "docs/kometa/guides/order.md",
+      "destination_path": "docs/kometa/guides/order.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/order.md",
+      "size": 16900
+    },
+    {
+      "source_path": "docs/kometa/guides/overlays.md",
+      "destination_path": "docs/kometa/guides/overlays.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/overlays.md",
+      "size": 13087
+    },
+    {
+      "source_path": "docs/kometa/guides/overview.md",
+      "destination_path": "docs/kometa/guides/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/overview.md",
+      "size": 4817
+    },
+    {
+      "source_path": "docs/kometa/guides/ratings.md",
+      "destination_path": "docs/kometa/guides/ratings.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/ratings.md",
+      "size": 13067
+    },
+    {
+      "source_path": "docs/kometa/guides/rebrand.md",
+      "destination_path": "docs/kometa/guides/rebrand.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/rebrand.md",
+      "size": 2855
+    },
+    {
+      "source_path": "docs/kometa/guides/revert.md",
+      "destination_path": "docs/kometa/guides/revert.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/revert.md",
+      "size": 2683
+    },
+    {
+      "source_path": "docs/kometa/guides/scheduling.md",
+      "destination_path": "docs/kometa/guides/scheduling.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/guides/scheduling.md",
+      "size": 17633
+    },
+    {
+      "source_path": "docs/kometa/install/files.md",
+      "destination_path": "docs/kometa/install/files.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/files.md",
+      "size": 7495
+    },
+    {
+      "source_path": "docs/kometa/install/getting_started.md",
+      "destination_path": "docs/kometa/install/getting_started.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/getting_started.md",
+      "size": 9792
+    },
+    {
+      "source_path": "docs/kometa/install/images.md",
+      "destination_path": "docs/kometa/install/images.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/images.md",
+      "size": 2163
+    },
+    {
+      "source_path": "docs/kometa/install/overview.md",
+      "destination_path": "docs/kometa/install/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/overview.md",
+      "size": 8484
+    },
+    {
+      "source_path": "docs/kometa/install/walkthroughs/docker.md",
+      "destination_path": "docs/kometa/install/walkthroughs/docker.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/walkthroughs/docker.md",
+      "size": 6325
+    },
+    {
+      "source_path": "docs/kometa/install/walkthroughs/kubernetes.md",
+      "destination_path": "docs/kometa/install/walkthroughs/kubernetes.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/walkthroughs/kubernetes.md",
+      "size": 11713
+    },
+    {
+      "source_path": "docs/kometa/install/walkthroughs/local.md",
+      "destination_path": "docs/kometa/install/walkthroughs/local.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/walkthroughs/local.md",
+      "size": 15265
+    },
+    {
+      "source_path": "docs/kometa/install/walkthroughs/qnap.md",
+      "destination_path": "docs/kometa/install/walkthroughs/qnap.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/walkthroughs/qnap.md",
+      "size": 6818
+    },
+    {
+      "source_path": "docs/kometa/install/walkthroughs/synology.md",
+      "destination_path": "docs/kometa/install/walkthroughs/synology.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/walkthroughs/synology.md",
+      "size": 10609
+    },
+    {
+      "source_path": "docs/kometa/install/walkthroughs/truenas.md",
+      "destination_path": "docs/kometa/install/walkthroughs/truenas.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/walkthroughs/truenas.md",
+      "size": 3959
+    },
+    {
+      "source_path": "docs/kometa/install/walkthroughs/unraid.md",
+      "destination_path": "docs/kometa/install/walkthroughs/unraid.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/install/walkthroughs/unraid.md",
+      "size": 3288
+    },
+    {
+      "source_path": "docs/kometa/logs.md",
+      "destination_path": "docs/kometa/logs.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/logs.md",
+      "size": 14554
+    },
+    {
+      "source_path": "docs/kometa/scripts/imagemaid.md",
+      "destination_path": "docs/kometa/scripts/imagemaid.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/scripts/imagemaid.md",
+      "size": 353
+    },
+    {
+      "source_path": "docs/kometa/scripts/overlay-reset.md",
+      "destination_path": "docs/kometa/scripts/overlay-reset.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/scripts/overlay-reset.md",
+      "size": 306
+    },
+    {
+      "source_path": "docs/kometa/scripts/overview.md",
+      "destination_path": "docs/kometa/scripts/overview.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/scripts/overview.md",
+      "size": 995
+    },
+    {
+      "source_path": "docs/kometa/scripts/quickstart.md",
+      "destination_path": "docs/kometa/scripts/quickstart.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/scripts/quickstart.md",
+      "size": 2132
+    },
+    {
+      "source_path": "docs/kometa/yaml.md",
+      "destination_path": "docs/kometa/yaml.md",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/docs/kometa/yaml.md",
+      "size": 13603
+    },
+    {
+      "source_path": "json-schema/config-schema.json",
+      "destination_path": "json-schema/config-schema.json",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/json-schema/config-schema.json",
+      "size": 119392
+    },
+    {
+      "source_path": "json-schema/kitchen_sink_config.yml",
+      "destination_path": "json-schema/kitchen_sink_config.yml",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/json-schema/kitchen_sink_config.yml",
+      "size": 51549
+    },
+    {
+      "source_path": "json-schema/prototype_config.yml",
+      "destination_path": "json-schema/prototype_config.yml",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/json-schema/prototype_config.yml",
+      "size": 20711
+    },
+    {
+      "source_path": "mkdocs.yml",
+      "destination_path": "mkdocs.yml",
+      "source_url": "https://raw.githubusercontent.com/Kometa-Team/Kometa/15b1e1f21aaf5d5e07f2afe28eac95e1556d158c/mkdocs.yml",
+      "size": 18891
+    }
+  ]
+}

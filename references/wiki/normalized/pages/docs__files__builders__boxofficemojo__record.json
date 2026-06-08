@@ -1,0 +1,57 @@
+{
+  "source_path": "docs/files/builders/boxofficemojo/record.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/boxofficemojo/record.md",
+  "title": "BoxOfficeMojo Other Records",
+  "topic": "builders",
+  "subtopics": [
+    "boxofficemojo",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "biggest_theater_drop",
+    "christmas_day_gross",
+    "easter_opening",
+    "friday_non_opening",
+    "holiday_season",
+    "labor_opening",
+    "memorial_opening",
+    "mlk_opening",
+    "mojo_record",
+    "monday_non_opening",
+    "new_years_day_gross",
+    "opening_day",
+    "opening_week",
+    "post_thanksgiving_weekend_drop",
+    "president_opening",
+    "record",
+    "saturday_non_opening",
+    "second_weekend_drop",
+    "single_day_grosses",
+    "sunday_non_opening",
+    "thanksgiving_3",
+    "thanksgiving_3_opening",
+    "thanksgiving_5",
+    "thanksgiving_5_opening",
+    "thursday_non_opening",
+    "top_opening_weekend",
+    "top_opening_weekend_theater_avg_all",
+    "top_opening_weekend_theater_avg_wide",
+    "tuesday_non_opening",
+    "wednesday_non_opening",
+    "worst_opening_weekend_theater_avg"
+  ],
+  "yaml_blocks": [
+    "collections:\n\n  Top 10 Biggest Opening Weekends:\n    mojo_record:\n      chart: top_opening_weekend\n      limit: 10\n\n  Top 10 Biggest Opening Day:\n    mojo_record:\n      chart: opening_day\n      limit: 10\n\n  Top 10 Biggest Opening Weeks:\n    mojo_record:\n      chart: opening_week\n      limit: 10"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.boxofficemojo.com/charts/daily/",
+    "https://www.boxofficemojo.com/charts/misc/",
+    "https://www.boxofficemojo.com/charts/weekend/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,35 @@
+{
+  "source_path": "docs/files/builders/boxofficemojo/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/boxofficemojo/overview.md",
+  "title": "BoxOfficeMojo Builders",
+  "topic": "builders",
+  "subtopics": [
+    "boxofficemojo",
+    "builders"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "mojo_all_time",
+    "mojo_domestic",
+    "mojo_international",
+    "mojo_never",
+    "mojo_record",
+    "mojo_world",
+    "overview"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "#all-time",
+    "#domestic",
+    "#international",
+    "#never",
+    "#record",
+    "#world",
+    "https://www.boxofficemojo.com/"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

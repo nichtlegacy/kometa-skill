@@ -1,0 +1,35 @@
+{
+  "source_path": "docs/config/schedule.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/schedule.md",
+  "title": "Scheduling Parts of Kometa",
+  "topic": "config",
+  "subtopics": [],
+  "file_types": [
+    "collection file",
+    "metadata file",
+    "overlay file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "delete_not_scheduled",
+    "imdb_list",
+    "non_existing",
+    "schedule_overlays",
+    "visible_home",
+    "visible_library",
+    "visible_shared"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../files/settings.md",
+    "../files/updates.md",
+    "../kometa/environmental.md",
+    "../kometa/guides/scheduling.md",
+    "files.md#other-block-attributes",
+    "libraries.md#attributes",
+    "operations.md#operation-blocks"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,42 @@
+{
+  "source_path": "docs/files/builders/anilist/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anilist/overview.md",
+  "title": "AniList Builders",
+  "topic": "builders",
+  "subtopics": [
+    "anilist",
+    "builders"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "anilist_id",
+    "anilist_popular",
+    "anilist_relations",
+    "anilist_search",
+    "anilist_studio",
+    "anilist_top_rated",
+    "anilist_trending",
+    "anilist_userlist",
+    "overview"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "https://anilist.co/",
+    "https://anilist.co/search/anime/popular",
+    "https://anilist.co/search/anime/trending",
+    "https://anilist.co/search/anime?sort=SCORE_DESC",
+    "id.md",
+    "popular.md",
+    "relations.md",
+    "search.md",
+    "studio.md",
+    "top-rated.md",
+    "trending.md",
+    "userlist.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

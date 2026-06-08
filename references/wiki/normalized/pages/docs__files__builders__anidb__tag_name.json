@@ -1,0 +1,27 @@
+{
+  "source_path": "docs/files/builders/anidb/tag_name.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anidb/tag_name.md",
+  "title": "AniDB Tag Name",
+  "topic": "builders",
+  "subtopics": [
+    "anidb",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "min_weight",
+    "tag_name"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Action Anime:\n    anidb_tag_name: action\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Action Comedy Anime:\n    anidb_tag_name:\n      - action\n      - comedy\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  High-Weight Action Anime:\n    anidb_tag_name:\n      tags: action\n      min_weight: 300\n    collection_order: custom\n    sync_mode: sync",
+    "collections:\n  Action Comedy (High Weight):\n    anidb_tag_name:\n      tags:\n        - action\n        - comedy\n      min_weight: 400\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [],
+  "gotchas": [],
+  "example_refs": []
+}

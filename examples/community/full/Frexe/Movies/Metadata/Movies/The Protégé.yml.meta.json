@@ -1,0 +1,10 @@
+{
+  "upstream_repo": "Kometa-Team/Community-Configs",
+  "upstream_branch": "master",
+  "upstream_commit_sha": "10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe",
+  "upstream_path": "Frexe/Movies/Metadata/Movies/The Prot\u00e9g\u00e9.yml",
+  "upstream_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/10e76ccedd228a9da20e1856c2dcad2c2fe3fdbe/Frexe/Movies/Metadata/Movies/The%20Prot%C3%A9g%C3%A9.yml",
+  "author": "Frexe",
+  "role": "metadata",
+  "mirrored_at": "2026-06-08T15:53:54+00:00"
+}

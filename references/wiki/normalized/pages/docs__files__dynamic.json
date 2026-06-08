@@ -1,0 +1,74 @@
+{
+  "source_path": "docs/files/dynamic.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/dynamic.md",
+  "title": "Dynamic Collections",
+  "topic": "dynamic",
+  "subtopics": [
+    "plex-search",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file",
+    "dynamic collection file"
+  ],
+  "builder_names": [
+    "append_addons",
+    "append_data",
+    "append_exclude",
+    "append_include",
+    "custom_keys",
+    "dynamic_collections",
+    "included_keys",
+    "key_name",
+    "key_name_override",
+    "my_collection_poster",
+    "other_name",
+    "other_template",
+    "plex_search",
+    "remove_addons",
+    "remove_data",
+    "remove_exclude",
+    "remove_include",
+    "remove_prefix",
+    "remove_suffix",
+    "smart_filter",
+    "title_format",
+    "title_override",
+    "tmdb_collection",
+    "used_keys"
+  ],
+  "yaml_blocks": [
+    "dynamic_collections:\n  Genres:         # mapping name does not matter, just needs to be unique\n    type: genre\n    exclude:\n      - Horror",
+    "dynamic_collections:\n  Countries:         # mapping name does not matter, just needs to be unique\n    type: country\n    title_format: <<key_name>> Cinema\n    key_name_override:\n      France: French",
+    "dynamic_collections:\n  networks:\n    type: network\n    addons:\n      MTV:\n        - MTV2\n        - MTV3\n        - MTV (UK)",
+    "dynamic_collections:\n      TMDb Collections:          # This name is the mapping name\n        type: tmdb_collection\n        remove_suffix: \"Collection\"",
+    "dynamic_collections:\n          Genres:         # mapping name does not matter, just needs to be unique\n            type: genre\n            exclude:\n              - Horror",
+    "dynamic_collections:\n          networks:\n            type: network\n            addons:\n              MTV:\n                - MTV2\n                - MTV3\n                - MTV (UK)",
+    "templates:\n          network collection: #(1)!\n            smart_filter:\n              sort_by: critic_rating.desc\n              all:\n                network: <<value>>\n        dynamic_collections:\n          Networks: #(2)!\n            type: network\n            title_format: <<key_name>>\n            template: network collection #(3)!",
+    "templates:\n          my_template:\n            optional:\n              - my_collection_poster\n            tmdb_collection_details: <<value>>\n            collection_order: release\n            url_poster: <<my_collection_poster>>\n        dynamic_collections:\n          TMDb Collections:          # This name is the mapping name\n            type: tmdb_collection\n            remove_suffix: \"Collection\"\n            template: my_template\n            template_variables: #(1)!\n              my_collection_poster: #(2)!\n                119: https://www.themoviedb.org/t/p/original/oENY593nKRVL2PnxXsMtlh8izb4.jpg #(3)!\n                531241: https://www.themoviedb.org/t/p/original/nogV4th2P5QWYvQIMiWHj4CFLU9.jpg #(4)!",
+    "dynamic_collections:\n          TMDb Collections:          # This name is the mapping name\n            type: tmdb_collection\n            remove_suffix: \"Collection\"",
+    "dynamic_collections:\n          TMDb Collections:          # This name is the mapping name\n            type: tmdb_collection\n            remove_prefix: \"The\"",
+    "dynamic_collections:\n          Genres:         # mapping name does not matter just needs to be unique\n            type: genre\n            title_format: Top 50 <<key_name>> <<library_type>>s",
+    "dynamic_collections:\n          Countries:         # mapping name does not matter, just needs to be unique\n            type: country\n            title_format: <<key_name>> Cinema\n            key_name_override:\n              France: French",
+    "dynamic_collections:\n          TMDb Collections:          # mapping name does not matter, just needs to be unique\n            type: tmdb_collection\n            remove_suffix: \"Collection\"\n            title_override:\n              10: Star Wars Universe",
+    "dynamic_collections:\n          TMDb Collections:          # mapping name does not matter, just needs to be unique\n            type: tmdb_collection\n            remove_suffix: \"Collection\"\n            custom_keys: false",
+    "dynamic_collections:\n          Genres:         # mapping name does not matter just needs to be unique\n            type: genre\n            test: true",
+    "dynamic_collections:\n          Trakt Liked Lists:          # mapping name does not matter just needs to be unique\n            type: trakt_liked_lists\n            sync: true",
+    "dynamic_collections:\n          Genres:         # mapping name does not matter just needs to be unique\n            type: genre\n            include:\n              - Action\n              - Adventure\n              - Animation\n              - Comedy\n              - Family\n              - Fantasy\n              - Horror\n              - Romance\n              - Science Fiction\n              - War",
+    "dynamic_collections:\n          Genres:         # mapping name does not matter just needs to be unique\n            type: genre\n            other_name: Other Genres\n            include:\n              - Action\n              - Adventure\n              - Animation\n              - Comedy\n              - Family\n              - Fantasy\n              - Horror\n              - Romance\n              - Science Fiction\n              - War",
+    "templates: \n          Other:\n            plex_search:\n              any:\n                genre: <key>\n            summary: Other Genres found in the library.\n        dynamic_collections:\n          Genres:         # mapping name does not matter just needs to be unique\n            type: genre\n            other_name: Top Other Genres\n            other_template: Other\n            include:\n              - Action\n              - Adventure\n              - Animation\n              - Comedy\n              - Family\n              - Fantasy\n              - Horror\n              - Romance\n              - Science Fiction\n              - War"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "#addons",
+    "#include",
+    "#other-name",
+    "dynamic_types.md",
+    "https://www.themoviedb.org/collection/10-star-wars-collection",
+    "https://www.themoviedb.org/collection/1241"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,61 @@
+{
+  "source_path": "docs/files/builders/tmdb/discover/movie.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/discover/movie.md",
+  "title": "TMDb Discover (Movies)",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "discover",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "certification_country",
+    "include_adult",
+    "include_video",
+    "movie",
+    "primary_release_year",
+    "sort_by",
+    "watch_region",
+    "with_cast",
+    "with_companies",
+    "with_crew",
+    "with_genres",
+    "with_keywords",
+    "with_origin_country",
+    "with_original_language",
+    "with_people",
+    "with_release_type",
+    "with_watch_monetization_types",
+    "with_watch_providers",
+    "without_companies",
+    "without_genres",
+    "without_keywords",
+    "without_watch_providers"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Movies Released in October 2020:\n    tmdb_discover:\n      primary_release_date.gte: 10/01/2020\n      primary_release_date.lte: 10/31/2020",
+    "collections:\n  Popular Movies:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      sort_by: popularity.desc",
+    "collections:\n  Highest Rated R Movies:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      certification_country: US\n      certification: R\n      sort_by: vote_average.desc",
+    "collections:\n  Most Popular Kids Movies:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      certification_country: US\n      certification.lte: G\n      sort_by: popularity.desc",
+    "collections:\n  Highest Rated Movies From 2010:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      primary_release_year: 2010\n      sort_by: vote_average.desc",
+    "collections:\n  Best Dramas From 2014:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      with_genres: 18\n      primary_release_year: 2014\n      sort_by: vote_average.desc",
+    "collections:\n  Highest Rated Science Fiction Movies with Tom Cruise:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      with_genres: 878\n      with_cast: 500\n      sort_by: vote_average.desc",
+    "collections:\n  Highest Grossing Comedy Movies with Will Ferrell:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      with_genres: 35\n      with_cast: 23659\n      sort_by: revenue.desc",
+    "collections:\n  Top Rated Movies with Brad Pitt and Edward Norton:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      with_people: 287,819\n      sort_by: vote_average.desc",
+    "collections:\n  Popular Movies with David Fincher and Rooney Mara:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      with_people: 108916,7467\n      sort_by: popularity.desc",
+    "collections:\n  Top Rated Dramas:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      with_genres: 18\n      sort_by: vote_average.desc\n      vote_count.gte: 10",
+    "collections:\n  Highest Grossing R Movies with Liam Neeson:\n    collection_order: custom\n    sync_mode: sync\n    tmdb_discover:\n      certification_country: US\n      certification: R\n      sort_by: revenue.desc\n      with_cast: 3896"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "../../config/tmdb.md",
+    "https://developer.themoviedb.org/docs/search-and-query-for-details",
+    "https://developers.themoviedb.org/3/discover/movie-discover",
+    "https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

@@ -1,0 +1,33 @@
+{
+  "source_path": "docs/defaults/playlist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/playlist.md",
+  "title": "Playlists",
+  "topic": "defaults",
+  "subtopics": [
+    "template-variables"
+  ],
+  "file_types": [
+    "config.yml",
+    "collection file",
+    "playlist file"
+  ],
+  "builder_names": [
+    "imdb_list",
+    "mdblist_list"
+  ],
+  "yaml_blocks": [
+    "playlist_files:\n  - default: playlist",
+    "playlist_files:\n      - default: playlist\n        template_variables:\n          radarr_add_missing: true #(1)!",
+    "playlist_files:\n      - default: playlist\n        template_variables:\n          use_mcu: true #(1)!\n          use_xmen: false #(2)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "#template-variables",
+    "../files/builders/imdb/list.md",
+    "../files/builders/mdblist/list.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

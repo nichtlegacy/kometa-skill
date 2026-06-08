@@ -1,0 +1,37 @@
+{
+  "source_path": "docs/files/builders/trakt/overview.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/trakt/overview.md",
+  "title": "Trakt Builders",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "trakt"
+  ],
+  "file_types": [
+    "playlist file"
+  ],
+  "builder_names": [
+    "overview",
+    "trakt_boxoffice",
+    "trakt_chart",
+    "trakt_list",
+    "trakt_recommendations",
+    "trakt_userlist"
+  ],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../config/trakt.md",
+    "box-office.md",
+    "chart.md",
+    "https://trakt.docs.apiary.io/#reference/recommendations/movies/get-movie-recommendations",
+    "https://trakt.docs.apiary.io/#reference/recommendations/shows/get-show-recommendations",
+    "https://trakt.tv/",
+    "https://trakt.tv/movies/boxoffice",
+    "list.md",
+    "recommendations.md",
+    "userlist.md"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

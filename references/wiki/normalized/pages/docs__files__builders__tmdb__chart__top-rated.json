@@ -1,0 +1,28 @@
+{
+  "source_path": "docs/files/builders/tmdb/chart/top-rated.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/chart/top-rated.md",
+  "title": "TMDb Top Rated",
+  "topic": "builders",
+  "subtopics": [
+    "builders",
+    "chart",
+    "tmdb"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "tmdb_region",
+    "top-rated"
+  ],
+  "yaml_blocks": [
+    "collections:\n  TMDb Top Rated:\n    tmdb_top_rated: 30\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://www.themoviedb.org/movie/top-rated",
+    "https://www.themoviedb.org/tv/top-rated"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

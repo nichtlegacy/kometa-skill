@@ -1,0 +1,21 @@
+{
+  "source_path": "docs/kometa/install/walkthroughs/qnap.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/install/walkthroughs/qnap.md",
+  "title": "Untitled",
+  "topic": "config",
+  "subtopics": [
+    "install",
+    "walkthroughs"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [],
+  "template_variables": [],
+  "cross_refs": [
+    "../../../environmental"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

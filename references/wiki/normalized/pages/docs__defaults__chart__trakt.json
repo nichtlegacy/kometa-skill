@@ -1,0 +1,26 @@
+{
+  "source_path": "docs/defaults/chart/trakt.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/chart/trakt.md",
+  "title": "Untitled",
+  "topic": "defaults",
+  "subtopics": [
+    "chart",
+    "template-variables"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "libraries:\n      Movies:\n        collection_files:\n          - default: trakt\n            template_variables:\n              use_collected: false #(1)!\n              use_recommended: false #(2)!\n              limit: 20 #(3)!\n              visible_library_popular: true #(4)!\n              visible_home_popular: true #(5)!\n              visible_shared_popular: true #(6)!"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "../../../../../config/trakt",
+    "../../../files/builders/trakt"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

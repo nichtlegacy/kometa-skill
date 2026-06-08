@@ -1,0 +1,7 @@
+libraries:
+  Movies:
+    collection_files:
+      - default: basic
+collections:
+  Trending:
+    trakt_trending: 10

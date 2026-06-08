@@ -1,0 +1,25 @@
+{
+  "source_path": "docs/files/builders/anilist/popular.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anilist/popular.md",
+  "title": "AniList Popular",
+  "topic": "builders",
+  "subtopics": [
+    "anilist",
+    "builders"
+  ],
+  "file_types": [
+    "collection file"
+  ],
+  "builder_names": [
+    "popular"
+  ],
+  "yaml_blocks": [
+    "collections:\n  Popular Anime:\n    anilist_popular: 10\n    collection_order: custom\n    sync_mode: sync"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "https://anilist.co/search/anime/popular"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

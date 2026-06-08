@@ -1,0 +1,30 @@
+{
+  "source_path": "docs/kometa/install/walkthroughs/truenas.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/install/walkthroughs/truenas.md",
+  "title": "Untitled",
+  "topic": "config",
+  "subtopics": [
+    "install",
+    "walkthroughs"
+  ],
+  "file_types": [
+    "config.yml",
+    "collection file"
+  ],
+  "builder_names": [],
+  "yaml_blocks": [
+    "services:\n      kometa:\n        image: kometateam/kometa:latest\n        environment:\n          - TZ=America/New York\n          - KOMETA_CONFIG=/config/config.yml\n        network\n          mode: host\n        restart: unless-stopped\n        user: \"568:568\"\n        volumes:\n          - /mnt/YOUR-STORAGE-POOL/YOUR-DATASET/kometa/config:/config:rw"
+  ],
+  "template_variables": [],
+  "cross_refs": [
+    "./../../../assets/images/kometa/install/truenas/truenas-step-1.png",
+    "./../../../assets/images/kometa/install/truenas/truenas-step-2a.png",
+    "./../../../assets/images/kometa/install/truenas/truenas-step-2b.png",
+    "./../../../assets/images/kometa/install/truenas/truenas-step-2c.png",
+    "./../../../assets/images/kometa/install/truenas/truenas-step-3.png",
+    "./../../../assets/images/kometa/install/truenas/truenas-step-4a.png",
+    "./../../../assets/images/kometa/install/truenas/truenas-step-4b.png"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}

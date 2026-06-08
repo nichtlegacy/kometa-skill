@@ -1,0 +1,43 @@
+{
+  "source_path": "docs/kometa/guides/ratings.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/ratings.md",
+  "title": "Kometa Ratings Explained",
+  "topic": "yaml",
+  "subtopics": [
+    "guides",
+    "template-variables"
+  ],
+  "file_types": [
+    "overlay file"
+  ],
+  "builder_names": [
+    "mass_audience_rating_update",
+    "mass_critic_rating_update",
+    "mass_user_rating_update",
+    "mdb_",
+    "mdb_trakt",
+    "rating1_image",
+    "rating2_image",
+    "rating3_image",
+    "reapply_overlays",
+    "rt_popcorn",
+    "rt_score",
+    "trakt_user"
+  ],
+  "yaml_blocks": [
+    "libraries:\n      One Movie:\n        reapply_overlays: true\n        overlay_files:\n        - default: ratings\n          template_variables:\n            rating1: critic\n            rating1_image: rt_tomato\n            rating2: audience\n            rating2_image: rt_popcorn\n            rating3: user\n            rating3_image: imdb",
+    "libraries:\n      One Movie:\n        reapply_overlays: true\n        overlay_files:\n        - default: ratings\n          template_variables:\n            rating1: critic\n            rating1_image: imdb\n            rating2: audience\n            rating2_image: imdb\n            rating3: user\n            rating3_image: imdb",
+    "libraries:\n      One Movie:\n        reapply_overlays: true\n        overlay_files:\n        - default: ratings\n          template_variables:\n            rating1: critic\n            rating1_image: rt_tomato\n            rating2: audience\n            rating2_image: rt_popcorn\n            rating3: user\n            rating3_image: imdb\n        operations:\n          mass_user_rating_update: imdb",
+    "libraries:\n      One Movie:\n        reapply_overlays: true\n        overlay_files:\n        - default: ratings\n          template_variables:\n            rating1: critic\n            rating1_image: rt_tomato\n            rating2: audience\n            rating2_image: rt_popcorn\n            rating3: user\n            rating3_image: imdb\n        operations:\n          mass_critic_rating_update: trakt_user\n          mass_audience_rating_update: tmdb\n          mass_user_rating_update: imdb",
+    "libraries:\n      One Movie:\n        reapply_overlays: true\n        overlay_files:\n        - default: ratings\n          template_variables:\n            rating1: critic\n            rating1_image: rt_tomato\n            rating2: audience\n            rating2_image: rt_popcorn\n            rating3: user\n            rating3_image: imdb\n        operations:\n          mass_critic_rating_update: mdb_trakt\n          mass_audience_rating_update: tmdb\n          mass_user_rating_update: imdb",
+    "libraries:\n      One Movie:\n        reapply_overlays: true\n        overlay_files:\n        - default: ratings\n          template_variables:\n            rating1: critic\n            rating1_image: trakt\n            rating2: audience\n            rating2_image: tmdb\n            rating3: user\n            rating3_image: imdb\n        operations:\n          mass_critic_rating_update: mdb_trakt\n          mass_audience_rating_update: tmdb\n          mass_user_rating_update: imdb"
+  ],
+  "template_variables": [
+    "template_variables"
+  ],
+  "cross_refs": [
+    "#why-do-different-images-appear-for-the-same-source"
+  ],
+  "gotchas": [],
+  "example_refs": []
+}
