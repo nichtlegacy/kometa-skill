@@ -842,6 +842,150 @@ settings:
         title: NAME OF SHOW HERE
 """,
     },
+    {
+        "name": "gold-server-preroll-schedule",
+        "kind": "official-gold",
+        "source_path": "docs/files/settings.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/settings.md",
+        "tags": ["collection-settings", "server-preroll"],
+        "content": """collections:
+  December Preroll:
+    build_collection: false
+    server_preroll: "\\\\path\\\\to\\\\holiday-preroll.mp4"
+    schedule: range(12/01-12/31)
+""",
+    },
+    {
+        "name": "gold-sync-to-trakt-list",
+        "kind": "official-gold",
+        "source_path": "docs/files/settings.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/settings.md",
+        "tags": ["collection-settings", "trakt-builder"],
+        "content": """collections:
+  Weekly Top 10:
+    trakt_chart: trending
+    limit: 10
+    sync_mode: sync
+    sync_to_trakt_list: weekly-top-10
+    sync_missing_to_trakt_list: true
+""",
+    },
+    {
+        "name": "gold-item-language-preferences",
+        "kind": "official-gold",
+        "source_path": "docs/files/item_updates.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/item_updates.md",
+        "tags": ["item-updates", "language-preferences"],
+        "content": """collections:
+  German Audio Favorites:
+    plex_search:
+      all:
+        genre: Drama
+    item_metadata_language: de-DE
+    item_audio_language: de-DE
+    item_subtitle_language: en-US
+    item_use_original_title: yes
+""",
+    },
+    {
+        "name": "gold-item-episode-retention",
+        "kind": "official-gold",
+        "source_path": "docs/files/item_updates.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/item_updates.md",
+        "tags": ["item-updates", "show-policies"],
+        "content": """collections:
+  Daily Shows:
+    plex_search:
+      all:
+        genre: Talk Show
+    item_keep_episodes: 5_latest
+    item_delete_episodes: week
+    item_episode_sorting: newest
+""",
+    },
+    {
+        "name": "gold-item-arr-tag-sync",
+        "kind": "official-gold",
+        "source_path": "docs/files/arr.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/arr.md",
+        "tags": ["arr-operations", "item-updates"],
+        "content": """collections:
+  UHD Backlog:
+    radarr_taglist: backlog
+    build_collection: false
+    item_radarr_tag.sync:
+      - uhd
+      - backlog
+""",
+    },
+    {
+        "name": "gold-playlist-summary-poster",
+        "kind": "official-gold",
+        "source_path": "docs/files/updates.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/updates.md",
+        "tags": ["playlist-cross-library", "playlist-updates"],
+        "content": """playlists:
+  Sci-Fi Night:
+    libraries: Movies, TV Shows
+    trakt_list: https://trakt.tv/users/example/lists/sci-fi-night
+    summary: Prime-time science fiction picks across shared libraries
+    url_poster: https://example.com/scifi-night.jpg
+""",
+    },
+    {
+        "name": "gold-dynamic-audio-languages",
+        "kind": "official-gold",
+        "source_path": "docs/files/dynamic_types.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/dynamic_types.md",
+        "tags": ["dynamic-collection", "dynamic-language"],
+        "content": """dynamic_collections:
+  Audio Languages:
+    type: audio_language
+    title_format: Top <<key_name>> Movies
+""",
+    },
+    {
+        "name": "gold-dynamic-editions",
+        "kind": "official-gold",
+        "source_path": "docs/files/dynamic_types.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/dynamic_types.md",
+        "tags": ["dynamic-collection", "dynamic-edition"],
+        "content": """dynamic_collections:
+  Editions:
+    type: edition
+    title_format: <<key_name>> Cuts
+""",
+    },
+    {
+        "name": "gold-metadata-edition-match",
+        "kind": "official-gold",
+        "source_path": "docs/files/metadata.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/metadata.md",
+        "tags": ["metadata-match-edit", "metadata-edition"],
+        "content": """metadata:
+  Star Wars 4K77:
+    match:
+      title: Star Wars
+      edition_contains: 4K77
+    summary: Fan preservation edition metadata
+""",
+    },
+    {
+        "name": "gold-metadata-show-language",
+        "kind": "official-gold",
+        "source_path": "docs/files/metadata.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/metadata.md",
+        "tags": ["metadata-match-edit", "metadata-show"],
+        "content": """metadata:
+  Dark:
+    metadata_language: de-DE
+    use_original_title: yes
+    seasons:
+      1:
+        audio_language: de-DE
+        subtitle_language: en-US
+""",
+    },
 ]
 
 

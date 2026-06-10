@@ -86,6 +86,19 @@ Rule:
 
 - do not combine them in one playlist entry
 
+## Playlist Updates
+
+Useful playlist-local presentation controls:
+
+- `summary`
+- `trakt_description`, `tmdb_description`, `tvdb_description`, `letterboxd_description`
+- `url_poster`, `file_poster`, `tmdb_list_poster`, `tvdb_list_poster`
+- `url_background`, `file_background`, `tmdb_background`, `tvdb_background`
+
+Hard rule:
+
+- do not suggest collection-only item updates in playlist files
+
 ## Default Versus Custom Playlists
 
 Use the defaults skill instead when:
@@ -133,12 +146,24 @@ playlists:
     delete_playlist: true
 ```
 
+### Playlist with presentation updates
+
+```yaml
+playlists:
+  Sci-Fi Night:
+    libraries: Movies, TV Shows
+    trakt_list: https://trakt.tv/users/example/lists/sci-fi-night
+    summary: Prime-time science fiction picks across shared libraries
+    url_poster: https://example.com/scifi-night.jpg
+```
+
 ## Local References
 
 Read only what matches the request:
 
 - `references/cards/files--playlists.md`
 - `references/cards/playlists--core.md`
+- `references/cards/playlists--updates.md`
 - `references/cards/config--playlists.md`
 - `references/cards/templates--core.md`
 
@@ -146,6 +171,7 @@ Use these tiny examples first:
 
 - `examples/gold/gold-cross-library-playlist.yml`
 - `examples/gold/gold-playlist-user-sync.yml`
+- `examples/gold/gold-playlist-summary-poster.yml`
 - `examples/gold/gold-default-playlist-call.yml`
 
 ## Review Checklist

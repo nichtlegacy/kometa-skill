@@ -43,7 +43,6 @@ Does not belong in this file:
 - item-level metadata edits that belong in a metadata file
 
 If the user also needs `config.yml` wiring:
-
 - mention `collection_files:` briefly
 - do not paste the whole collection body into `config.yml`
 
@@ -97,7 +96,6 @@ Practical defaults:
 - demote a collection in the library: `sort_title: ~90_Name`
 
 Hard rule:
-
 - `collection_order: custom.asc` and `custom.desc` only make sense with a single builder
 
 ## Filters Rules
@@ -120,6 +118,50 @@ Hard rule:
 - `only_filter_missing` and `missing_only_released` tune missing-item handling, especially for Arr pushes
 - `run_again: true` is valid when the first run sends missing items to Radarr or Sonarr
 - `report_path` does not belong here; it belongs in the library config
+
+## Definition Settings Deep
+
+Use these when the user is not just asking for a builder:
+
+- `blank_collection: true`: empty shell, no builders, still useful for metadata or presentation
+- `only_run_on_create: true`: one-time bootstrap behavior
+- `ignore_blank_results: true`: avoid hard failure when a builder returns nothing
+- `delete_collections_named`: cleanup of known Plex collection names
+- `changes_webhooks`: definition-specific change notifications
+- `sync_to_trakt_list` plus `sync_missing_to_trakt_list`: push built and missing results back to Trakt
+- `server_preroll`: Plex preroll control, usually paired with `build_collection: false`
+- `tmdb_region`: chart-region control for TMDb chart builders that support it
+
+## Collection Metadata Updates
+
+These still belong in collection files:
+
+- presentation: `summary`, `sort_title`, `collection_mode`, `collection_order`
+- visibility: `visible_home`, `visible_library`, `visible_shared`
+- collection labels: `label`, `label.remove`, `label.sync`
+- artwork: `url_poster`, `file_poster`, `tmdb_poster`, `tvdb_poster`, `url_background`
+- remote summaries: `trakt_description`, `tmdb_summary`, `tvdb_summary`, `letterboxd_description`
+- these are collection or playlist presentation updates, not metadata-file edits
+
+## Item Updates
+
+Use item updates when the collection is a selector for downstream bulk edits:
+
+- labels and genres: `item_label`, `item_label.sync`, `item_genre`, `item_genre.sync`
+- language prefs: `item_metadata_language`, `item_audio_language`, `item_subtitle_language`, `item_use_original_title`
+- show policies: `item_episode_ordering`, `item_episode_sorting`, `item_keep_episodes`, `item_delete_episodes`
+- maintenance: `item_assets`, `item_analyze`, `item_refresh`, `item_refresh_delay`
+
+Hard rules:
+- item updates do not work in playlists or overlays
+- show-only item updates should not be suggested for movie libraries
+- `item_refresh_delay` only matters when `item_refresh: true`
+
+## Arr Overrides Versus Arr Item Tags
+
+- use `radarr_add_missing`, `sonarr_add_missing`, `radarr_folder`, `sonarr_quality`, and similar keys to control add behavior
+- use `item_radarr_tag*` or `item_sonarr_tag*` to retag things that already exist in Arr
+- path mapping between Plex and Arr belongs in config, not in the collection file
 
 ## Provider Playbook
 
@@ -200,28 +242,12 @@ Default guidance:
 
 ### Long-Tail Providers
 
-- TVDb
-  - best for `tvdb_list`, `tvdb_list_details`, `tvdb_show`, `tvdb_movie`
-  - use when the user already has TVDb list URLs or IDs
-- MDBList
-  - best for `mdblist_list`
-  - use object form for `url`, `limit`, and `sort_by`
-  - `collection_order: custom` is important when MDBList sort order should be preserved
-- Letterboxd
-  - best for `letterboxd_list`, `letterboxd_list_details`, `letterboxd_user_films`, `letterboxd_user_reviews`
-  - movie-only source
-  - `year`, `rating`, `note`, and `limit` can belong directly under the builder
-- Anime providers
-  - AniDB for IDs, relation graphs, and tags
-  - AniList for richer search, trends, studios, and user lists
-  - MyAnimeList for charts, seasons, search, and user lists
-  - MAL builders require MyAnimeList config
-- Arr builders
-  - `radarr_all`, `radarr_taglist`, `sonarr_all`, `sonarr_taglist`
-  - strong fit for tag-based subsets and `build_collection: false` workflows
-- BoxOfficeMojo
-  - `mojo_world`, `mojo_domestic`, `mojo_international`, `mojo_all_time`, `mojo_never`, `mojo_record`
-  - movie-only and usually ranked enough to justify `collection_order: custom`
+- TVDb: `tvdb_list`, `tvdb_list_details`, `tvdb_show`, `tvdb_movie`
+- MDBList: `mdblist_list`, usually object form with `url`, `limit`, `sort_by`
+- Letterboxd: `letterboxd_list*`, movie-only, often paired with `year`, `rating`, `note`, `limit`
+- Anime providers: AniDB for tags/relations, AniList for richer search, MAL for charts and seasons
+- Arr builders: `radarr_all`, `radarr_taglist`, `sonarr_all`, `sonarr_taglist`
+- BoxOfficeMojo: `mojo_world`, `mojo_domestic`, `mojo_international`, `mojo_all_time`, `mojo_never`, `mojo_record`
 
 ## Review Mode
 
@@ -245,7 +271,6 @@ Always check:
 ## Collection Templates
 
 Collection files can also own:
-
 - `templates:`
 - `external_templates:`
 - per-collection `template:` calls
@@ -258,7 +283,6 @@ Template rules:
 - do not confuse defaults-style `template_variables` with general templates
 
 Variable mechanics to name when useful:
-
 - `default`
 - `optional`
 - `conditionals`
@@ -322,18 +346,6 @@ collections:
       limit: 50
 ```
 
-### Tautulli popularity
-
-```yaml
-collections:
-  Most Popular Movies (30 Days):
-    sync_mode: sync
-    collection_order: custom
-    tautulli_popular:
-      list_days: 30
-      list_size: 20
-```
-
 ### Multi-builder with filter
 
 ```yaml
@@ -369,6 +381,10 @@ Read only the relevant reference card for the job:
 - core shape: `references/cards/collections--core.md`
 - ordering: `references/cards/collections--ordering.md`
 - reporting and reruns: `references/cards/collections--reporting.md`
+- long-tail settings: `references/cards/collections--definition-settings.md`
+- collection presentation: `references/cards/collections--metadata-updates.md`
+- item bulk edits: `references/cards/collections--item-updates.md`
+- Arr behavior: `references/cards/collections--arr-settings.md`
 - provider cards: `references/cards/collections--provider-*.md`
 - template mechanics: `references/cards/templates--core.md`, `references/cards/templates--variables.md`, `references/cards/templates--external.md`
 
@@ -376,7 +392,7 @@ Use these tiny examples for prompt grounding:
 
 - mainline: `gold-tmdb-discover-sci-fi`, `gold-trakt-list-smart-label`, `gold-imdb-search-heist`, `gold-plex-smart-filter-unwatched`, `gold-tautulli-popular-30d`
 - long-tail: `gold-tvdb-arrowverse`, `gold-mdblist-weekly-top`, `gold-letterboxd-90s-endings`, `gold-anidb-tag-anime`, `gold-anilist-current-season`, `gold-mal-top-action`, `gold-sonarr-tag-series`, `gold-boxofficemojo-worldwide`
-- template/ops: `gold-template-external-actor`, `gold-template-conditional`, `gold-radarr-tag-operations`, `gold-collection-report-controls`, `gold-remove-overlay-label-season`
+- template/ops: `gold-template-external-actor`, `gold-template-conditional`, `gold-radarr-tag-operations`, `gold-collection-report-controls`, `gold-remove-overlay-label-season`, `gold-server-preroll-schedule`, `gold-sync-to-trakt-list`, `gold-item-language-preferences`, `gold-item-episode-retention`, `gold-item-arr-tag-sync`
 
 ## Stopping Condition
 

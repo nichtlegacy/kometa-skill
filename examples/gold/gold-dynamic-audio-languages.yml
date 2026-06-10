@@ -1,0 +1,4 @@
+dynamic_collections:
+  Audio Languages:
+    type: audio_language
+    title_format: Top <<key_name>> Movies

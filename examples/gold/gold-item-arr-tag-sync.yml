@@ -1,0 +1,7 @@
+collections:
+  UHD Backlog:
+    radarr_taglist: backlog
+    build_collection: false
+    item_radarr_tag.sync:
+      - uhd
+      - backlog

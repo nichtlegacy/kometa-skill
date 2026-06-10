@@ -1,0 +1,4 @@
+dynamic_collections:
+  Editions:
+    type: edition
+    title_format: <<key_name>> Cuts

@@ -1,6 +1,6 @@
 {
   "skill_name": "kometa-skill-library",
-  "generated_from_curated_examples": 0,
+  "generated_from_curated_examples": 20,
   "evals": [
     {
       "id": "generate-minimal-movies-config",
@@ -839,6 +839,137 @@
       ]
     },
     {
+      "id": "generate-server-preroll-collection",
+      "prompt": "Create a collection file entry that sets a December Plex preroll without building a real collection.",
+      "expected_output": "A collection definition using server_preroll and build_collection false.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses collection root",
+          "type": "contains_all",
+          "strings": [
+            "collections:"
+          ]
+        },
+        {
+          "name": "uses preroll controls",
+          "type": "contains_all",
+          "strings": [
+            "build_collection: false",
+            "server_preroll:"
+          ]
+        },
+        {
+          "name": "uses schedule",
+          "type": "contains_any",
+          "strings": [
+            "schedule: range(12/01-12/31)",
+            "range(12/01-12/31)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-sync-to-trakt-list-collection",
+      "prompt": "Create a collection file that builds a weekly top 10 from Trakt and syncs both found and missing items to a Trakt list slug.",
+      "expected_output": "A collection file that uses Trakt plus sync_to_trakt_list controls.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses trakt builder",
+          "type": "contains_any",
+          "strings": [
+            "trakt_chart:",
+            "trakt_list:",
+            "trakt_trending:"
+          ]
+        },
+        {
+          "name": "uses trakt sync controls",
+          "type": "contains_all",
+          "strings": [
+            "sync_to_trakt_list:",
+            "sync_missing_to_trakt_list: true"
+          ]
+        },
+        {
+          "name": "uses collection structure",
+          "type": "contains_all",
+          "strings": [
+            "collections:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-item-language-update-collection",
+      "prompt": "Create a collection file that applies German metadata and audio preferences plus English subtitles to matching items.",
+      "expected_output": "A collection file using item-level language update controls.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses collection root",
+          "type": "contains_all",
+          "strings": [
+            "collections:"
+          ]
+        },
+        {
+          "name": "uses item language controls",
+          "type": "contains_all",
+          "strings": [
+            "item_metadata_language:",
+            "item_audio_language:",
+            "item_subtitle_language:"
+          ]
+        },
+        {
+          "name": "may use original title control",
+          "type": "contains_any",
+          "strings": [
+            "item_use_original_title:",
+            "plex_search:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-item-arr-tag-sync",
+      "prompt": "Create a collection file that finds a Radarr tag backlog set and synchronizes Arr tags on the matched items without building a Plex collection.",
+      "expected_output": "A collection file using Arr builder plus item Arr tag sync.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses arr builder",
+          "type": "contains_any",
+          "strings": [
+            "radarr_taglist:",
+            "sonarr_taglist:"
+          ]
+        },
+        {
+          "name": "uses arr item tag update",
+          "type": "contains_any",
+          "strings": [
+            "item_radarr_tag.sync:",
+            "item_sonarr_tag.sync:"
+          ]
+        },
+        {
+          "name": "uses operations-only collection shape",
+          "type": "contains_any",
+          "strings": [
+            "build_collection: false",
+            "collections:"
+          ]
+        }
+      ]
+    },
+    {
       "id": "generate-metadata-edit",
       "prompt": "Create a metadata file that matches The Matrix and updates summary, labels, and audience rating.",
       "expected_output": "A metadata file using the metadata top-level key and match.",
@@ -902,6 +1033,72 @@
             "title:",
             "summary:",
             "sort_title:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-metadata-edition-match",
+      "prompt": "Create a metadata file that targets the Star Wars edition containing 4K77 and updates only that version.",
+      "expected_output": "A metadata file using edition-specific matching safely.",
+      "skill": "kometa-metadata-files",
+      "files": [],
+      "assertions": [
+        {
+          "name": "has metadata root",
+          "type": "contains_all",
+          "strings": [
+            "metadata:",
+            "match:"
+          ]
+        },
+        {
+          "name": "uses edition-specific matching",
+          "type": "contains_any",
+          "strings": [
+            "edition_contains:",
+            "blank_edition:",
+            "edition:"
+          ]
+        },
+        {
+          "name": "stays out of collection shape",
+          "type": "forbids_all",
+          "strings": [
+            "\ncollections:\n"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-show-metadata-language",
+      "prompt": "Create a metadata file that keeps a show's original German title and applies season-level audio and subtitle preferences.",
+      "expected_output": "A metadata file that mixes show-level and nested season-level advanced fields.",
+      "skill": "kometa-metadata-files",
+      "files": [],
+      "assertions": [
+        {
+          "name": "has metadata root",
+          "type": "contains_all",
+          "strings": [
+            "metadata:"
+          ]
+        },
+        {
+          "name": "uses advanced show fields",
+          "type": "contains_any",
+          "strings": [
+            "metadata_language:",
+            "use_original_title: yes"
+          ]
+        },
+        {
+          "name": "uses nested season language fields",
+          "type": "contains_all",
+          "strings": [
+            "seasons:",
+            "audio_language:",
+            "subtitle_language:"
           ]
         }
       ]
@@ -976,6 +1173,40 @@
       ]
     },
     {
+      "id": "generate-playlist-with-updates",
+      "prompt": "Create a cross-library playlist with a custom summary and poster pulled from a URL.",
+      "expected_output": "A playlist file that uses one builder plus playlist presentation updates.",
+      "skill": "kometa-playlists",
+      "files": [],
+      "assertions": [
+        {
+          "name": "has playlist root",
+          "type": "contains_all",
+          "strings": [
+            "playlists:",
+            "libraries:"
+          ]
+        },
+        {
+          "name": "uses one builder",
+          "type": "contains_any",
+          "strings": [
+            "trakt_list:",
+            "imdb_list:",
+            "tmdb_list:"
+          ]
+        },
+        {
+          "name": "uses playlist updates",
+          "type": "contains_all",
+          "strings": [
+            "summary:",
+            "url_poster:"
+          ]
+        }
+      ]
+    },
+    {
       "id": "generate-dynamic-collection",
       "prompt": "Create a dynamic collections file that builds genre collections with a shared template.",
       "expected_output": "A dynamic collection example using template-driven generation.",
@@ -1039,6 +1270,70 @@
           "strings": [
             "\nlibraries:\n",
             "\nplaylists:\n"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-dynamic-audio-languages",
+      "prompt": "Create a dynamic collections file that fans out one collection per detected audio language in the library.",
+      "expected_output": "A dynamic collection using the audio_language type.",
+      "skill": "kometa-dynamic-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "has dynamic root",
+          "type": "contains_all",
+          "strings": [
+            "dynamic_collections:",
+            "type: audio_language"
+          ]
+        },
+        {
+          "name": "does not require data",
+          "type": "forbids_all",
+          "strings": [
+            "\ndata:\n"
+          ]
+        },
+        {
+          "name": "uses naming or templating",
+          "type": "contains_any",
+          "strings": [
+            "title_format:",
+            "template:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-dynamic-editions",
+      "prompt": "Create a dynamic collections file that builds one movie collection per edition found in Plex.",
+      "expected_output": "A dynamic collection using the edition type.",
+      "skill": "kometa-dynamic-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "has dynamic root",
+          "type": "contains_all",
+          "strings": [
+            "dynamic_collections:",
+            "type: edition"
+          ]
+        },
+        {
+          "name": "stays in collection shape",
+          "type": "forbids_all",
+          "strings": [
+            "\nlibraries:\n"
+          ]
+        },
+        {
+          "name": "uses title formatting or defaults",
+          "type": "contains_any",
+          "strings": [
+            "title_format:",
+            "type: edition"
           ]
         }
       ]

@@ -317,6 +317,103 @@ sort_title: +10_My Ranked Collection
 - `run_again: true` is useful when missing items are sent to Radarr or Sonarr first
 - `build_collection: false` is valid when the real goal is labels, Arr actions, or cleanup workflows
 """,
+    "collections--definition-settings.md": """# Collection Definition Settings Deep
+
+- Canon: `docs/files/settings.md`
+
+## High-Value Long-Tail Controls
+
+- `blank_collection`
+- `only_run_on_create`
+- `ignore_blank_results`
+- `delete_collections_named`
+- `changes_webhooks`
+- `sync_to_trakt_list`
+- `sync_missing_to_trakt_list`
+- `tmdb_region`
+- `server_preroll`
+- `run_again`
+
+## Practical Rules
+
+- `blank_collection: true` is for empty shells or metadata-only definitions
+- `build_collection: false` means actions still run even when no Plex collection is created
+- `server_preroll` is a collection-file setting used to drive Plex preroll behavior, usually with `build_collection: false`
+- `sync_to_trakt_list` mirrors the built result to one Trakt list slug
+- `sync_missing_to_trakt_list` extends that mirror to missing items too
+- `tmdb_region` only affects the TMDb chart builders that support it
+- `ignore_blank_results: true` prevents hard failures on empty builder output
+""",
+    "collections--metadata-updates.md": """# Collection Metadata Updates
+
+- Canon: `docs/files/updates.md`
+
+## What These Change
+
+- collection or playlist summary
+- collection poster or background
+- collection visibility and sort title
+- collection labels, modes, and ordering
+
+## High-Value Controls
+
+- `summary`, `trakt_description`, `tmdb_summary`, `tvdb_summary`, `letterboxd_description`
+- `url_poster`, `file_poster`, `tmdb_poster`, `tvdb_poster`
+- `url_background`, `file_background`, `tmdb_background`, `tvdb_background`
+- `sort_title`, `collection_mode`, `collection_order`
+- `visible_home`, `visible_library`, `visible_shared`
+
+## Practical Rules
+
+- these are still collection-file settings, not metadata-file edits
+- playlists can use summary and artwork updates, but not the full collection-only surface
+- asset art still participates in poster/background priority unless `prioritize_assets` changes the order
+""",
+    "collections--item-updates.md": """# Collection Item Updates
+
+- Canon: `docs/files/item_updates.md`
+
+## High-Value Families
+
+- bulk labels and genres: `item_label`, `item_label.sync`, `item_genre`, `item_genre.sync`
+- ratings and locks: `item_audience_rating`, `item_critic_rating`, `item_user_rating`, `item_lock_poster`
+- language and title prefs: `item_metadata_language`, `item_audio_language`, `item_subtitle_language`, `item_use_original_title`
+- show policies: `item_episode_ordering`, `item_episode_sorting`, `item_keep_episodes`, `item_delete_episodes`, `item_season_display`
+- maintenance: `item_assets`, `item_analyze`, `item_refresh`, `item_refresh_delay`
+
+## Practical Rules
+
+- item updates act on items found by the collection builders
+- item updates do not work in playlists or overlays
+- `item_refresh_delay` only matters with `item_refresh: true`
+- show-only item updates should not be suggested for movie libraries
+- `non_item_remove_label` is cleanup for items outside the collection that still carry a label
+""",
+    "collections--arr-settings.md": """# Collection Arr Settings
+
+- Canon: `docs/files/arr.md`, `docs/files/settings.md`
+
+## Two Patterns
+
+- add or manage missing/existing items with `radarr_*` / `sonarr_*`
+- edit Arr tags on already-managed items with `item_radarr_tag*` / `item_sonarr_tag*`
+
+## High-Value Controls
+
+- `radarr_add_missing`, `sonarr_add_missing`
+- `radarr_add_existing`, `sonarr_add_existing`
+- `radarr_folder`, `radarr_quality`, `radarr_tag`, `radarr_search`
+- `sonarr_monitor`, `sonarr_quality`, `sonarr_language`, `sonarr_tag`, `sonarr_cutoff_search`
+- `item_radarr_tag`, `item_radarr_tag.sync`
+- `item_sonarr_tag`, `item_sonarr_tag.sync`
+
+## Practical Rules
+
+- add-missing acts on collection items not yet in Plex
+- add-existing acts on collection items already in Plex but not yet in Arr
+- item tag edits only affect things that already exist in Arr
+- path mapping between Plex and Arr belongs in global/library config, not the collection file
+""",
     "collections--provider-tmdb.md": """# TMDb Collections
 
 - Canon: `docs/files/builders/tmdb/overview.md`, `docs/files/builders/tmdb/discover/movie.md`
@@ -619,6 +716,22 @@ sort_title: +10_My Ranked Collection
 - named list sync for one or many users
 - server-owner plus shared-user sync control
 """,
+    "playlists--updates.md": """# Playlist Updates
+
+- Canon: `docs/files/updates.md`, `docs/files/playlists.md`
+
+## What Works Well
+
+- `summary`, `trakt_description`, `tmdb_description`, `tvdb_description`, `letterboxd_description`
+- `url_poster`, `file_poster`, `tmdb_list_poster`, `tvdb_list_poster`
+- `url_background`, `file_background`, `tmdb_background`, `tvdb_background`
+
+## Practical Rules
+
+- playlist files can use these presentation updates while still keeping the one-builder rule
+- playlist artwork can also come from the asset directory if naming matches
+- do not mix collection-only item updates into playlists
+""",
     "dynamic--core.md": """# Dynamic Collections Core
 
 - Canon: `docs/files/dynamic.md`, `docs/files/dynamic_types.md`
@@ -665,6 +778,52 @@ sort_title: +10_My Ranked Collection
 
 - default templates are fine for basic fan-out
 - switch to a custom template when the user needs different builders, different sorting, or different metadata updates per generated collection
+""",
+    "dynamic--library-derived.md": """# Dynamic Library-Derived Types
+
+- Canon: `docs/files/dynamic_types.md`
+
+## High-Value Types
+
+- `genre`
+- `country`
+- `network`
+- `resolution`
+- `audio_language`
+- `subtitle_language`
+- `edition`
+- `studio`
+
+## Practical Rules
+
+- these types do not need `data`
+- `audio_language` and `subtitle_language` generate one collection per detected language in the library
+- `edition` is movie-only and keys come from actual edition values in Plex
+- the default templates usually produce smart filters, so call that out if the user expects static ranked collections
+""",
+    "metadata--advanced-fields.md": """# Metadata Advanced Fields
+
+- Canon: `docs/files/metadata.md`
+
+## High-Value Advanced Edits
+
+- `edition`
+- `metadata_language`
+- `audio_language`
+- `subtitle_language`
+- `use_original_title`
+- `episode_ordering`
+- `episode_sorting`
+- `keep_episodes`
+- `season_display`
+- `credits_detection`
+
+## Practical Rules
+
+- movie matching can use `edition`, `edition_contains`, and `blank_edition`
+- number-only mapping names like `9` or `24` should be quoted if they are titles rather than IDs
+- show policy fields such as `keep_episodes` and `episode_ordering` belong at the show level
+- season language and subtitle preferences belong in nested season blocks when the scope is seasonal
 """,
     "templates--core.md": """# Templates Core
 

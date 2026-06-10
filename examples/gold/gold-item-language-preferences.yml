@@ -1,0 +1,9 @@
+collections:
+  German Audio Favorites:
+    plex_search:
+      all:
+        genre: Drama
+    item_metadata_language: de-DE
+    item_audio_language: de-DE
+    item_subtitle_language: en-US
+    item_use_original_title: yes

@@ -1,0 +1,8 @@
+collections:
+  Daily Shows:
+    plex_search:
+      all:
+        genre: Talk Show
+    item_keep_episodes: 5_latest
+    item_delete_episodes: week
+    item_episode_sorting: newest

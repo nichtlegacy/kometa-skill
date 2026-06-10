@@ -76,6 +76,15 @@ Use one collections card and one gold snippet first.
 Explain collection_order, sync_mode, and any provider dependency.
 ```
 
+### Generate a collection that edits items
+
+```text
+Use kometa-custom-collections.
+Target file type: collection file.
+Build a selector plus item updates for labels, languages, or show-retention policies.
+Explain why this belongs in a collection file and not a metadata file.
+```
+
 ### Generate metadata safely
 
 ```text
@@ -83,6 +92,15 @@ Use kometa-metadata-files.
 Target file type: metadata file.
 Edit Avatar: The Last Airbender season titles and one episode summary.
 Prefer mapping_id or explicit title/year matching when ambiguity exists.
+```
+
+### Generate a playlist with artwork
+
+```text
+Use kometa-playlists.
+Target file type: playlist file.
+Create one builder-based playlist with a custom summary and poster URL.
+Keep the one-builder rule explicit.
 ```
 
 ### Generate dynamic collections
@@ -145,7 +163,7 @@ For review tasks, the model should return:
 - `examples/gold/`
   - smallest teaching snippets
   - includes deeper collection snippets for TMDb, Trakt, IMDb, Plex, Tautulli, multi-builder, and operations-only flows
-  - also includes defaults, metadata hierarchy, playlist sync, dynamic types, template grounding, asset-first overlay wiring, library operations, and report-control snippets
+  - also includes defaults, metadata hierarchy, playlist sync, playlist artwork, dynamic types, template grounding, asset-first overlay wiring, library operations, report-control snippets, and item-update examples
 - `examples/community/curated/`
   - compact real-world examples
 - `examples/community/full/`

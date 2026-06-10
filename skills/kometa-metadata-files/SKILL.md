@@ -66,6 +66,7 @@ Show-specific matching can use:
 Safety rule:
 
 - if the user gives a common title with no year or ID, say matching is unsafe
+- if the title is only a number like `9` or `24`, quote it when it is a title rather than an ID
 
 ## Hierarchy Rules
 
@@ -88,7 +89,29 @@ Do not flatten these levels.
 - use `tmdb_show` when a movie-library item should map to TMDb show metadata
 - use lists under `match.title` when Plex naming varies across versions
 - use `sort_title` when the real ask is ordering, not display title
+- edition-specific movie matching can use `edition`, `edition_contains`, or `blank_edition`
 - if the user really wants a set of items, route to collections instead of metadata
+
+## Advanced Metadata Fields
+
+High-value direct item edits:
+
+- `edition`
+- `metadata_language`
+- `audio_language`
+- `subtitle_language`
+- `use_original_title`
+- `episode_ordering`
+- `episode_sorting`
+- `keep_episodes`
+- `season_display`
+- `credits_detection`
+
+Practical rules:
+
+- show policy fields like `keep_episodes` or `episode_ordering` belong at the show level
+- season-scoped language preferences belong in nested season blocks
+- direct metadata edits change existing items; they do not select sets of items
 
 ## Common Mistakes
 
@@ -141,6 +164,30 @@ metadata:
     content_rating: R
 ```
 
+### Edition-specific movie match
+
+```yaml
+metadata:
+  Star Wars 4K77:
+    match:
+      title: Star Wars
+      edition_contains: 4K77
+    summary: Fan preservation edition metadata
+```
+
+### Show language preferences
+
+```yaml
+metadata:
+  Dark:
+    metadata_language: de-DE
+    use_original_title: yes
+    seasons:
+      1:
+        audio_language: de-DE
+        subtitle_language: en-US
+```
+
 ## Local References
 
 Read only what matches the request:
@@ -148,12 +195,15 @@ Read only what matches the request:
 - `references/cards/files--metadata.md`
 - `references/cards/metadata--matching.md`
 - `references/cards/metadata--hierarchy.md`
+- `references/cards/metadata--advanced-fields.md`
 
 Use these tiny examples first:
 
 - `examples/gold/gold-metadata-match.yml`
 - `examples/gold/gold-metadata-show-seasons.yml`
 - `examples/gold/gold-metadata-mapping-id.yml`
+- `examples/gold/gold-metadata-edition-match.yml`
+- `examples/gold/gold-metadata-show-language.yml`
 
 ## Review Checklist
 

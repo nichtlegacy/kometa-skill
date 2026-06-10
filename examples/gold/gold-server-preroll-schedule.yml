@@ -1,0 +1,5 @@
+collections:
+  December Preroll:
+    build_collection: false
+    server_preroll: "\\path\\to\\holiday-preroll.mp4"
+    schedule: range(12/01-12/31)

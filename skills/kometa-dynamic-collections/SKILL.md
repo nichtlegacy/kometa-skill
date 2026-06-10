@@ -86,6 +86,8 @@ Good default choices:
   - year-based awards fan-out with `event_id`, `starting`, and `ending`
 - `letterboxd_user_lists`
   - one collection per Letterboxd user list
+- `audio_language`, `subtitle_language`, `edition`, `resolution`
+  - library-derived fan-out from real Plex traits
 
 ## Data Rules
 
@@ -169,6 +171,24 @@ dynamic_collections:
       France: French
 ```
 
+### Audio language fan-out
+
+```yaml
+dynamic_collections:
+  Audio Languages:
+    type: audio_language
+    title_format: Top <<key_name>> Movies
+```
+
+### Edition fan-out
+
+```yaml
+dynamic_collections:
+  Editions:
+    type: edition
+    title_format: <<key_name>> Cuts
+```
+
 ### Addons merge
 
 ```yaml
@@ -189,6 +209,7 @@ Read only what matches the request:
 - `references/cards/files--dynamic.md`
 - `references/cards/dynamic--core.md`
 - `references/cards/dynamic--types.md`
+- `references/cards/dynamic--library-derived.md`
 - `references/cards/templates--core.md`
 
 Use these tiny examples first:
@@ -196,6 +217,8 @@ Use these tiny examples first:
 - `examples/gold/gold-dynamic-region.yml`
 - `examples/gold/gold-dynamic-tmdb-people.yml`
 - `examples/gold/gold-dynamic-imdb-awards.yml`
+- `examples/gold/gold-dynamic-audio-languages.yml`
+- `examples/gold/gold-dynamic-editions.yml`
 - `examples/gold/gold-template-external-actor.yml`
 
 ## Review Checklist

@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-item-language-preferences",
+  "source_path": "docs/files/item_updates.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/item_updates.md",
+  "tags": [
+    "item-updates",
+    "language-preferences"
+  ]
+}

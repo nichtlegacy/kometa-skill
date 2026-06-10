@@ -1,0 +1,6 @@
+metadata:
+  Star Wars 4K77:
+    match:
+      title: Star Wars
+      edition_contains: 4K77
+    summary: Fan preservation edition metadata

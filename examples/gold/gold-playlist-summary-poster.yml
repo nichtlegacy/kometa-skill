@@ -1,0 +1,6 @@
+playlists:
+  Sci-Fi Night:
+    libraries: Movies, TV Shows
+    trakt_list: https://trakt.tv/users/example/lists/sci-fi-night
+    summary: Prime-time science fiction picks across shared libraries
+    url_poster: https://example.com/scifi-night.jpg

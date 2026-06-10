@@ -1,0 +1,7 @@
+collections:
+  Weekly Top 10:
+    trakt_chart: trending
+    limit: 10
+    sync_mode: sync
+    sync_to_trakt_list: weekly-top-10
+    sync_missing_to_trakt_list: true

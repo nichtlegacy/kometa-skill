@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-dynamic-editions",
+  "source_path": "docs/files/dynamic_types.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/dynamic_types.md",
+  "tags": [
+    "dynamic-collection",
+    "dynamic-edition"
+  ]
+}
