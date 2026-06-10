@@ -40,5 +40,18 @@
     "template-driven",
     "tmdb-builder",
     "trakt-builder"
+  ],
+  "gold_examples": 9,
+  "gold_topics": [
+    "config-minimal",
+    "custom-image-overlay",
+    "custom-text-overlay",
+    "default-overlay",
+    "dynamic-collection",
+    "library-wiring",
+    "metadata-match-edit",
+    "playlist-cross-library",
+    "resolution-overlay",
+    "trakt-builder"
   ]
 }

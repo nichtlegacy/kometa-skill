@@ -1,0 +1,7 @@
+collections:
+  Most Watched This Week:
+    trakt_watched_weekly: 100
+    sync_mode: sync
+    collection_order: custom
+    schedule:
+      - weekly(sunday)

@@ -1,0 +1,10 @@
+{
+  "kind": "community-gold",
+  "name": "gold-library-wiring",
+  "source_path": "0x5f3/_config.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/0x5f3/_config.yml",
+  "tags": [
+    "library-wiring"
+  ],
+  "author": "0x5f3"
+}

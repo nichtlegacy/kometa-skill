@@ -1,0 +1,11 @@
+{
+  "kind": "community-gold",
+  "name": "gold-default-resolution-call",
+  "source_path": "BSM-Elf/config_with_full_overlays.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/BSM-Elf/config_with_full_overlays.yml",
+  "tags": [
+    "default-overlay",
+    "resolution-overlay"
+  ],
+  "author": "BSM-Elf"
+}

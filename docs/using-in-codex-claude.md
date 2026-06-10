@@ -1,0 +1,109 @@
+# Using This Library In Codex Or Claude
+
+## Fast path
+
+When the task is ambiguous, start with the router skill.
+
+Good prompt:
+
+```text
+Use kometa-router.
+I want a Kometa config for Movies and TV with overlays and one shared playlist.
+```
+
+The router should name the target file type first, then hand off to the smallest correct skill.
+
+## Direct skill usage
+
+Use the domain skill directly when the file type is already obvious.
+
+- `kometa-config-core`
+  - for `config.yml`
+- `kometa-defaults`
+  - for `default:` calls and `template_variables`
+- `kometa-custom-overlays`
+  - for standalone `overlays:` files
+- `kometa-custom-collections`
+  - for standalone `collections:` files
+- `kometa-metadata-files`
+  - for standalone `metadata:` files
+- `kometa-playlists`
+  - for standalone `playlists:` files
+- `kometa-dynamic-collections`
+  - for `dynamic_collections:` work
+- `kometa-debug-review`
+  - for broken YAML, wrong nesting, and wrong file-type placement
+
+## Best grounding order
+
+For higher-quality answers, feed the model context in this order:
+
+1. Relevant `references/cards/*`
+2. One or two `examples/gold/*` snippets
+3. If needed, one `examples/community/curated/*` example
+4. Only then a larger `examples/community/full/*` source
+
+Do not start with huge community configs unless the task is specifically about reduction or review.
+
+## Good prompt patterns
+
+### Generate a config
+
+```text
+Use kometa-config-core.
+Target file type: config.yml.
+Build a minimal config for a Movies library with Plex and TMDb.
+Keep secrets as placeholders.
+Use the gold config snippet as the style floor, not the ceiling.
+```
+
+### Generate an overlay
+
+```text
+Use kometa-custom-overlays.
+Target file type: overlay file.
+Create a text overlay that places the release year in the top-left corner.
+Keep it smaller than the community example if possible.
+```
+
+### Review broken YAML
+
+```text
+Use kometa-debug-review.
+Review this snippet.
+Use the required review sections exactly.
+Tell me whether this belongs in config.yml, a collection file, an overlay file, a metadata file, or a playlist file.
+```
+
+## Output expectations
+
+For generation tasks, the model should return:
+
+1. The YAML
+2. A short rationale
+3. Caveats and missing dependencies
+
+For review tasks, the model should return:
+
+1. `Target file type`
+2. `valid`
+3. `wrong file type`
+4. `wrong nesting`
+5. `missing dependency`
+6. `unsafe assumption`
+7. `fixed YAML`
+
+## Example sets
+
+- `examples/gold/`
+  - smallest teaching snippets
+- `examples/community/curated/`
+  - compact real-world examples
+- `examples/community/full/`
+  - large real-world corpus for deeper study
+- `examples/broken/`
+  - negative fixtures for review and repair
+
+## Practical rule
+
+If the model starts inventing large Kometa files from scratch, stop and give it one card plus one gold snippet first.

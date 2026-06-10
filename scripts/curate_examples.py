@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-from _common import COMMUNITY_CURATED_ROOT, COMMUNITY_FULL_ROOT, OFFICIAL_EXAMPLES_ROOT, RAW_LATEST, ensure_dir, list_files, safe_read_text, slugify, write_json, write_text
+from _common import COMMUNITY_CURATED_ROOT, COMMUNITY_FULL_ROOT, GOLD_EXAMPLES_ROOT, OFFICIAL_EXAMPLES_ROOT, RAW_LATEST, ensure_dir, list_files, safe_read_text, slugify, write_json, write_text
 
 OFFICIAL_SAMPLES = [
     {
@@ -160,6 +160,162 @@ MANUAL_CURATIONS = [
     },
 ]
 
+GOLD_SNIPPETS = [
+    {
+        "name": "gold-config-minimal",
+        "kind": "official-gold",
+        "source_path": "json-schema/prototype_config.yml",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/json-schema/prototype_config.yml",
+        "tags": ["config-minimal", "library-wiring"],
+        "content": """libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml
+settings:
+  cache: true
+plex:
+  url: http://plex:32400
+  token: PLEX_TOKEN_HERE
+tmdb:
+  apikey: TMDB_API_KEY_HERE
+""",
+    },
+    {
+        "name": "gold-library-wiring",
+        "kind": "community-gold",
+        "source_path": "0x5f3/_config.yml",
+        "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/0x5f3/_config.yml",
+        "author": "0x5f3",
+        "tags": ["library-wiring"],
+        "content": """libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml
+    metadata_files:
+      - file: config/metadata/movies.yml
+    overlay_files:
+      - default: resolution
+playlist_files:
+  - file: config/playlists/shared.yml
+""",
+    },
+    {
+        "name": "gold-default-resolution-call",
+        "kind": "community-gold",
+        "source_path": "BSM-Elf/config_with_full_overlays.yml",
+        "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/BSM-Elf/config_with_full_overlays.yml",
+        "author": "BSM-Elf",
+        "tags": ["default-overlay", "resolution-overlay"],
+        "content": """overlay_files:
+  - default: resolution
+    template_variables:
+      use_edition: false
+      horizontal_align: left
+      vertical_align: top
+      back_color: "#00000000"
+""",
+    },
+    {
+        "name": "gold-custom-year-overlay",
+        "kind": "community-gold",
+        "source_path": "Adam-Pope/Movies/overlay_years.yml",
+        "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/Adam-Pope/Movies/overlay_years.yml",
+        "author": "Adam-Pope",
+        "tags": ["custom-text-overlay"],
+        "content": """overlays:
+  year:
+    overlay:
+      name: text(<<originally_available[%Y]>>)
+      horizontal_align: left
+      vertical_align: top
+      font_size: 63
+      back_color: "#00000099"
+    plex_all: true
+""",
+    },
+    {
+        "name": "gold-custom-resolution-overlay",
+        "kind": "community-gold",
+        "source_path": "Magic815/resolution.yml",
+        "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/Magic815/resolution.yml",
+        "author": "Magic815",
+        "tags": ["custom-image-overlay", "resolution-overlay"],
+        "content": """overlays:
+  4K:
+    template:
+      - name: Resolution
+        weight: 100
+        opt1: 4k
+    plex_search:
+      any:
+        resolution.regex: '(?i)2160|4k'
+""",
+    },
+    {
+        "name": "gold-trakt-trending-collection",
+        "kind": "community-gold",
+        "source_path": "Buzzie/Movies/config/collections/Trakt.yml",
+        "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/Buzzie/Movies/config/collections/Trakt.yml",
+        "author": "Buzzie",
+        "tags": ["trakt-builder"],
+        "content": """collections:
+  Most Watched This Week:
+    trakt_watched_weekly: 100
+    sync_mode: sync
+    collection_order: custom
+    schedule:
+      - weekly(sunday)
+""",
+    },
+    {
+        "name": "gold-dynamic-region",
+        "kind": "community-gold",
+        "source_path": "Adam-Pope/Movies/regions.yml",
+        "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/Adam-Pope/Movies/regions.yml",
+        "author": "Adam-Pope",
+        "tags": ["dynamic-collection"],
+        "content": """dynamic_collections:
+  Region:
+    type: country
+    title_format: <<key_name>>
+    other_name: Other Regions
+    template:
+      - smart_filter
+      - shared
+""",
+    },
+    {
+        "name": "gold-metadata-match",
+        "kind": "community-gold",
+        "source_path": "Draper/Metadata/Seasons.yml",
+        "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/Draper/Metadata/Seasons.yml",
+        "author": "Draper",
+        "tags": ["metadata-match-edit"],
+        "content": """metadata:
+  Fall 2024 Season:
+    episode_ordering: tvdb_aired
+    episode_sorting: newest
+    metadata_language: default
+    url_poster: https://example.com/fall-2024.jpg
+""",
+    },
+    {
+        "name": "gold-cross-library-playlist",
+        "kind": "community-gold",
+        "source_path": "charles15/playlists.yml",
+        "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/charles15/playlists.yml",
+        "author": "charles15",
+        "tags": ["playlist-cross-library"],
+        "content": """playlists:
+  Marvel Cinematic Universe:
+    sync_to_users: all
+    sync_mode: sync
+    libraries: Movies, TV Shows
+    trakt_list: https://trakt.tv/users/donxy/lists/marvel-cinematic-universe?sort=rank,asc
+""",
+    },
+]
+
 
 def clear_existing_outputs(root: Path) -> None:
     if not root.exists():
@@ -215,6 +371,26 @@ def write_manual_curations() -> list[dict]:
             "tags": spec["tags"],
             "derived_from": str(source.relative_to(COMMUNITY_FULL_ROOT)),
         }
+        write_json(dest.with_suffix(dest.suffix + ".meta.json"), record)
+        created.append(record)
+    return created
+
+
+def write_gold_examples() -> list[dict]:
+    created = []
+    ensure_dir(GOLD_EXAMPLES_ROOT)
+    for spec in GOLD_SNIPPETS:
+        dest = GOLD_EXAMPLES_ROOT / f"{spec['name']}.yml"
+        write_text(dest, spec["content"])
+        record = {
+            "kind": spec["kind"],
+            "name": spec["name"],
+            "source_path": spec["source_path"],
+            "source_url": spec["source_url"],
+            "tags": spec["tags"],
+        }
+        if "author" in spec:
+            record["author"] = spec["author"]
         write_json(dest.with_suffix(dest.suffix + ".meta.json"), record)
         created.append(record)
     return created
@@ -293,8 +469,10 @@ def create_community_examples() -> list[dict]:
 def main() -> None:
     clear_existing_outputs(OFFICIAL_EXAMPLES_ROOT)
     clear_existing_outputs(COMMUNITY_CURATED_ROOT)
+    clear_existing_outputs(GOLD_EXAMPLES_ROOT)
     official = write_official_examples()
     community = write_manual_curations()
+    gold = write_gold_examples()
     seen_names = {entry["name"] for entry in community}
     if len(community) < 20 or len({entry["author"] for entry in community}) < 8:
         for entry in create_community_examples():
@@ -307,10 +485,20 @@ def main() -> None:
         "community_curated_examples": len(community),
         "community_authors": sorted({entry["author"] for entry in community}),
         "community_topics": sorted({tag for entry in community for tag in entry["tags"]}),
+        "gold_examples": len(gold),
+        "gold_topics": sorted({tag for entry in gold for tag in entry["tags"]}),
     }
     write_json(COMMUNITY_CURATED_ROOT / "manifest.json", manifest)
+    write_json(
+        GOLD_EXAMPLES_ROOT / "manifest.json",
+        {
+            "gold_examples": len(gold),
+            "gold_authors": sorted({entry.get("author", "Kometa-Team") for entry in gold}),
+            "gold_topics": sorted({tag for entry in gold for tag in entry["tags"]}),
+        },
+    )
     print(
-        f"Created {len(official)} official examples and {len(community)} community curated examples"
+        f"Created {len(official)} official examples, {len(community)} community curated examples, and {len(gold)} gold snippets"
     )
 
 

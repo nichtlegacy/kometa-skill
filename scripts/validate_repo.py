@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from _common import COMMUNITY_CURATED_ROOT, COMMUNITY_FULL_ROOT, EVALS_ROOT, NORMALIZED_ROOT, RAW_LATEST, SKILLS_ROOT, list_files, relative_to_repo, safe_read_text, scan_for_secrets
+from _common import COMMUNITY_CURATED_ROOT, COMMUNITY_FULL_ROOT, EVALS_ROOT, GOLD_EXAMPLES_ROOT, NORMALIZED_ROOT, RAW_LATEST, SKILLS_ROOT, list_files, relative_to_repo, safe_read_text, scan_for_secrets
 
 REQUIRED_SKILLS = [
     "kometa-router",
@@ -56,6 +56,10 @@ def check_curated_examples() -> None:
         meta_path = path.with_suffix(path.suffix + ".meta.json")
         if not meta_path.exists():
             fail(f"Missing curated example metadata for {relative_to_repo(path)}")
+    for path in list_files(GOLD_EXAMPLES_ROOT, suffixes={".yml", ".yaml"}):
+        meta_path = path.with_suffix(path.suffix + ".meta.json")
+        if not meta_path.exists():
+            fail(f"Missing gold example metadata for {relative_to_repo(path)}")
     for path in list_files(COMMUNITY_FULL_ROOT, suffixes={".yml", ".yaml", ".md", ".json", ".txt"}):
         if path.name.endswith(".meta.json") or path.name == "manifest.json":
             continue
@@ -73,6 +77,14 @@ def check_evals() -> None:
         prompt_file = EVALS_ROOT / "prompts" / f"{entry['id']}.md"
         if not prompt_file.exists():
             fail(f"Missing prompt file for eval {entry['id']}")
+        assertions = entry.get("assertions", [])
+        if not assertions:
+            fail(f"Eval {entry['id']} has no assertions")
+        for assertion in assertions:
+            if assertion.get("type") not in {"contains_all", "contains_any", "contains_any_pair", "forbids_all"}:
+                fail(f"Eval {entry['id']} uses unknown assertion type {assertion.get('type')}")
+            if not assertion.get("name"):
+                fail(f"Eval {entry['id']} has unnamed assertion")
         for file_ref in entry.get("files", []):
             target = Path(file_ref)
             if not target.is_absolute():
@@ -92,4 +104,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

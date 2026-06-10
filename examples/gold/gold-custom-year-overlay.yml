@@ -1,0 +1,9 @@
+overlays:
+  year:
+    overlay:
+      name: text(<<originally_available[%Y]>>)
+      horizontal_align: left
+      vertical_align: top
+      font_size: 63
+      back_color: "#00000099"
+    plex_all: true

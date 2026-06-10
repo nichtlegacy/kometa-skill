@@ -1,0 +1,7 @@
+overlay_files:
+  - default: resolution
+    template_variables:
+      use_edition: false
+      horizontal_align: left
+      vertical_align: top
+      back_color: "#00000000"

@@ -1,0 +1,10 @@
+{
+  "kind": "community-gold",
+  "name": "gold-dynamic-region",
+  "source_path": "Adam-Pope/Movies/regions.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/Adam-Pope/Movies/regions.yml",
+  "tags": [
+    "dynamic-collection"
+  ],
+  "author": "Adam-Pope"
+}

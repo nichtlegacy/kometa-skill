@@ -1,0 +1,10 @@
+libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml
+    metadata_files:
+      - file: config/metadata/movies.yml
+    overlay_files:
+      - default: resolution
+playlist_files:
+  - file: config/playlists/shared.yml

@@ -1,0 +1,9 @@
+overlays:
+  4K:
+    template:
+      - name: Resolution
+        weight: 100
+        opt1: 4k
+    plex_search:
+      any:
+        resolution.regex: '(?i)2160|4k'

@@ -1,0 +1,25 @@
+{
+  "gold_examples": 9,
+  "gold_authors": [
+    "0x5f3",
+    "Adam-Pope",
+    "BSM-Elf",
+    "Buzzie",
+    "Draper",
+    "Kometa-Team",
+    "Magic815",
+    "charles15"
+  ],
+  "gold_topics": [
+    "config-minimal",
+    "custom-image-overlay",
+    "custom-text-overlay",
+    "default-overlay",
+    "dynamic-collection",
+    "library-wiring",
+    "metadata-match-edit",
+    "playlist-cross-library",
+    "resolution-overlay",
+    "trakt-builder"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "community-gold",
+  "name": "gold-metadata-match",
+  "source_path": "Draper/Metadata/Seasons.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/Draper/Metadata/Seasons.yml",
+  "tags": [
+    "metadata-match-edit"
+  ],
+  "author": "Draper"
+}

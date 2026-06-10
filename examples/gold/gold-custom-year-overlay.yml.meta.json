@@ -1,0 +1,10 @@
+{
+  "kind": "community-gold",
+  "name": "gold-custom-year-overlay",
+  "source_path": "Adam-Pope/Movies/overlay_years.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/Adam-Pope/Movies/overlay_years.yml",
+  "tags": [
+    "custom-text-overlay"
+  ],
+  "author": "Adam-Pope"
+}

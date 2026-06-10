@@ -1,0 +1,11 @@
+{
+  "kind": "community-gold",
+  "name": "gold-custom-resolution-overlay",
+  "source_path": "Magic815/resolution.yml",
+  "source_url": "https://raw.githubusercontent.com/Kometa-Team/Community-Configs/master/Magic815/resolution.yml",
+  "tags": [
+    "custom-image-overlay",
+    "resolution-overlay"
+  ],
+  "author": "Magic815"
+}
