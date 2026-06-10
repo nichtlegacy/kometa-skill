@@ -463,6 +463,133 @@ playlist_files:
     item_label: backlog
 """,
     },
+    {
+        "name": "gold-default-imdb-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/guide.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/guide.md",
+        "tags": ["default-collection", "library-wiring"],
+        "content": """libraries:
+  TV Shows:
+    collection_files:
+      - default: imdb
+        template_variables:
+          use_popular: false
+          use_lowest: false
+          visible_library_top: true
+          visible_home_top: true
+          visible_shared_top: true
+          collection_order: alpha
+          schedule: weekly(wednesday)
+""",
+    },
+    {
+        "name": "gold-default-playlist-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/playlist.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/playlist.md",
+        "tags": ["default-playlist"],
+        "content": """playlist_files:
+  - default: playlist
+    template_variables:
+      libraries: Movies, TV Shows
+      use_mcu: true
+      use_xmen: false
+      radarr_add_missing: true
+""",
+    },
+    {
+        "name": "gold-metadata-show-seasons",
+        "kind": "official-gold",
+        "source_path": "docs/files/metadata.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/metadata.md",
+        "tags": ["metadata-match-edit", "metadata-show"],
+        "content": """metadata:
+  "Avatar: The Last Airbender":
+    sort_title: Avatar 01
+    seasons:
+      1:
+        title: "Book One: Water"
+      3:
+        episodes:
+          21:
+            summary: The Epic Series Final of Avatar The Last Airbender
+""",
+    },
+    {
+        "name": "gold-metadata-mapping-id",
+        "kind": "official-gold",
+        "source_path": "docs/files/metadata.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/metadata.md",
+        "tags": ["metadata-match-edit", "metadata-mapping-id"],
+        "content": """metadata:
+  "Halo 4: Forward Unto Dawn":
+    match:
+      title:
+        - Halo 4: Forward Unto Dawn
+        - Halo 4 Forward Unto Dawn
+    tmdb_show: 56295
+    content_rating: R
+""",
+    },
+    {
+        "name": "gold-playlist-user-sync",
+        "kind": "official-gold",
+        "source_path": "docs/files/playlists.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/playlists.md",
+        "tags": ["playlist-cross-library", "playlist-user-sync"],
+        "content": """playlists:
+  Marvel Cinematic Universe Chronological Order:
+    sync_mode: sync
+    libraries: Movies, TV Shows
+    sync_to_users: all
+    exclude_users:
+      - kids
+    trakt_list: https://trakt.tv/users/donxy/lists/marvel-cinematic-universe?sort=rank,asc
+""",
+    },
+    {
+        "name": "gold-dynamic-tmdb-people",
+        "kind": "official-gold",
+        "source_path": "docs/files/dynamic_types.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/dynamic_types.md",
+        "tags": ["dynamic-collection", "dynamic-people"],
+        "content": """dynamic_collections:
+  TMDb Popular People:
+    type: tmdb_popular_people
+    data: 10
+""",
+    },
+    {
+        "name": "gold-dynamic-imdb-awards",
+        "kind": "official-gold",
+        "source_path": "docs/files/dynamic_types.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/dynamic_types.md",
+        "tags": ["dynamic-collection", "dynamic-awards"],
+        "content": """dynamic_collections:
+  Oscar Awards Lists:
+    type: imdb_awards
+    data:
+      event_id: ev0000003
+      starting: latest-15
+      ending: latest
+""",
+    },
+    {
+        "name": "gold-template-external-actor",
+        "kind": "official-gold",
+        "source_path": "docs/files/templates.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/templates.md",
+        "tags": ["template-external", "tmdb-builder", "plex-search-builder"],
+        "content": """external_templates:
+  - file: config/my_templates.yml
+collections:
+  Bruce Lee:
+    template:
+      name: Actor
+      person: 19429
+""",
+    },
 ]
 
 

@@ -36,6 +36,12 @@ collections:
     collection_order: custom.asc
     sync_mode: sync
 """,
+    "broken-playlist-multi-builder.yml": """playlists:
+  Mixed Sources:
+    libraries: Movies, TV Shows
+    trakt_list: https://trakt.tv/users/example/lists/mixed
+    imdb_list: https://www.imdb.com/list/ls000000001/
+""",
 }
 
 PROMPTS = [
@@ -61,6 +67,30 @@ PROMPTS = [
             {"name": "has two library mappings", "type": "contains_all", "strings": ["Movies:", "TV"]},
             {"name": "wires file references", "type": "contains_all", "strings": ["collection_files:", "metadata_files:", "overlay_files:", "playlist_files:"]},
             {"name": "playlist files at root", "type": "contains_all", "strings": ["\nplaylist_files:"]},
+        ],
+    },
+    {
+        "id": "generate-default-collection-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a default imdb collection block that disables popular and lowest, pins the top chart, and schedules the file weekly on Wednesday.",
+        "expected_output": "A collection_files default call with key-specific and file-wide template_variables.",
+        "files": [],
+        "assertions": [
+            {"name": "uses collection default call", "type": "contains_all", "strings": ["collection_files:", "default: imdb", "template_variables:"]},
+            {"name": "uses per-key toggles", "type": "contains_all", "strings": ["use_popular: false", "use_lowest: false"]},
+            {"name": "uses file-wide scheduling or ordering", "type": "contains_any", "strings": ["schedule: weekly(wednesday)", "collection_order:"]},
+        ],
+    },
+    {
+        "id": "generate-default-playlist-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a default playlist block that keeps the MCU playlist, disables X-Men, uses Movies and TV Shows libraries, and enables radarr_add_missing.",
+        "expected_output": "A root playlist_files default call for the built-in playlist default.",
+        "files": [],
+        "assertions": [
+            {"name": "uses root playlist default", "type": "contains_all", "strings": ["playlist_files:", "default: playlist", "template_variables:"]},
+            {"name": "uses playlist toggles", "type": "contains_any", "strings": ["use_mcu: true", "use_xmen: false"]},
+            {"name": "uses libraries or radarr variable", "type": "contains_any", "strings": ["libraries:", "radarr_add_missing: true"]},
         ],
     },
     {
@@ -172,6 +202,18 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-show-metadata-hierarchy",
+        "skill": "kometa-metadata-files",
+        "prompt": "Create a metadata file for Avatar: The Last Airbender that renames season 1 and sets a custom summary on episode 21 of season 3.",
+        "expected_output": "A nested metadata file with seasons and episodes under the show entry.",
+        "files": [],
+        "assertions": [
+            {"name": "has metadata root", "type": "contains_all", "strings": ["metadata:"]},
+            {"name": "uses nested season hierarchy", "type": "contains_all", "strings": ["seasons:", "1:", "3:", "episodes:"]},
+            {"name": "contains actual edit fields", "type": "contains_any", "strings": ["title:", "summary:", "sort_title:"]},
+        ],
+    },
+    {
         "id": "generate-playlist",
         "skill": "kometa-playlists",
         "prompt": "Create a playlist file for Family Movie Night spanning multiple libraries.",
@@ -184,6 +226,18 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-playlist-user-sync",
+        "skill": "kometa-playlists",
+        "prompt": "Create a cross-library playlist that syncs to all users except a kids account.",
+        "expected_output": "A playlist file that uses user sync controls and one builder.",
+        "files": [],
+        "assertions": [
+            {"name": "has playlist root and libraries", "type": "contains_all", "strings": ["playlists:", "libraries:"]},
+            {"name": "uses user sync controls", "type": "contains_any", "strings": ["sync_to_users: all", "exclude_users:"]},
+            {"name": "uses one supported builder", "type": "contains_any", "strings": ["trakt_list:", "imdb_list:", "mdblist_list:"]},
+        ],
+    },
+    {
         "id": "generate-dynamic-collection",
         "skill": "kometa-dynamic-collections",
         "prompt": "Create a dynamic collections file that builds genre collections with a shared template.",
@@ -193,6 +247,18 @@ PROMPTS = [
             {"name": "has dynamic collections root", "type": "contains_all", "strings": ["dynamic_collections:", "type: genre"]},
             {"name": "has template behavior", "type": "contains_any", "strings": ["template:", "title_format:", "exclude:"]},
             {"name": "stays out of config root", "type": "forbids_all", "strings": ["\nlibraries:\n"]},
+        ],
+    },
+    {
+        "id": "generate-dynamic-awards",
+        "skill": "kometa-dynamic-collections",
+        "prompt": "Create a dynamic collections file that builds Oscar winners by year using IMDb awards data from the latest 15 ceremonies.",
+        "expected_output": "A dynamic collection with a type that requires data.",
+        "files": [],
+        "assertions": [
+            {"name": "has dynamic collection root", "type": "contains_all", "strings": ["dynamic_collections:", "type: imdb_awards"]},
+            {"name": "uses required data block", "type": "contains_all", "strings": ["data:", "event_id:", "starting:", "ending:"]},
+            {"name": "stays in collection file shape", "type": "forbids_all", "strings": ["\nlibraries:\n", "\nplaylists:\n"]},
         ],
     },
     {
@@ -229,6 +295,18 @@ PROMPTS = [
             {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "fixed YAML"]},
             {"name": "calls out fake builders key", "type": "contains_any", "strings": ["builders:", "builder keys belong directly", "invented `builders` key"]},
             {"name": "calls out custom ordering constraint", "type": "contains_any", "strings": ["custom.asc", "single builder", "multiple builders"]},
+        ],
+    },
+    {
+        "id": "review-broken-playlist",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the broken playlist fixture and explain why the builder setup is wrong.",
+        "expected_output": "A diagnosis that flags the single-builder playlist rule.",
+        "files": ["evals/fixtures/broken-playlist-multi-builder.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["Target file type", "wrong nesting", "fixed YAML"]},
+            {"name": "identifies playlist file", "type": "contains_any", "strings": ["playlist file", "playlists:"]},
+            {"name": "calls out one builder rule", "type": "contains_any", "strings": ["one builder", "multiple builders", "ordering is inherited from the builder"]},
         ],
     },
     {

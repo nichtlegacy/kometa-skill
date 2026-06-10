@@ -1,0 +1,4 @@
+dynamic_collections:
+  TMDb Popular People:
+    type: tmdb_popular_people
+    data: 10

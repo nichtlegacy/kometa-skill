@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-playlist-user-sync",
+  "source_path": "docs/files/playlists.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/playlists.md",
+  "tags": [
+    "playlist-cross-library",
+    "playlist-user-sync"
+  ]
+}

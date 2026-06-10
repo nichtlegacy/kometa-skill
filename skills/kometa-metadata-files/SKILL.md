@@ -1,8 +1,8 @@
 ---
 name: kometa-metadata-files
-description: Use whenever the user wants a Kometa metadata file, item matching, title or summary edits, labels, ratings, season or episode edits, artwork updates, or a metadata YAML review. Use this skill aggressively for any request that starts with “set metadata for…” or includes `match:`.
+description: Use whenever the user wants a Kometa metadata file, `metadata:` edits, item matching, titles, summaries, artwork, labels, ratings, season or episode edits, music album or track edits, `mapping_id`, `tmdb_show`, or a metadata YAML review. Use this skill aggressively for any request that edits existing items rather than building collections.
 metadata:
-  short-description: Build and review Kometa metadata files
+  short-description: Build and review deep Kometa metadata files
 ---
 
 # Kometa Metadata Files
@@ -11,40 +11,95 @@ Own standalone `metadata:` files for item edits.
 
 ## Goal
 
-- Produce valid-looking metadata files for movies, shows, seasons, episodes, or music.
-- Use `match:` when explicit matching is needed.
+- Produce valid-looking metadata files for movies, shows, seasons, episodes, artists, albums, and tracks.
+- Use the safest matching strategy available.
 - Keep builders and collection logic out of metadata files.
 
-## Output contract
+## Output Contract
 
-Return:
+Always return:
 
 1. YAML for a metadata file
-2. 2-5 short bullets on matching and changed fields
-3. Caveats for ambiguous titles, year disambiguation, and artwork sources
+2. 2-5 short bullets on matching and edit scope
+3. Caveats for ambiguity, IDs, and artwork sources
 
-## Belongs here
+## File Boundary
+
+Belongs here:
 
 - `metadata:`
 - `match:`
-- title, sort title, summary, tagline, content rating, ratings, labels
-- nested `seasons:` and `episodes:` edits
-- item posters/backgrounds
+- text fields like `title`, `sort_title`, `summary`, `tagline`
+- ratings, labels, dates, language fields
+- poster/background fields
+- nested `seasons:` / `episodes:` or `albums:` / `tracks:`
 
-## Does not belong here
+Does not belong here:
 
-- collection builders like `tmdb_list`, `trakt_list`, `tmdb_discover`
-- top-level `collections:`
-- top-level `playlists:`
+- `collections:`
+- `playlists:`
+- builder keys such as `tmdb_list`, `trakt_list`, `plex_search`, `tmdb_discover`
 
-## Rules
+## Matching Rules
 
-- `metadata:` appears once at top level.
-- If the title is ambiguous, add `match:` with title and year or another clear identifier.
-- For show-level edits with season or episode changes, nest `seasons:` and `episodes:` under the correct show entry.
-- If the user is really asking to build a set of movies, push to `kometa-custom-collections` instead.
+Use this order of preference:
 
-## Example movie metadata
+- `mapping_id` when the user has a stable TMDb, TVDb, or IMDb identifier
+- `match.title` plus `year` when titles are ambiguous
+- exact entry name only when ambiguity risk is low
+
+Movie-specific matching can use:
+
+- `mapping_id`
+- `title`
+- `year`
+- `edition`
+- `edition_contains`
+- `blank_edition`
+
+Show-specific matching can use:
+
+- `mapping_id`
+- `title`
+- `year`
+
+Safety rule:
+
+- if the user gives a common title with no year or ID, say matching is unsafe
+
+## Hierarchy Rules
+
+For shows:
+
+- show edits live at the main item level
+- `seasons:` nests under the show
+- `episodes:` nests under a specific season
+
+For music:
+
+- artist edits live at the main item level
+- `albums:` nests under the artist
+- `tracks:` nests under the album
+
+Do not flatten these levels.
+
+## Special Cases
+
+- use `tmdb_show` when a movie-library item should map to TMDb show metadata
+- use lists under `match.title` when Plex naming varies across versions
+- use `sort_title` when the real ask is ordering, not display title
+- if the user really wants a set of items, route to collections instead of metadata
+
+## Common Mistakes
+
+- using `collections:` as the top-level key for metadata edits
+- pasting season edits at top level instead of under a show
+- putting builder keys into metadata files
+- relying on a bare title when multiple versions exist
+
+## Embedded Examples
+
+### Movie metadata with explicit match
 
 ```yaml
 metadata:
@@ -58,7 +113,7 @@ metadata:
     audience_rating: 9.0
 ```
 
-## Example show metadata
+### Show with seasons and episode edit
 
 ```yaml
 metadata:
@@ -67,23 +122,51 @@ metadata:
     seasons:
       1:
         title: "Book One: Water"
-      2:
-        title: "Book Two: Earth"
+      3:
+        episodes:
+          21:
+            summary: The Epic Series Final of Avatar The Last Airbender
 ```
 
-## Good local references
+### Ambiguous title with alternate names and `tmdb_show`
+
+```yaml
+metadata:
+  "Halo 4: Forward Unto Dawn":
+    match:
+      title:
+        - Halo 4: Forward Unto Dawn
+        - Halo 4 Forward Unto Dawn
+    tmdb_show: 56295
+    content_rating: R
+```
+
+## Local References
+
+Read only what matches the request:
 
 - `references/cards/files--metadata.md`
-- `examples/community/full/Draper/Metadata/Seasons.yml`
-- `examples/community/full/Frexe/TV-Shows/Metadata/TV/Breaking Bad.yml`
+- `references/cards/metadata--matching.md`
+- `references/cards/metadata--hierarchy.md`
 
-## Review checklist
+Use these tiny examples first:
 
-- Is the top-level key `metadata:`?
-- Should this actually be a collection file?
-- Is matching precise enough for ambiguous titles?
-- Are season and episode edits nested correctly?
+- `examples/gold/gold-metadata-match.yml`
+- `examples/gold/gold-metadata-show-seasons.yml`
+- `examples/gold/gold-metadata-mapping-id.yml`
 
-## Stopping condition
+## Review Checklist
 
-Finish when the metadata file is valid-looking and the matching strategy is explicit enough to avoid accidental edits to the wrong item.
+- is the top-level key `metadata:`?
+- is matching explicit enough for the title given?
+- are season or episode edits nested under the correct show?
+- are album or track edits nested under the correct artist and album?
+- is the user editing existing items rather than asking for a collection?
+
+## Stopping Condition
+
+Finish when:
+
+- the metadata file shape is correct
+- the match strategy is explicit and safe enough
+- nested edits are placed at the right level

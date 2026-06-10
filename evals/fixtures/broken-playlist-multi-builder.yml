@@ -1,0 +1,5 @@
+playlists:
+  Mixed Sources:
+    libraries: Movies, TV Shows
+    trakt_list: https://trakt.tv/users/example/lists/mixed
+    imdb_list: https://www.imdb.com/list/ls000000001/

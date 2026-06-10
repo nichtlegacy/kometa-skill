@@ -1,5 +1,5 @@
 {
-  "gold_examples": 18,
+  "gold_examples": 26,
   "gold_authors": [
     "0x5f3",
     "Adam-Pope",
@@ -16,18 +16,26 @@
     "config-minimal",
     "custom-image-overlay",
     "custom-text-overlay",
+    "default-collection",
     "default-overlay",
+    "default-playlist",
+    "dynamic-awards",
     "dynamic-collection",
+    "dynamic-people",
     "imdb-builder",
     "library-wiring",
+    "metadata-mapping-id",
     "metadata-match-edit",
+    "metadata-show",
     "multi-builder-collection",
     "playlist-cross-library",
+    "playlist-user-sync",
     "plex-search-builder",
     "plex-smart-filter",
     "resolution-overlay",
     "smart-label",
     "tautulli-builder",
+    "template-external",
     "tmdb-builder",
     "trakt-builder"
   ]

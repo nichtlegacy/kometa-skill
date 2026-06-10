@@ -1,0 +1,7 @@
+playlist_files:
+  - default: playlist
+    template_variables:
+      libraries: Movies, TV Shows
+      use_mcu: true
+      use_xmen: false
+      radarr_add_missing: true

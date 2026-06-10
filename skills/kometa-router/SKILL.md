@@ -64,7 +64,8 @@ Then either:
 Load only what matches the request:
 
 - `references/cards/config--overview.md` for high-level config orientation
-- `references/cards/files--overlays.md` for overlay work
+- `references/cards/config--file-blocks.md` and `references/cards/config--libraries-deep.md` for deeper `config.yml` work
+- `references/cards/files--overlays.md` and `references/cards/overlays--core.md` for overlay work
 - `references/cards/files--collections.md` for generic collection orientation
 - `references/cards/collections--core.md` for collection structure and file boundaries
 - `references/cards/collections--ordering.md` for collection ordering, `sort_title`, and scheduling
@@ -74,7 +75,11 @@ Load only what matches the request:
 - `references/cards/collections--provider-plex.md` for Plex-local collection work
 - `references/cards/collections--provider-tautulli.md` for Tautulli collection work
 - `references/cards/files--playlists.md` for playlist work
-- `references/cards/defaults--guide.md` and `references/cards/defaults--overlay_variables.md` for defaults work
+- `references/cards/playlists--core.md` for playlist sync and builder rules
+- `references/cards/defaults--core.md`, `references/cards/defaults--collections-deep.md`, and `references/cards/defaults--playlist-deep.md` for defaults work
+- `references/cards/metadata--matching.md` and `references/cards/metadata--hierarchy.md` for deep metadata work
+- `references/cards/dynamic--core.md` and `references/cards/dynamic--types.md` for dynamic collection work
+- `references/cards/templates--core.md` when templates or external templates are involved
 - `examples/gold/` first for collection generation, then `examples/community/curated/` only if a larger real-world style sample is needed
 
 ## Review checklist

@@ -1,0 +1,12 @@
+libraries:
+  TV Shows:
+    collection_files:
+      - default: imdb
+        template_variables:
+          use_popular: false
+          use_lowest: false
+          visible_library_top: true
+          visible_home_top: true
+          visible_shared_top: true
+          collection_order: alpha
+          schedule: weekly(wednesday)

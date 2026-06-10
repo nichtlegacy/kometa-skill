@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-metadata-show-seasons",
+  "source_path": "docs/files/metadata.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/metadata.md",
+  "tags": [
+    "metadata-match-edit",
+    "metadata-show"
+  ]
+}

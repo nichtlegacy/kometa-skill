@@ -1,0 +1,11 @@
+{
+  "kind": "official-gold",
+  "name": "gold-template-external-actor",
+  "source_path": "docs/files/templates.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/templates.md",
+  "tags": [
+    "template-external",
+    "tmdb-builder",
+    "plex-search-builder"
+  ]
+}

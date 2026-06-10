@@ -1,40 +1,138 @@
 ---
 name: kometa-defaults
-description: Use whenever the user wants built-in Kometa defaults, `default:` file references, `template_variables`, shared overlay variables, shared collection variables, or per-key overrides. Use this skill for both collection defaults and overlay defaults before inventing a custom file.
+description: Use whenever the user wants built-in Kometa defaults, `default:` file references, collection defaults, overlay defaults, default playlists, `template_variables`, shared variables, per-key toggles, separators, or file-wide overrides. Use this skill before inventing custom collections or overlays when the request could be solved by a built-in default.
 metadata:
-  short-description: Configure Kometa defaults and template_variables safely
+  short-description: Configure Kometa defaults safely and deeply
 ---
 
 # Kometa Defaults
 
-Use built-in defaults before inventing custom YAML when the request fits.
+Own built-in `default:` usage.
 
 ## Goal
 
-- Generate `default:` entries with correct `template_variables`.
-- Explain what is inherited and what is overridden.
-- Keep default customization in `config.yml` file references, not inside a fake custom file.
+- Generate correct `default:` calls in the right file-reference block.
+- Distinguish per-key toggles from file-wide overrides.
+- Explain when defaults stop being enough and a custom file is needed.
 
-## Output contract
+## Output Contract
 
-Return:
+Always return:
 
-1. YAML snippet in the file where it belongs, usually a `config.yml` file-reference block
-2. Short bullets for why the chosen default fits
-3. Caveats for file-specific versus shared template variables
+1. YAML snippet in the file where it belongs
+2. 2-5 short bullets explaining inheritance and overrides
+3. Caveats for file type, supported variables, and when to switch to a custom skill
 
-## Rules
+## File Boundary
 
-- Defaults are called from `collection_files`, `overlay_files`, or `playlist_files`.
-- `template_variables` here are specific to defaults. Do not imply that arbitrary custom files magically support them.
-- Prefer a single default entry per block unless the user asked for a larger stack.
-- If the user wants one default key disabled or customized, use its `use_<key>` or per-key visibility variables when documented.
+Defaults belong in:
 
-## Example collection defaults
+- `collection_files:`
+- `overlay_files:`
+- root `playlist_files:`
+
+Defaults do not belong in:
+
+- standalone `collections:` files
+- standalone `overlays:` files
+- standalone `playlists:` files
+- arbitrary custom files unless the file itself defines templates for that behavior
+
+## Hard Rules
+
+- use `default:` only in file-reference lists
+- `template_variables` here are defaults-specific; custom files do not inherit this behavior automatically
+- per-key variables such as `use_top` or `visible_library_top` target one generated key
+- file-wide variables such as `collection_order` or `schedule` affect the whole default call when the default supports them
+- if the user wants structure the default cannot express, route to the custom collection, overlay, or playlist skill
+
+## Decision Rules
+
+Use this skill when:
+
+- the user wants a built-in chart, genre, award, seasonal, actor, studio, or resolution pack
+- the user wants to disable a few generated keys from a built-in default
+- the user wants to move a default section, pin a default collection, or schedule a default file
+- the user wants the built-in universe/timeline playlist pack
+
+Do not use this skill when:
+
+- the user wants a one-off custom builder query
+- the user wants a hand-written overlay body
+- the user wants a custom playlist with their own builder choice
+
+## Variable Types
+
+Think in three buckets:
+
+- key toggles
+  - `use_<key>`
+  - key-specific visibility overrides
+- file-wide overrides
+  - `collection_order`
+  - `schedule`
+  - `libraries`
+  - `radarr_add_missing`
+- structural/default-pack controls
+  - `use_separator`
+  - `collection_section`
+  - `data`
+
+## Collection Defaults
+
+Use collection defaults for:
+
+- actor / director / writer / producer packs
+- chart packs like IMDb, Trakt, TMDb, Letterboxd, Tautulli, anime charts
+- genre, studio, country, decade, year, seasonal, streaming, awards, and similar built-in packs
+
+Important rules:
+
+- most default collection files use separators
+- `use_separator: false` can be set at library level or per default call
+- `collection_section` changes where that default family sorts in Plex
+- `data` is the usual deep-tuning payload when a default supports richer custom input
+
+## Overlay Defaults
+
+Use overlay defaults when:
+
+- the user wants built-in resolution, audio, ratings, status, ribbon, studio, or similar packs
+
+Important rules:
+
+- overlay alignment and color variables are often shared across many overlay defaults
+- do not invent raw `overlays:` bodies when the user only asked for a default call
+- overlay scheduling happens at the library level with `schedule_overlays`, not per overlay file
+
+## Default Playlists
+
+Use default playlists when:
+
+- the user wants built-in timeline or universe playlists like MCU, Star Trek, Star Wars, Pokémon, or X-Men
+
+Important rules:
+
+- built-in default playlist calls belong under root `playlist_files:`
+- the built-in default playlist assumes `Movies` and `TV Shows` unless `libraries` is overridden
+- `use_<key>` works for enabling or disabling specific built-in playlists
+
+## Pushback Rules
+
+Push back and route away when:
+
+- the user asks for a custom collection builder query instead of a built-in pack
+- the user wants raw overlay placement logic instead of a built-in overlay call
+- the user tries to place defaults inside a standalone collection or overlay file
+- the requested tweak is not documented for that default
+
+## Embedded Examples
+
+### Collection default with per-key and file-wide variables
 
 ```yaml
 libraries:
-  Movies:
+  TV Shows:
     collection_files:
       - default: imdb
         template_variables:
@@ -43,9 +141,11 @@ libraries:
           visible_library_top: true
           visible_home_top: true
           visible_shared_top: true
+          collection_order: alpha
+          schedule: weekly(wednesday)
 ```
 
-## Example overlay defaults
+### Overlay default
 
 ```yaml
 libraries:
@@ -53,31 +153,52 @@ libraries:
     overlay_files:
       - default: resolution
         template_variables:
-          use_480p: false
           use_edition: false
           horizontal_align: left
           vertical_align: top
           back_color: "#00000000"
 ```
 
-## When to push back
+### Default playlist pack
 
-- If the user wants a shape not supported by a default, say so and route to `kometa-custom-overlays` or `kometa-custom-collections`.
-- If the user tries to place `template_variables` inside a standalone custom collection or overlay file that does not define templates, call that out.
+```yaml
+playlist_files:
+  - default: playlist
+    template_variables:
+      libraries: Movies, TV Shows
+      use_mcu: true
+      use_xmen: false
+      radarr_add_missing: true
+```
 
-## Good local references
+## Local References
 
+Read only what matches the request:
+
+- `references/cards/defaults--core.md`
+- `references/cards/defaults--collections-deep.md`
+- `references/cards/defaults--playlist-deep.md`
 - `references/cards/defaults--guide.md`
 - `references/cards/defaults--overlay_variables.md`
 - `references/cards/defaults--overlay_text_variables.md`
-- `examples/community/full/BSM-Elf/config_with_full_overlays.yml`
 
-## Review checklist
+Use these tiny examples first:
 
-- Is the default being called from the correct file-reference list?
-- Are template variables attached to the list entry, not misplaced deeper in the file?
-- Is the request about a built-in default or actually a custom overlay/collection?
+- `examples/gold/gold-default-imdb-call.yml`
+- `examples/gold/gold-default-resolution-call.yml`
+- `examples/gold/gold-default-playlist-call.yml`
 
-## Stopping condition
+## Review Checklist
 
-Finish when the default call and variable overrides are valid-looking and the user understands whether the behavior is inherited or customized.
+- is the `default:` call placed under the right file-reference list?
+- are `template_variables` attached to the default call instead of being buried in the wrong place?
+- is the request still a built-in default use case, or has it crossed into custom-file territory?
+- if a playlist default is requested, is it placed at root `playlist_files:`?
+
+## Stopping Condition
+
+Finish when:
+
+- the default call is in the right file type
+- key-specific versus file-wide behavior is clear
+- any unsupported customization is called out instead of guessed

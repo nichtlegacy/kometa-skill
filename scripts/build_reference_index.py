@@ -61,6 +61,123 @@ CARD_TARGETS = {
 }
 
 CUSTOM_CARD_CONTENT = {
+    "config--file-blocks.md": """# Config File Blocks
+
+- Canon: `docs/config/files.md`, `docs/config/playlists.md`
+
+## Location Types
+
+- `file`: one local YAML file
+- `folder`: all local YAML files in a directory
+- `url`: direct raw YAML URL
+- `default`: built-in Kometa default
+- `git`: path in Community-Configs
+- `repo`: path in a configured custom repo
+
+## Block Attributes
+
+- `template_variables`: pass variables into templates used by that file
+- `schedule`: schedule a collection, metadata, or playlist file block
+- `asset_directory`: asset path just for that file block
+
+## Hard Rule
+
+- overlay files cannot be individually scheduled; use library `schedule_overlays` instead
+""",
+    "config--libraries-deep.md": """# Config Libraries Deep
+
+- Canon: `docs/config/libraries.md`
+
+## High-Value Library Attributes
+
+- `collection_files`
+- `metadata_files`
+- `overlay_files`
+- `operations`
+- `template_variables`
+- `schedule`
+- `language`
+- `remove_overlays`
+- `report_path`
+
+## Practical Rules
+
+- library mapping names should match Plex library names unless `library_name` overrides them
+- library `template_variables` flow into every file in that library
+- `schedule` at library level gates the whole library run
+- `remove_overlays: true` is cleanup behavior, not a normal steady-state default
+""",
+    "defaults--core.md": """# Defaults Core
+
+- Scope: built-in `default:` references only
+- Canon: `docs/defaults/guide.md`, `docs/defaults/collections.md`, `docs/defaults/playlist.md`
+
+## Use Defaults When
+
+- user wants built-in collection, overlay, or playlist packs
+- user wants to toggle built-in keys on or off
+- user wants shared `template_variables` without writing custom files
+
+## Hard Rules
+
+- call defaults from `collection_files`, `overlay_files`, or `playlist_files`
+- `template_variables` in this style are for defaults; custom files do not gain this behavior automatically
+- per-key variables like `use_top` or `visible_library_top` target one key
+- file-wide variables like `collection_order` or `schedule` affect the whole default file
+
+## Good Default Questions
+
+- Is the user customizing one built-in key or the whole pack?
+- Does the user actually need a custom collection/overlay file instead?
+- Does the target belong under a library block or root `playlist_files`?
+""",
+    "defaults--collections-deep.md": """# Default Collections Deep
+
+- Canon: `docs/defaults/guide.md`, `docs/defaults/collections.md`
+
+## High-Value Variables
+
+- `use_<key>`: enable or disable one generated collection
+- `visible_library_<key>`, `visible_home_<key>`, `visible_shared_<key>`: pin behavior for one key
+- `collection_order`: file-wide order override for the default file
+- `schedule`: file-wide schedule override for the default file
+- `collection_section`: move a default file's sort section
+- `use_separator`: toggle separators globally per library or per default call
+- `data`: structured file-specific payload for defaults that expose rich tuning
+
+## Separator Rules
+
+- most default collection files use separators
+- `use_separator: false` can be set at library level or per default call
+- chart and award separators are their own files; other separators usually ride with their file
+
+## Ordering Rules
+
+- defaults often encode `sort_title` through `collection_section`
+- changing `collection_section` changes where the whole default section sits in Plex
+- use file-wide `collection_order` only when the default explicitly supports it
+""",
+    "defaults--playlist-deep.md": """# Default Playlist Deep
+
+- Canon: `docs/defaults/playlist.md`
+
+## What It Does
+
+- built-in `default: playlist` creates timeline / universe playlists
+- assumes `Movies` and `TV Shows` unless `libraries` is overridden
+
+## High-Value Variables
+
+- `use_<key>`: turn specific built-in playlists on or off
+- `libraries`: override the default library names
+- `radarr_add_missing`: send missing items to Radarr when the default supports it
+
+## Rules
+
+- this belongs under root `playlist_files:`, not under a library
+- this is still a default call, not a custom `playlists:` file
+- if the user wants a custom builder or custom naming, route to the playlist skill instead
+""",
     "collections--core.md": """# Collection Core
 
 - Scope: standalone `collections:` files only
@@ -251,6 +368,173 @@ sort_title: +10_My Ranked Collection
 - `list_days` and `list_size` are the main knobs
 - `sync_mode: sync` plus `collection_order: custom` usually fits because these lists are ranked and moving
 - Tautulli can be combined with another builder, but say clearly when ranking source order stops being the only signal
+""",
+    "metadata--matching.md": """# Metadata Matching
+
+- Canon: `docs/files/metadata.md`
+
+## Matching Order Of Preference
+
+- `mapping_id` when the user has a stable TMDb, TVDb, or IMDb identifier
+- `match.title` plus `year` when titles are ambiguous
+- exact entry name only when ambiguity risk is low
+
+## Movie Match Details
+
+- movie matches support `mapping_id`, `title`, `year`, `edition`, `edition_contains`, `blank_edition`
+- use lists for multiple acceptable titles when naming drift exists in Plex
+
+## Show Match Details
+
+- show matches support `mapping_id`, `title`, and `year`
+- use `tmdb_show` when a library movie should map to TMDb show metadata
+
+## Safety Rule
+
+- if the user gives a common title with no year or ID, call out ambiguity instead of pretending the match is safe
+""",
+    "metadata--hierarchy.md": """# Metadata Hierarchy
+
+- Canon: `docs/files/metadata.md`
+
+## Nested Shapes
+
+- show-level edits can contain `seasons:`
+- each season block can contain `episodes:`
+- music artists can contain `albums:`, which can contain `tracks:`
+
+## Practical Rules
+
+- keep season and episode edits nested under the show entry
+- use season numbers or episode numbers where possible
+- use track numbers or track titles when appropriate for music
+- metadata files edit existing items; they do not build sets of items
+
+## Common Mistakes
+
+- putting `collections:` at top level instead of `metadata:`
+- putting season edits at top level
+- using builder keys like `tmdb_list` inside metadata files
+""",
+    "playlists--core.md": """# Playlist Core
+
+- Canon: `docs/files/playlists.md`, `docs/config/playlists.md`
+
+## File Boundary
+
+- custom playlist files use top-level `playlists:`
+- config wiring uses root `playlist_files:`
+- playlists are not configured inside `libraries:`
+
+## Hard Rules
+
+- one builder per playlist entry
+- `libraries` is required
+- `sync_to_users`, `exclude_users`, and `delete_playlist` are playlist-level controls
+- playlists can use builders, filters, settings, and updates, but still only one builder source per playlist
+
+## Good Uses
+
+- chronological cross-library viewing orders
+- named list sync for one or many users
+- server-owner plus shared-user sync control
+""",
+    "dynamic--core.md": """# Dynamic Collections Core
+
+- Canon: `docs/files/dynamic.md`, `docs/files/dynamic_types.md`
+
+## Mental Model
+
+- one `dynamic_collections:` entry fans out into many normal collections
+- `type` chooses the source of keys
+- optional `data` configures types that need extra input
+- generated collections use either the default template for that type or a custom `template`
+
+## Key Vocabulary
+
+- `key`: raw dynamic value, often an ID or source value
+- `key_name`: display name after overrides and prefix/suffix cleanup
+- `title_format`: final naming template for generated collections
+
+## Best Levers
+
+- `exclude` and `include`: prune what gets generated
+- `addons`: merge multiple keys into one parent collection
+- `key_name_override`, `remove_prefix`, `remove_suffix`, `title_override`: naming cleanup
+- `template_variables`: per-key template tuning, with `default` as a fallback
+""",
+    "dynamic--types.md": """# Dynamic Types Deep
+
+- Canon: `docs/files/dynamic_types.md`
+
+## High-Value Types
+
+- `tmdb_collection`: build franchise collections from items already in the library
+- `tmdb_popular_people`: build actor/person collections from TMDb popular people
+- `genre`, `country`, `network`, `decade`, `year`: classic library-driven fan-out
+- `imdb_awards`: year-based awards collections with `event_id`, `starting`, and `ending`
+- `letterboxd_user_lists`: build collections from one or more Letterboxd users' lists
+
+## Data Rules
+
+- some types do not use `data`
+- some types require `data`, often as a number or dictionary
+- if the type needs external provider access, call that out before acting like it is self-contained
+
+## Template Rule
+
+- default templates are fine for basic fan-out
+- switch to a custom template when the user needs different builders, different sorting, or different metadata updates per generated collection
+""",
+    "templates--core.md": """# Templates Core
+
+- Canon: `docs/files/templates.md`
+
+## Where Templates Apply
+
+- collections
+- playlists
+- metadata files
+- overlay files
+
+## High-Value Controls
+
+- `default`: set fallback values for template variables
+- `optional`: drop template-driven attributes when a variable is not provided
+- `conditionals`: derive variables from other variables
+- `move_prefix`: normalize sorting for collection or playlist names
+- `external_templates`: import template definitions from another file
+
+## Hard Rules
+
+- templates cannot nest `template` calls
+- `default` and `optional` cannot be used on the same variable
+- if a user wants defaults-style `template_variables`, do not confuse that with general templates
+""",
+    "overlays--core.md": """# Overlays Core
+
+- Canon: `docs/files/overlays.md`, `docs/kometa/guides/overlays.md`, `docs/defaults/overlays.md`
+
+## Hard Rules
+
+- `overlays:` appears once at top level in an overlay file
+- overlays are computed at the whole-library level
+- overlay files that should stack must run in the same Kometa run
+- do not schedule overlay files individually; use library `schedule_overlays`
+
+## Runtime Realities
+
+- `reapply_overlays: true` increases runtime and image bloat
+- `remove_overlays: true` is for cleanup
+- changing poster art outside Kometa can confuse overlay state
+- asset directories are the safest source of truth for clean art
+
+## Good Uses
+
+- text overlays
+- image overlays
+- weighted ribbon/status stacks
+- season or episode overlays via `builder_level`
 """,
 }
 

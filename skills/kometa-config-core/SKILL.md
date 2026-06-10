@@ -1,8 +1,8 @@
 ---
 name: kometa-config-core
-description: Use whenever the user needs `config.yml` created, repaired, or explained, including connector setup, library wiring, file references, root settings, schedules, operations, and playlist file references. Use this skill aggressively for any Kometa request that mentions `config.yml` or top-level service credentials.
+description: Use whenever the user needs `config.yml` created, repaired, or explained, including connectors, library mappings, file blocks, root settings, file schedules, library schedules, overlay scheduling, operations, and root playlist wiring. Use this skill aggressively for any Kometa request that mentions `config.yml` or top-level service setup.
 metadata:
-  short-description: Build and review Kometa config.yml files
+  short-description: Build and review deep Kometa config.yml files
 ---
 
 # Kometa Config Core
@@ -13,42 +13,81 @@ Own `config.yml` and nothing else.
 
 - Produce or review valid-looking `config.yml`.
 - Wire libraries to collection, metadata, overlay, and playlist files.
-- Keep collection bodies, overlays, and metadata edits out of this file.
+- Keep collection, overlay, metadata, and playlist bodies out of this file.
 
-## Output contract
+## Output Contract
 
-Return:
+Always return:
 
 1. YAML for `config.yml`
-2. 2-5 short bullets explaining the shape
-3. Caveats for required secrets, external connectors, and file path placeholders
+2. 2-5 short bullets explaining the structure
+3. Caveats for required secrets, downstream dependencies, and file path placeholders
 
-## Belongs here
+## File Boundary
 
-- `plex`, `tmdb`, `trakt`, `mdblist`, `tautulli`, `radarr`, `sonarr`
+Belongs here:
+
+- global connectors such as `plex`, `tmdb`, `trakt`, `mdblist`, `tautulli`, `radarr`, `sonarr`
 - root `settings`
 - root `playlist_files`
 - `libraries`
 - library-level `collection_files`, `metadata_files`, `overlay_files`
-- library `operations`
-- library-level schedules around file references
+- library-level `operations`
+- file-block attributes like `template_variables`, `schedule`, `asset_directory`
 
-## Does not belong here
+Does not belong here:
 
 - raw `collections:` bodies
 - raw `overlays:` bodies
-- raw `metadata:` item edit bodies
+- raw `metadata:` edit bodies
 - raw `playlists:` bodies
 
-## Rules
+## Hard Rules
 
-- Use `playlist_files` at root indentation, never under a library.
-- When the user wants local files, prefer `- file: config/<path>.yml`.
-- When the user wants defaults, use `- default: <name>` and only add `template_variables` if asked or clearly needed.
-- Keep secrets blank or explicit placeholders.
-- If a builder in later files needs Trakt, MDBList, OMDb, or similar, mention that dependency in caveats.
+- `playlist_files` is root-level, never under a library
+- overlay files cannot be individually scheduled; use library `schedule_overlays`
+- collection, metadata, and playlist file blocks can use `schedule`
+- keep secrets blank or explicit placeholders
+- if later files rely on Trakt, MDBList, Tautulli, Radarr, or Sonarr, mention that dependency in caveats
 
-## Minimal skeleton
+## File Block Rules
+
+Supported location types to prefer when relevant:
+
+- `file`
+- `folder`
+- `url`
+- `default`
+- `git`
+- `repo`
+
+Use these by intent:
+
+- local repo path: `file`
+- many local YAMLs in one folder: `folder`
+- raw hosted YAML: `url`
+- built-in defaults: `default`
+- official community config repo path: `git`
+- custom external repo path: `repo`
+
+## Scheduling Rules
+
+Know the level:
+
+- file-block `schedule`: collection / metadata / playlist files
+- library `schedule`: whole library run
+- library `schedule_overlays`: all overlays for that library
+
+Do not invent per-overlay-file scheduling.
+
+## Library Rules
+
+- library mapping name should match the Plex library name unless `library_name` overrides it
+- library `template_variables` apply to every templated file in that library
+- `remove_overlays: true` is a cleanup action, not a normal default
+- `report_path` is valid when the user wants a report file path
+
+## Minimal Skeleton
 
 ```yaml
 libraries:
@@ -64,13 +103,14 @@ tmdb:
   apikey: TMDB_API_KEY_HERE
 ```
 
-## Multi-library example
+## Multi-Library Example
 
 ```yaml
 libraries:
   Movies:
     collection_files:
       - file: config/collections/movies.yml
+        schedule: weekly(friday)
     metadata_files:
       - file: config/metadata/movies.yml
     overlay_files:
@@ -78,16 +118,19 @@ libraries:
         template_variables:
           horizontal_align: left
           vertical_align: top
+    operations:
+      mass_critic_rating_update: imdb
   TV Shows:
     collection_files:
       - file: config/collections/shows.yml
     overlay_files:
       - default: network
+    schedule_overlays: weekly(saturday)
 playlist_files:
   - file: config/playlists/shared.yml
+    schedule: weekly(sunday)
 settings:
   cache: true
-  cache_expiration: 60
 plex:
   url: http://plex:32400
   token: PLEX_TOKEN_HERE
@@ -98,21 +141,37 @@ trakt:
   client_secret: TRAKT_CLIENT_SECRET_HERE
 ```
 
-## Good local references
+## Local References
 
-- `examples/official/official-minimal-config.yml`
-- `examples/community/full/0x5f3/_config.yml`
-- `examples/community/full/BSM-Elf/config_with_full_overlays.yml`
+Read only what matches the request:
 
-## Review checklist
+- `references/cards/config--overview.md`
+- `references/cards/config--file_types.md`
+- `references/cards/config--files.md`
+- `references/cards/config--file-blocks.md`
+- `references/cards/config--libraries.md`
+- `references/cards/config--libraries-deep.md`
+- `references/cards/config--playlists.md`
+- `references/cards/config--schedule.md`
 
-- Is this really `config.yml` and not a collection or overlay file?
-- Are playlist files at root level?
-- Are library names actual Plex library mapping names?
-- Are file references under the correct library?
-- Are required connectors present for the downstream builders?
+Use these examples first:
 
-## Stopping condition
+- `examples/gold/gold-config-minimal.yml`
+- `examples/gold/gold-library-wiring.yml`
+- `examples/gold/gold-default-playlist-call.yml`
 
-Finish when the user has a clean `config.yml` shape and all non-config bodies have been kept out of it.
+## Review Checklist
 
+- is this really `config.yml` and not another file type?
+- are playlist files at root level?
+- are file references under the correct library?
+- is schedule applied at the correct level?
+- are required connectors present for downstream builders and operations?
+
+## Stopping Condition
+
+Finish when:
+
+- the user has a clean `config.yml` shape
+- file blocks are on the right level
+- all non-config bodies have been kept out of the file

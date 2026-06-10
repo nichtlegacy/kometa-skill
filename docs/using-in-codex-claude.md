@@ -76,6 +76,24 @@ Use one collections card and one gold snippet first.
 Explain collection_order, sync_mode, and any provider dependency.
 ```
 
+### Generate metadata safely
+
+```text
+Use kometa-metadata-files.
+Target file type: metadata file.
+Edit Avatar: The Last Airbender season titles and one episode summary.
+Prefer mapping_id or explicit title/year matching when ambiguity exists.
+```
+
+### Generate dynamic collections
+
+```text
+Use kometa-dynamic-collections.
+Target file type: collection file.
+Create dynamic Oscar winner collections by year.
+Explain the type, required data block, and naming behavior.
+```
+
 ### Review broken YAML
 
 ```text
@@ -108,6 +126,7 @@ For review tasks, the model should return:
 - `examples/gold/`
   - smallest teaching snippets
   - includes deeper collection snippets for TMDb, Trakt, IMDb, Plex, Tautulli, multi-builder, and operations-only flows
+  - also includes defaults, metadata hierarchy, playlist sync, dynamic types, and template grounding snippets
 - `examples/community/curated/`
   - compact real-world examples
 - `examples/community/full/`

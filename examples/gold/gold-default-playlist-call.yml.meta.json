@@ -1,0 +1,9 @@
+{
+  "kind": "official-gold",
+  "name": "gold-default-playlist-call",
+  "source_path": "docs/defaults/playlist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/playlist.md",
+  "tags": [
+    "default-playlist"
+  ]
+}

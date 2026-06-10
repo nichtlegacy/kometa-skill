@@ -1,8 +1,8 @@
 ---
 name: kometa-custom-overlays
-description: Use whenever the user wants a custom Kometa overlay file, text or image overlays, queue-based placement, Plex search targeting, status ribbons, year badges, resolution markers, or wants overlay YAML reviewed or repaired. Use this skill for any request that should produce an `overlays:` file rather than a default reference.
+description: Use whenever the user wants a custom Kometa overlay file, text or image overlays, queue-based placement, weighted overlay stacks, season or episode overlays, Plex search targeting, status ribbons, year badges, resolution markers, or wants overlay YAML reviewed or repaired. Use this skill for any request that should produce an `overlays:` file rather than a default reference.
 metadata:
-  short-description: Build and review custom Kometa overlay files
+  short-description: Build and review deep Kometa overlay files
 ---
 
 # Kometa Custom Overlays
@@ -12,39 +12,78 @@ Own standalone overlay files.
 ## Goal
 
 - Produce valid-looking `overlays:` files with correct top-level structure.
-- Keep overlay-specific warnings explicit, especially schedule and image-bloat pitfalls.
+- Keep whole-library overlay behavior explicit.
+- Warn about runtime, image bloat, and art-source pitfalls.
 
-## Output contract
+## Output Contract
 
-Return:
+Always return:
 
 1. YAML for an overlay file
-2. 2-5 short bullets on targeting and placement
-3. Caveats for scheduling, `reapply_overlays`, artwork churn, and required linked config
+2. 2-5 short bullets on targeting, placement, and stacking behavior
+3. Caveats for scheduling, `reapply_overlays`, image bloat, and required linked config
 
-## Belongs here
+## File Boundary
+
+Belongs here:
 
 - `overlays:`
 - `queues:`
 - overlay-local `templates`
-- builders such as `plex_search`, `plex_all`, or other overlay targeting logic
-- overlay style keys like `horizontal_align`, `vertical_offset`, `back_color`, `font_size`
+- `external_templates`
+- builders such as `plex_search`, `plex_all`, and overlay targeting logic
+- overlay style keys such as alignments, offsets, colors, fonts, and weights
 
-## Does not belong here
+Does not belong here:
 
 - `overlay_files:` references from `config.yml`
 - top-level connectors
-- collection builders for normal collections
+- collection-only builder guidance
 
-## Hard rules
+## Hard Rules
 
-- `overlays:` appears once at top level.
-- Multiple overlays that should coexist must run in the same Kometa run.
-- Do not recommend separate schedules for overlays that are meant to stack.
-- Default `reapply_overlays` guidance should be conservative; call out that forcing reapply increases runtime and image bloat.
-- Prefer transparent PNG-oriented assumptions for image overlays unless the user says otherwise.
+- `overlays:` appears once at top level
+- overlays are computed at the whole-library level
+- overlays that should coexist must run in the same Kometa run
+- do not recommend individual overlay-file schedules; use library `schedule_overlays`
+- `reapply_overlays: true` should be discouraged unless there is a specific reason
 
-## Example text overlay
+## Runtime Rules
+
+- all overlay coordinates assume standard poster or background sizes
+- transparent PNG-style image assumptions are safest
+- changing art directly in Plex after overlays are applied can confuse overlay state
+- asset directories are the safest clean-art source of truth
+- `remove_overlays: true` is cleanup behavior, not a normal steady-state recommendation
+
+## Decision Rules
+
+Use this skill when:
+
+- the user wants raw `overlays:` YAML
+- the user wants custom text or image overlays
+- the user wants weighted or stacked overlay behavior
+- the user wants season or episode overlays via `builder_level`
+
+Do not use this skill when:
+
+- the user only needs a built-in overlay default call
+
+## Placement Rules
+
+- put style attributes under `overlay:` when defining the overlay body
+- use `horizontal_align`, `vertical_align`, `horizontal_offset`, and `vertical_offset` together
+- use queue and weight concepts when multiple overlays compete for the same space
+
+## Targeting Rules
+
+- `plex_all: true` is valid for broad overlays
+- `plex_search` is best for targeted overlays and nested logic
+- if using season or episode overlays, call out `builder_level`
+
+## Embedded Examples
+
+### Text overlay
 
 ```yaml
 overlays:
@@ -63,7 +102,7 @@ overlays:
     plex_all: true
 ```
 
-## Example targeted overlay
+### Targeted overlay
 
 ```yaml
 overlays:
@@ -84,19 +123,49 @@ overlays:
         resolution: 4K
 ```
 
-## Good local references
+### Season-level default-style targeting idea
+
+```yaml
+overlays:
+  season-hdr:
+    builder_level: season
+    overlay:
+      name: text(HDR)
+      horizontal_align: right
+      vertical_align: top
+    plex_search:
+      all:
+        hdr: true
+```
+
+## Local References
+
+Read only what matches the request:
 
 - `references/cards/files--overlays.md`
-- `examples/community/full/Adam-Pope/Movies/overlay_years.yml`
-- `examples/community/full/BSM-Elf/kometa/overlays/Movies_Overlays.yml`
+- `references/cards/overlays--core.md`
+- `references/cards/defaults--overlays.md`
+- `references/cards/templates--core.md`
+- `references/cards/kometa--guides--overlays.md`
 
-## Review checklist
+Use these examples first:
 
-- Does the file start with `overlays:`?
-- Are placement keys nested under `overlay:` where needed?
-- Is the selector under the overlay entry, not at top level?
-- Is the user accidentally asking for a default overlay reference instead of a custom overlay file?
+- `examples/gold/gold-custom-year-overlay.yml`
+- `examples/gold/gold-custom-resolution-overlay.yml`
+- `examples/gold/gold-default-resolution-call.yml`
 
-## Stopping condition
+## Review Checklist
 
-Finish when the file is clearly an overlay file, the placement is understandable, and the user has been warned about overlay run behavior.
+- does the file start with `overlays:`?
+- are placement keys nested under `overlay:` where needed?
+- is the selector under the overlay entry, not at top level?
+- is the user accidentally asking for a default overlay reference instead of a custom overlay file?
+- does the answer imply unsafe overlay scheduling behavior?
+
+## Stopping Condition
+
+Finish when:
+
+- the file is clearly an overlay file
+- placement and targeting are understandable
+- the user has been warned about whole-library overlay behavior

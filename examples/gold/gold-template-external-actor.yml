@@ -1,0 +1,7 @@
+external_templates:
+  - file: config/my_templates.yml
+collections:
+  Bruce Lee:
+    template:
+      name: Actor
+      person: 19429

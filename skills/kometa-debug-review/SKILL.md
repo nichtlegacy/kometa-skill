@@ -42,6 +42,8 @@ If a section has no issue, say `none`.
 - trying to combine multiple builders in a playlist
 - using default-only `template_variables` as if they work everywhere
 - Trakt or MDBList builders with no matching connector in `config.yml`
+- dynamic collections missing required `type` or `data`
+- metadata edits placed at the wrong hierarchy level for seasons, episodes, albums, or tracks
 
 ## Review rules
 
@@ -89,6 +91,8 @@ Diagnosis:
 - `evals/fixtures/broken-config-file-boundary.yml`
 - `evals/fixtures/broken-overlay-nesting.yml`
 - `evals/fixtures/broken-metadata-top-level.yml`
+- `evals/fixtures/broken-collection-shape.yml`
+- `evals/fixtures/broken-playlist-multi-builder.yml`
 - `references/cards/kometa--yaml.md`
 
 ## Stopping condition
