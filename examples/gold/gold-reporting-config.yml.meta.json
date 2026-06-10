@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-reporting-config",
+  "source_path": "docs/config/libraries.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/libraries.md",
+  "tags": [
+    "reporting",
+    "config-minimal"
+  ]
+}

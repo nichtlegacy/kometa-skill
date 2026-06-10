@@ -33,6 +33,7 @@ Belongs here:
 - `libraries`
 - library-level `collection_files`, `metadata_files`, `overlay_files`
 - library-level `operations`
+- library-level `report_path`, `remove_overlays`, `reapply_overlays`, `reset_overlays`
 - file-block attributes like `template_variables`, `schedule`, `asset_directory`
 
 Does not belong here:
@@ -86,6 +87,29 @@ Do not invent per-overlay-file scheduling.
 - library `template_variables` apply to every templated file in that library
 - `remove_overlays: true` is a cleanup action, not a normal default
 - `report_path` is valid when the user wants a report file path
+
+## Operations Rules
+
+- `operations:` belongs under the library, not under root `settings`
+- a single operations block is the normal default
+- a YAML list of operation blocks is valid when each block needs its own `schedule`
+- `assets_for_all` and `assets_for_all_collections` are the important switches for item art and unmanaged collection art
+- `mass_poster_update` and `mass_background_update` are powerful but risky around overlays
+- `metadata_backup`, `split_duplicates`, `genre_mapper`, and rating sync operations are valid library-level tools
+
+## Asset And Poster Workflow
+
+- safest overlay workflow: `asset_directory` + `prioritize_assets: true` + `assets_for_all: true`
+- asset images become clean-art source of truth when overlays run
+- `reapply_overlays: true` is a repair knob, not a steady-state recommendation
+- `mass_poster_update` can reset art and trigger repeated overlay uploads, so call out image-bloat risk
+
+## Reporting Rules
+
+- keep `report_path` on the library block
+- keep `save_report`, `show_missing`, `show_filtered`, and `show_unfiltered` under root or library `settings`
+- `only_filter_missing` and `missing_only_released` are for missing-item handling, not for changing the built collection itself
+- report-heavy runs can be expensive on large libraries
 
 ## Minimal Skeleton
 
@@ -141,6 +165,35 @@ trakt:
   client_secret: TRAKT_CLIENT_SECRET_HERE
 ```
 
+## Asset-First Overlay Example
+
+```yaml
+libraries:
+  Movies:
+    overlay_files:
+      - default: resolution
+    operations:
+      assets_for_all: true
+settings:
+  asset_directory: config/assets
+  asset_folders: true
+  prioritize_assets: true
+```
+
+## Report-Aware Library Example
+
+```yaml
+libraries:
+  Movies:
+    report_path: config/reports/movies.yml
+    operations:
+      split_duplicates: true
+settings:
+  save_report: true
+  show_missing: true
+  show_filtered: false
+```
+
 ## Local References
 
 Read only what matches the request:
@@ -151,14 +204,19 @@ Read only what matches the request:
 - `references/cards/config--file-blocks.md`
 - `references/cards/config--libraries.md`
 - `references/cards/config--libraries-deep.md`
+- `references/cards/config--operations.md`
+- `references/cards/config--reports.md`
 - `references/cards/config--playlists.md`
 - `references/cards/config--schedule.md`
+- `references/cards/kometa--guides--assets.md`
 
 Use these examples first:
 
 - `examples/gold/gold-config-minimal.yml`
 - `examples/gold/gold-library-wiring.yml`
 - `examples/gold/gold-default-playlist-call.yml`
+- `examples/gold/gold-asset-first-overlay-config.yml`
+- `examples/gold/gold-reporting-config.yml`
 
 ## Review Checklist
 
@@ -166,6 +224,9 @@ Use these examples first:
 - are playlist files at root level?
 - are file references under the correct library?
 - is schedule applied at the correct level?
+- are operations under the library and not under `settings`?
+- is `report_path` on the library rather than root `settings`?
+- does the overlay or poster workflow create avoidable image bloat?
 - are required connectors present for downstream builders and operations?
 
 ## Stopping Condition

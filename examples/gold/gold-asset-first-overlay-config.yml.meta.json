@@ -1,0 +1,11 @@
+{
+  "kind": "official-gold",
+  "name": "gold-asset-first-overlay-config",
+  "source_path": "docs/kometa/guides/assets.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/assets.md",
+  "tags": [
+    "asset-workflow",
+    "overlay-workflow",
+    "library-operations"
+  ]
+}

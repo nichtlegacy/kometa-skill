@@ -107,6 +107,53 @@ CUSTOM_CARD_CONTENT = {
 - `schedule` at library level gates the whole library run
 - `remove_overlays: true` is cleanup behavior, not a normal steady-state default
 """,
+    "config--operations.md": """# Config Operations
+
+- Canon: `docs/config/operations.md`, `docs/config/libraries.md`
+
+## Core Shape
+
+- `operations:` belongs under a library block in `config.yml`
+- one block is fine for steady-state runs
+- a YAML list of blocks is valid when each block needs its own `schedule`
+
+## High-Value Operation Families
+
+- asset scan: `assets_for_all`, `assets_for_all_collections`
+- rating and field sync: `mass_audience_rating_update`, `mass_critic_rating_update`, `mass_content_rating_update`, `mass_genre_update`
+- poster/background sync: `mass_poster_update`, `mass_background_update`
+- cleanup and repair: `split_duplicates`, `delete_collections`
+- library export and scale: `metadata_backup`, `plex_bulk_edit_batch_size`
+- Arr-wide actions: `radarr_add_all`, `sonarr_add_all`, remove-by-tag operations
+
+## Practical Rules
+
+- item art from the asset directory needs `assets_for_all: true`
+- `mass_poster_update` plus overlays can create image bloat if it resets posters every run
+- `metadata_backup` is for generating or maintaining a metadata file, not a collection file
+- use `plex_bulk_edit_batch_size` on large libraries when mass operations are heavy
+""",
+    "config--reports.md": """# Config Reports
+
+- Canon: `docs/config/libraries.md`, `docs/config/settings.md`, `docs/files/settings.md`
+
+## Reporting Levers
+
+- `report_path`: library-level destination for the YAML report file
+- `save_report`: whether missing, added, removed, and filtered report data is written
+- `show_missing`: print missing items during runs
+- `show_filtered`: print items removed by filters
+- `show_unfiltered`: print items that survived filtering
+- `only_filter_missing`: only apply supported filters to missing-item handling
+- `missing_only_released`: exclude unreleased items from missing handling
+
+## Practical Rules
+
+- keep `report_path` under the library, not under root `settings:`
+- `save_report` and `show_missing` can be expensive on big libraries
+- collection and playlist definitions can override reporting toggles, but not `report_path`
+- use `only_filter_missing` when filters should gate Radarr/Sonarr missing-item pushes rather than the built collection itself
+""",
     "defaults--core.md": """# Defaults Core
 
 - Scope: built-in `default:` references only
@@ -247,6 +294,28 @@ collection_order: custom
 sync_mode: sync
 sort_title: +10_My Ranked Collection
 ```
+""",
+    "collections--reporting.md": """# Collection Reporting And Reruns
+
+- Canon: `docs/files/settings.md`, `docs/config/settings.md`
+
+## High-Value Definition Toggles
+
+- `save_report`
+- `show_missing`
+- `show_filtered`
+- `show_unfiltered`
+- `only_filter_missing`
+- `missing_only_released`
+- `run_again`
+- `build_collection: false`
+
+## Practical Rules
+
+- these settings can live on a collection definition
+- `report_path` does not belong here; it belongs in the library config
+- `run_again: true` is useful when missing items are sent to Radarr or Sonarr first
+- `build_collection: false` is valid when the real goal is labels, Arr actions, or cleanup workflows
 """,
     "collections--provider-tmdb.md": """# TMDb Collections
 
@@ -685,6 +754,53 @@ sort_title: +10_My Ranked Collection
 - image overlays
 - weighted ribbon/status stacks
 - season or episode overlays via `builder_level`
+""",
+    "overlays--clean-art.md": """# Overlay Clean Art Workflow
+
+- Canon: `docs/kometa/guides/overlays.md`, `docs/kometa/guides/assets.md`, `docs/files/overlays.md`
+
+## Source Of Truth
+
+- safest steady-state workflow: asset directory plus overlays
+- with asset art present, Kometa uses that asset as clean art
+- without asset art, Kometa backs up clean posters under `config/overlays/LIBRARY_NAME Original Posters/`
+
+## Practical Rules
+
+- to swap artwork after overlays exist, prefer dropping new art into the asset directory
+- pair that with `assets_for_all: true` and `prioritize_assets: true`
+- `reapply_overlays: true` is a temporary repair knob, not a normal default
+- `mass_poster_update` can reset art and trigger fresh overlay uploads, so use carefully around overlays
+- if Plex art was changed manually, removing the `Overlay` label from the item can force Kometa to treat it as clean art again
+""",
+    "logs--reading.md": """# Logs Reading
+
+- Canon: `docs/kometa/logs.md`, `docs/kometa/guides/overlays.md`
+
+## Read In This Order
+
+- version header near the top
+- `[CRITICAL]` lines
+- `[ERROR]` lines
+- relevant item lines immediately above the error
+
+## Common Pattern Mapping
+
+- `trakt_list requires Trakt to be configured`
+  - missing connector in `config.yml`
+- `Playlist Error: Library: XYZ not defined`
+  - wrong Plex library name or missing library reference
+- `Overlay Error: This item's poster already has an Overlay`
+  - Plex returned already-overlaid art; manual clean art or asset workflow fix needed
+- `cannot identify image file ... Original Posters`
+  - clean-art backup is corrupt or unreadable
+- `Overlay Update Not Needed`
+  - success path, not an error
+
+## Review Output
+
+- classify whether the failure is wrong file type, wrong nesting, missing dependency, or unsafe workflow
+- when the log points to config, give the smallest config snippet that would fix it
 """,
 }
 

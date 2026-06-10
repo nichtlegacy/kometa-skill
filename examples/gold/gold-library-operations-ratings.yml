@@ -1,0 +1,10 @@
+libraries:
+  Movies:
+    operations:
+      plex_bulk_edit_batch_size: 500
+      mass_audience_rating_update:
+        - mdb
+        - mdb_average
+      mass_critic_rating_update:
+        - imdb
+        - omdb

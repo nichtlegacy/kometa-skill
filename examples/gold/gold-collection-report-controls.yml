@@ -1,0 +1,8 @@
+collections:
+  Missing Recent Sci-Fi:
+    trakt_list: https://trakt.tv/users/example/lists/sci-fi
+    missing_only_released: true
+    only_filter_missing: true
+    show_missing: true
+    show_filtered: true
+    save_report: true

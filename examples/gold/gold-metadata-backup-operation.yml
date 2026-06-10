@@ -1,0 +1,7 @@
+libraries:
+  Movies:
+    operations:
+      metadata_backup:
+        path: config/backups/movies.yml
+        sync_tags: true
+        add_blank_entries: false

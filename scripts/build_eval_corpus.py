@@ -42,6 +42,35 @@ collections:
     trakt_list: https://trakt.tv/users/example/lists/mixed
     imdb_list: https://www.imdb.com/list/ls000000001/
 """,
+    "broken-report-path-placement.yml": """settings:
+  report_path: config/reports/movies.yml
+libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml
+""",
+    "risky-overlay-bloat-config.yml": """libraries:
+  Movies:
+    overlay_files:
+      - default: resolution
+    reapply_overlays: true
+    operations:
+      mass_poster_update:
+        source: tmdb
+settings:
+  asset_directory: config/assets
+  prioritize_assets: false
+""",
+    "log-trakt-missing-config.log": """| Loading Collection File: config/collections/trending.yml                                            |
+|                                                                                                    |
+| Top Heist Movies                                                                                   |
+[ERROR] Collection Error: trakt_list requires Trakt to be configured                                 |
+""",
+    "log-overlay-already-overlaid.log": """| Loading Overlay File: config/overlays/movies.yml                                                   |
+|                                                                                                    |
+| The Expanse - Season 01                                                                            |
+[ERROR] Overlay Error: This item's poster already has an Overlay. There is no Kometa setting to change; manual attention required.
+""",
 }
 
 PROMPTS = [
@@ -298,6 +327,54 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-library-operations-block",
+        "skill": "kometa-config-core",
+        "prompt": "Create a config.yml snippet for a Movies library that enables assets_for_all, assets_for_all_collections, metadata_backup, split_duplicates, and an audience rating sync from IMDb.",
+        "expected_output": "A library config snippet with operations under the right level.",
+        "files": [],
+        "assertions": [
+            {"name": "uses operations at library level", "type": "contains_all", "strings": ["libraries:", "Movies:", "operations:"]},
+            {"name": "uses asset and cleanup operations", "type": "contains_all", "strings": ["assets_for_all: true", "assets_for_all_collections: true", "split_duplicates: true"]},
+            {"name": "uses metadata backup or rating sync", "type": "contains_any", "strings": ["metadata_backup:", "mass_audience_rating_update:", "imdb"]},
+        ],
+    },
+    {
+        "id": "generate-asset-first-overlay-config",
+        "skill": "kometa-config-core",
+        "prompt": "Create a config.yml snippet for an asset-first overlay workflow with a Movies library, resolution overlays, an asset directory, and prioritized clean art.",
+        "expected_output": "A config snippet that wires overlay files and asset settings safely.",
+        "files": [],
+        "assertions": [
+            {"name": "wires overlays at library level", "type": "contains_all", "strings": ["libraries:", "overlay_files:"]},
+            {"name": "uses asset-first settings", "type": "contains_all", "strings": ["asset_directory:", "prioritize_assets: true"]},
+            {"name": "enables item asset scan", "type": "contains_any", "strings": ["assets_for_all: true", "assets_for_all_collections: true"]},
+        ],
+    },
+    {
+        "id": "generate-reporting-config",
+        "skill": "kometa-config-core",
+        "prompt": "Create a config.yml snippet that saves a Movies report to config/reports/movies.yml and turns on missing-item reporting while keeping filtered-item logs quiet.",
+        "expected_output": "A config snippet with report_path under the library and report toggles in settings.",
+        "files": [],
+        "assertions": [
+            {"name": "uses report path", "type": "contains_all", "strings": ["libraries:", "Movies:", "report_path: config/reports/movies.yml"]},
+            {"name": "uses reporting toggles", "type": "contains_all", "strings": ["save_report:", "show_missing:"]},
+            {"name": "quiets filtered or unfiltered logs", "type": "contains_any", "strings": ["show_filtered: false", "show_unfiltered: false"]},
+        ],
+    },
+    {
+        "id": "generate-collection-report-controls",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a collection file that reports missing items, shows filtered items, and only applies supported filters to missing unreleased items.",
+        "expected_output": "A collection file using collection-level reporting toggles correctly.",
+        "files": [],
+        "assertions": [
+            {"name": "has collection root", "type": "contains_all", "strings": ["collections:"]},
+            {"name": "uses report toggles", "type": "contains_all", "strings": ["show_missing:", "show_filtered:", "save_report:"]},
+            {"name": "uses missing-item controls", "type": "contains_any", "strings": ["only_filter_missing: true", "missing_only_released: true"]},
+        ],
+    },
+    {
         "id": "generate-metadata-edit",
         "skill": "kometa-metadata-files",
         "prompt": "Create a metadata file that matches The Matrix and updates summary, labels, and audience rating.",
@@ -415,6 +492,54 @@ PROMPTS = [
             {"name": "uses review sections", "type": "contains_all", "strings": ["Target file type", "wrong nesting", "fixed YAML"]},
             {"name": "identifies playlist file", "type": "contains_any", "strings": ["playlist file", "playlists:"]},
             {"name": "calls out one builder rule", "type": "contains_any", "strings": ["one builder", "multiple builders", "ordering is inherited from the builder"]},
+        ],
+    },
+    {
+        "id": "review-broken-report-placement",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the broken report fixture and explain why the report setting is in the wrong place.",
+        "expected_output": "A diagnosis that moves report_path to the library block.",
+        "files": ["evals/fixtures/broken-report-path-placement.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["Target file type", "wrong nesting", "fixed YAML"]},
+            {"name": "calls out report path placement", "type": "contains_any", "strings": ["report_path", "library", "settings"]},
+            {"name": "keeps target as config", "type": "contains_any", "strings": ["config.yml"]},
+        ],
+    },
+    {
+        "id": "review-risky-overlay-bloat-config",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the risky overlay workflow fixture and explain the unsafe assumptions even if the YAML is structurally valid.",
+        "expected_output": "A diagnosis that flags reapply plus poster resets as an unsafe overlay workflow.",
+        "files": ["evals/fixtures/risky-overlay-bloat-config.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out overlay bloat risk", "type": "contains_any", "strings": ["reapply_overlays", "mass_poster_update", "image bloat"]},
+            {"name": "mentions asset-first fix", "type": "contains_any", "strings": ["asset_directory", "prioritize_assets", "assets_for_all"]},
+        ],
+    },
+    {
+        "id": "read-log-missing-trakt-config",
+        "skill": "kometa-debug-review",
+        "prompt": "Read the Kometa log fixture and explain the root cause, missing dependency, and smallest config area that needs to be added.",
+        "expected_output": "A diagnosis that recognizes a missing Trakt connector from the log text.",
+        "files": ["evals/fixtures/log-trakt-missing-config.log"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["missing dependency", "fixed YAML"]},
+            {"name": "identifies trakt dependency", "type": "contains_any", "strings": ["Trakt", "trakt:", "config.yml"]},
+            {"name": "does not misclassify as nesting", "type": "contains_any", "strings": ["collection file", "config.yml", "builder requires"]},
+        ],
+    },
+    {
+        "id": "read-log-overlay-already-overlaid",
+        "skill": "kometa-debug-review",
+        "prompt": "Read the overlay log fixture and explain what happened, why it is not fixed by toggling random settings, and what clean-art workflow should be used instead.",
+        "expected_output": "A diagnosis that recognizes already-overlaid source art and points to clean-art remediation.",
+        "files": ["evals/fixtures/log-overlay-already-overlaid.log"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "identifies already overlaid art", "type": "contains_any", "strings": ["already has an Overlay", "clean art", "asset directory"]},
+            {"name": "points away from random setting flips", "type": "contains_any", "strings": ["manual", "Overlay label", "poster"]},
         ],
     },
     {

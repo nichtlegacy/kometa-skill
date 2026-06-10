@@ -25,12 +25,19 @@ fixed YAML
 
 If a section has no issue, say `none`.
 
+If the input is a log excerpt rather than YAML:
+
+- still use the same sections
+- put the smallest relevant fix snippet under `fixed YAML`
+- if the log proves the issue is operational rather than structural, `fixed YAML` can be `none`
+
 ## Goal
 
 - Name the intended file type.
 - Catch wrong top-level keys and wrong indentation.
 - Catch valid YAML that sits in the wrong Kometa file.
 - Catch missing connector setup for builders.
+- Read log excerpts and map them back to the real config or clean-art problem.
 
 ## High-frequency failures
 
@@ -44,14 +51,28 @@ If a section has no issue, say `none`.
 - Trakt or MDBList builders with no matching connector in `config.yml`
 - dynamic collections missing required `type` or `data`
 - metadata edits placed at the wrong hierarchy level for seasons, episodes, albums, or tracks
+- `report_path` placed under root `settings:` instead of the library
+- `reapply_overlays: true` left on with poster-reset workflows
+- overlay failures caused by already-overlaid art or corrupt backup posters
 
 ## Review rules
 
 - First decide intended file type.
+- First decide if the input is YAML or logs.
 - Then validate top-level keys for that file type.
 - Then validate nesting.
 - Then validate external dependency assumptions.
+- Then validate runtime and workflow assumptions like overlay bloat or bad clean-art handling.
 - Then provide the smallest corrected YAML that addresses the real issue.
+
+## Log review rules
+
+- Read `[CRITICAL]` first, then `[ERROR]`
+- Use the item line above the error when it narrows the scope
+- `trakt_list requires Trakt to be configured` means missing dependency, not bad nesting
+- `This item's poster already has an Overlay` means clean-art workflow failure, not a random setting toggle problem
+- `cannot identify image file ... Original Posters` points to corrupt or unreadable clean-art backups
+- `Overlay Update Not Needed` is a success message, not a failure
 
 ## Broken config example
 
@@ -93,8 +114,14 @@ Diagnosis:
 - `evals/fixtures/broken-metadata-top-level.yml`
 - `evals/fixtures/broken-collection-shape.yml`
 - `evals/fixtures/broken-playlist-multi-builder.yml`
+- `evals/fixtures/broken-report-path-placement.yml`
+- `evals/fixtures/risky-overlay-bloat-config.yml`
+- `evals/fixtures/log-trakt-missing-config.log`
+- `evals/fixtures/log-overlay-already-overlaid.log`
 - `references/cards/kometa--yaml.md`
+- `references/cards/logs--reading.md`
+- `references/cards/overlays--clean-art.md`
 
 ## Stopping condition
 
-Finish when the user has a concrete diagnosis and a smallest corrected YAML snippet in the right file type.
+Finish when the user has a concrete diagnosis, the failure mode is classified clearly, and the smallest real fix is shown.

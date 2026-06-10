@@ -56,6 +56,15 @@ Does not belong here:
 - asset directories are the safest clean-art source of truth
 - `remove_overlays: true` is cleanup behavior, not a normal steady-state recommendation
 
+## Clean Art Workflow
+
+- with asset art present, the asset becomes Kometa's clean-art source of truth
+- without asset art, Kometa relies on backup posters under `config/overlays/LIBRARY_NAME Original Posters/`
+- safest art-swap workflow: add new poster to the asset directory, keep `prioritize_assets: true`, and run overlays normally
+- `reapply_overlays: true` should be temporary and explicit
+- `mass_poster_update` can reset art before overlays and is a common image-bloat trap
+- if Plex art was changed manually, removing the `Overlay` label from the item can help Kometa treat it as clean art again
+
 ## Decision Rules
 
 Use this skill when:
@@ -138,6 +147,26 @@ overlays:
         hdr: true
 ```
 
+### Queue-safe badge stack
+
+```yaml
+queues:
+  left_badges:
+    horizontal_align: left
+    vertical_align: top
+
+overlays:
+  hdr:
+    queue: left_badges
+    weight: 100
+    overlay:
+      name: text(HDR)
+      back_color: "#00000099"
+    plex_search:
+      all:
+        hdr: true
+```
+
 ## Local References
 
 Read only what matches the request:
@@ -147,12 +176,16 @@ Read only what matches the request:
 - `references/cards/defaults--overlays.md`
 - `references/cards/templates--core.md`
 - `references/cards/kometa--guides--overlays.md`
+- `references/cards/overlays--clean-art.md`
+- `references/cards/kometa--guides--assets.md`
 
 Use these examples first:
 
 - `examples/gold/gold-custom-year-overlay.yml`
 - `examples/gold/gold-custom-resolution-overlay.yml`
 - `examples/gold/gold-default-resolution-call.yml`
+- `examples/gold/gold-asset-first-overlay-config.yml`
+- `examples/gold/gold-remove-overlay-label-season.yml`
 
 ## Review Checklist
 
@@ -161,6 +194,8 @@ Use these examples first:
 - is the selector under the overlay entry, not at top level?
 - is the user accidentally asking for a default overlay reference instead of a custom overlay file?
 - does the answer imply unsafe overlay scheduling behavior?
+- does the advice protect clean art or does it casually recommend `reapply_overlays`?
+- does the wider workflow need asset-directory guidance even if the output file itself is only `overlays:`?
 
 ## Stopping Condition
 

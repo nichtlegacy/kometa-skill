@@ -1,0 +1,7 @@
+libraries:
+  Movies:
+    operations:
+      mass_poster_update:
+        source: tmdb
+        language: xx
+        ignore_overlays: true

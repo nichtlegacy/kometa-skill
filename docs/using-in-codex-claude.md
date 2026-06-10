@@ -94,6 +94,25 @@ Create dynamic Oscar winner collections by year.
 Explain the type, required data block, and naming behavior.
 ```
 
+### Generate asset-first overlay wiring
+
+```text
+Use kometa-config-core.
+Target file type: config.yml.
+Build the smallest asset-first overlay workflow for Movies.
+Use asset_directory, prioritize_assets, and the needed library operations.
+Call out any image-bloat traps.
+```
+
+### Review logs
+
+```text
+Use kometa-debug-review.
+Read this Kometa log excerpt.
+Classify the problem as wrong file type, wrong nesting, missing dependency, or unsafe assumption.
+If config is the fix, show the smallest relevant YAML only.
+```
+
 ### Review broken YAML
 
 ```text
@@ -126,7 +145,7 @@ For review tasks, the model should return:
 - `examples/gold/`
   - smallest teaching snippets
   - includes deeper collection snippets for TMDb, Trakt, IMDb, Plex, Tautulli, multi-builder, and operations-only flows
-  - also includes defaults, metadata hierarchy, playlist sync, dynamic types, and template grounding snippets
+  - also includes defaults, metadata hierarchy, playlist sync, dynamic types, template grounding, asset-first overlay wiring, library operations, and report-control snippets
 - `examples/community/curated/`
   - compact real-world examples
 - `examples/community/full/`
@@ -137,3 +156,10 @@ For review tasks, the model should return:
 ## Practical rule
 
 If the model starts inventing large Kometa files from scratch, stop and give it one card plus one gold snippet first.
+
+For operations, assets, reports, and logs, the best pair is usually one of:
+
+- `references/cards/config--operations.md` + `examples/gold/gold-library-operations-ratings.yml`
+- `references/cards/overlays--clean-art.md` + `examples/gold/gold-asset-first-overlay-config.yml`
+- `references/cards/config--reports.md` + `examples/gold/gold-reporting-config.yml`
+- `references/cards/logs--reading.md` + one file from `evals/fixtures/*.log`

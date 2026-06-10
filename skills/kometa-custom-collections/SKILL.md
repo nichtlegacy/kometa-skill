@@ -114,6 +114,13 @@ Hard rule:
 - `smart_label` is the right tool when the user wants a Plex smart collection driven by third-party builder results
 - `delete_not_scheduled: true` is useful for seasonal or rotating collections
 
+## Reporting And Rerun Toggles
+
+- collection-level `save_report`, `show_missing`, `show_filtered`, and `show_unfiltered` are valid
+- `only_filter_missing` and `missing_only_released` tune missing-item handling, especially for Arr pushes
+- `run_again: true` is valid when the first run sends missing items to Radarr or Sonarr
+- `report_path` does not belong here; it belongs in the library config
+
 ## Provider Playbook
 
 ### TMDb
@@ -361,6 +368,7 @@ Read only the relevant reference card for the job:
 
 - core shape: `references/cards/collections--core.md`
 - ordering: `references/cards/collections--ordering.md`
+- reporting and reruns: `references/cards/collections--reporting.md`
 - provider cards: `references/cards/collections--provider-*.md`
 - template mechanics: `references/cards/templates--core.md`, `references/cards/templates--variables.md`, `references/cards/templates--external.md`
 
@@ -368,7 +376,7 @@ Use these tiny examples for prompt grounding:
 
 - mainline: `gold-tmdb-discover-sci-fi`, `gold-trakt-list-smart-label`, `gold-imdb-search-heist`, `gold-plex-smart-filter-unwatched`, `gold-tautulli-popular-30d`
 - long-tail: `gold-tvdb-arrowverse`, `gold-mdblist-weekly-top`, `gold-letterboxd-90s-endings`, `gold-anidb-tag-anime`, `gold-anilist-current-season`, `gold-mal-top-action`, `gold-sonarr-tag-series`, `gold-boxofficemojo-worldwide`
-- template/ops: `gold-template-external-actor`, `gold-template-conditional`, `gold-radarr-tag-operations`
+- template/ops: `gold-template-external-actor`, `gold-template-conditional`, `gold-radarr-tag-operations`, `gold-collection-report-controls`, `gold-remove-overlay-label-season`
 
 ## Stopping Condition
 

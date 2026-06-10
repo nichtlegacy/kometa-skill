@@ -1,0 +1,11 @@
+libraries:
+  Movies:
+    overlay_files:
+      - default: resolution
+    reapply_overlays: true
+    operations:
+      mass_poster_update:
+        source: tmdb
+settings:
+  asset_directory: config/assets
+  prioritize_assets: false

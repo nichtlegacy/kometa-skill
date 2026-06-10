@@ -727,6 +727,121 @@ collections:
       align: center
 """,
     },
+    {
+        "name": "gold-asset-first-overlay-config",
+        "kind": "official-gold",
+        "source_path": "docs/kometa/guides/assets.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/assets.md",
+        "tags": ["asset-workflow", "overlay-workflow", "library-operations"],
+        "content": """libraries:
+  Movies:
+    overlay_files:
+      - default: resolution
+    operations:
+      assets_for_all: true
+settings:
+  asset_directory: config/assets
+  asset_folders: true
+  prioritize_assets: true
+""",
+    },
+    {
+        "name": "gold-library-operations-ratings",
+        "kind": "official-gold",
+        "source_path": "docs/config/operations.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/operations.md",
+        "tags": ["library-operations", "ratings-workflow"],
+        "content": """libraries:
+  Movies:
+    operations:
+      plex_bulk_edit_batch_size: 500
+      mass_audience_rating_update:
+        - mdb
+        - mdb_average
+      mass_critic_rating_update:
+        - imdb
+        - omdb
+""",
+    },
+    {
+        "name": "gold-mass-poster-textless",
+        "kind": "official-gold",
+        "source_path": "docs/config/operations.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/operations.md",
+        "tags": ["library-operations", "poster-workflow"],
+        "content": """libraries:
+  Movies:
+    operations:
+      mass_poster_update:
+        source: tmdb
+        language: xx
+        ignore_overlays: true
+""",
+    },
+    {
+        "name": "gold-metadata-backup-operation",
+        "kind": "official-gold",
+        "source_path": "docs/config/operations.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/operations.md",
+        "tags": ["library-operations", "metadata-backup"],
+        "content": """libraries:
+  Movies:
+    operations:
+      metadata_backup:
+        path: config/backups/movies.yml
+        sync_tags: true
+        add_blank_entries: false
+""",
+    },
+    {
+        "name": "gold-reporting-config",
+        "kind": "official-gold",
+        "source_path": "docs/config/libraries.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/libraries.md",
+        "tags": ["reporting", "config-minimal"],
+        "content": """libraries:
+  Movies:
+    report_path: config/reports/movies.yml
+settings:
+  save_report: true
+  show_missing: true
+  show_filtered: false
+  show_unfiltered: false
+""",
+    },
+    {
+        "name": "gold-collection-report-controls",
+        "kind": "official-gold",
+        "source_path": "docs/files/settings.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/settings.md",
+        "tags": ["reporting", "collection-settings"],
+        "content": """collections:
+  Missing Recent Sci-Fi:
+    trakt_list: https://trakt.tv/users/example/lists/sci-fi
+    missing_only_released: true
+    only_filter_missing: true
+    show_missing: true
+    show_filtered: true
+    save_report: true
+""",
+    },
+    {
+        "name": "gold-remove-overlay-label-season",
+        "kind": "official-gold",
+        "source_path": "docs/kometa/guides/overlays.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/overlays.md",
+        "tags": ["overlay-workflow", "collection-settings"],
+        "content": """collections:
+  Remove Overlay Labels:
+    build_collection: false
+    builder_level: season
+    item_label.remove: Overlay
+    plex_search:
+      all:
+        season_label: Overlay
+        title: NAME OF SHOW HERE
+""",
+    },
 ]
 
 
