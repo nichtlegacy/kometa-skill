@@ -590,6 +590,143 @@ collections:
       person: 19429
 """,
     },
+    {
+        "name": "gold-tvdb-arrowverse",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/tvdb/list.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tvdb/list.md",
+        "tags": ["tvdb-builder", "collection-ordering"],
+        "content": """collections:
+  Arrowverse:
+    tvdb_list_details: https://www.thetvdb.com/lists/arrowverse
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-mdblist-weekly-top",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/mdblist/list.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/mdblist/list.md",
+        "tags": ["mdblist-builder", "collection-ordering"],
+        "content": """collections:
+  Top Movies of The Week:
+    mdblist_list:
+      url: https://mdblist.com/lists/linaspurinis/top-watched-movies-of-the-week
+      sort_by: imdbrating.desc
+      limit: 10
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-letterboxd-90s-endings",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/letterboxd/list.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/letterboxd/list.md",
+        "tags": ["letterboxd-builder", "collection-ordering"],
+        "content": """collections:
+  Vulture’s 101 Best Movie Endings From the 90s:
+    letterboxd_list_details:
+      url: https://letterboxd.com/brianformo/list/vultures-101-best-movie-endings/
+      year: 1990-1999
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-anilist-current-season",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/anilist/search.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anilist/search.md",
+        "tags": ["anilist-builder", "anime-builder"],
+        "content": """collections:
+  Current Anime Season:
+    anilist_search:
+      season: current
+      year:
+      sort_by: popular
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-anidb-tag-anime",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/anidb/overview.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anidb/overview.md",
+        "tags": ["anidb-builder", "anime-builder"],
+        "content": """collections:
+  Pirates Anime:
+    anidb_tag_name: Pirates
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-mal-top-action",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/myanimelist/search.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/search.md",
+        "tags": ["mal-builder", "anime-builder"],
+        "content": """collections:
+  Top Action Anime:
+    mal_search:
+      limit: 100
+      sort_by: score.desc
+      genre: Action
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-sonarr-tag-series",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/sonarr/taglist.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/sonarr/taglist.md",
+        "tags": ["sonarr-builder", "arr-operations"],
+        "content": """collections:
+  Sonarr Tag1 and Tag2 Series:
+    sonarr_taglist: tag1, tag2
+""",
+    },
+    {
+        "name": "gold-boxofficemojo-worldwide",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/boxofficemojo/world.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/boxofficemojo/world.md",
+        "tags": ["boxofficemojo-builder", "collection-ordering"],
+        "content": """collections:
+  Worldwide Box Office This Year:
+    mojo_world:
+      year: current
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-template-conditional",
+        "kind": "official-gold",
+        "source_path": "docs/files/templates.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/templates.md",
+        "tags": ["template-conditional"],
+        "content": """templates:
+  CustomTemplate:
+    conditionals:
+      offset:
+        default: 15
+        conditions:
+          - align.exists: false
+            value: 150
+          - align: center
+            value: 0
+collections:
+  Example:
+    template:
+      name: CustomTemplate
+      align: center
+""",
+    },
 ]
 
 

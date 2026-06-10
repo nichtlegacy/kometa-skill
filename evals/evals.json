@@ -1,6 +1,6 @@
 {
   "skill_name": "kometa-skill-library",
-  "generated_from_curated_examples": 0,
+  "generated_from_curated_examples": 20,
   "evals": [
     {
       "id": "generate-minimal-movies-config",
@@ -401,6 +401,303 @@
           "strings": [
             "sync_mode: sync",
             "collection_order: custom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-tvdb-list-collection",
+      "prompt": "Create a collection file from a TVDb list and pull list details into the collection metadata.",
+      "expected_output": "A collection file that uses a TVDb list details builder with ranked settings.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses tvdb builder",
+          "type": "contains_any",
+          "strings": [
+            "tvdb_list:",
+            "tvdb_list_details:"
+          ]
+        },
+        {
+          "name": "uses collection root",
+          "type": "contains_all",
+          "strings": [
+            "collections:"
+          ]
+        },
+        {
+          "name": "uses ranked settings",
+          "type": "contains_all",
+          "strings": [
+            "collection_order: custom",
+            "sync_mode: sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-mdblist-collection",
+      "prompt": "Create a collection file from an MDBList top movies list sorted by IMDb rating with a limit of 10.",
+      "expected_output": "A collection file that uses mdblist_list with sort_by and limit.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses mdblist builder",
+          "type": "contains_all",
+          "strings": [
+            "mdblist_list:"
+          ]
+        },
+        {
+          "name": "uses mdblist object shape",
+          "type": "contains_any",
+          "strings": [
+            "url:",
+            "sort_by:",
+            "limit: 10"
+          ]
+        },
+        {
+          "name": "preserves ranked order",
+          "type": "contains_all",
+          "strings": [
+            "collection_order: custom",
+            "sync_mode: sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-letterboxd-collection",
+      "prompt": "Create a collection file from a Letterboxd list, but only keep 1990s entries and import list details.",
+      "expected_output": "A collection file that uses a Letterboxd details builder with a year filter.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses letterboxd details builder",
+          "type": "contains_any",
+          "strings": [
+            "letterboxd_list_details:",
+            "letterboxd_list:"
+          ]
+        },
+        {
+          "name": "uses letterboxd filter",
+          "type": "contains_any",
+          "strings": [
+            "year: 1990-1999",
+            "limit:"
+          ]
+        },
+        {
+          "name": "uses ranked settings",
+          "type": "contains_all",
+          "strings": [
+            "collection_order: custom",
+            "sync_mode: sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-anilist-collection",
+      "prompt": "Create a collection file for the current anime season using AniList search sorted by popularity.",
+      "expected_output": "A collection file that uses anilist_search with season-aware fields.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses anilist search",
+          "type": "contains_all",
+          "strings": [
+            "anilist_search:"
+          ]
+        },
+        {
+          "name": "uses season or anime fields",
+          "type": "contains_any",
+          "strings": [
+            "season:",
+            "year:",
+            "sort_by: popular"
+          ]
+        },
+        {
+          "name": "uses ranked settings",
+          "type": "contains_all",
+          "strings": [
+            "collection_order: custom",
+            "sync_mode: sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-anidb-collection",
+      "prompt": "Create a collection file for pirate-themed anime using AniDB tags.",
+      "expected_output": "A collection file that uses an AniDB tag builder in a ranked collection shape.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses anidb builder",
+          "type": "contains_any",
+          "strings": [
+            "anidb_tag_name:",
+            "anidb_tag:",
+            "anidb_relation:"
+          ]
+        },
+        {
+          "name": "uses collection root",
+          "type": "contains_all",
+          "strings": [
+            "collections:"
+          ]
+        },
+        {
+          "name": "uses ranked settings",
+          "type": "contains_any",
+          "strings": [
+            "collection_order: custom",
+            "sync_mode: sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-mal-collection",
+      "prompt": "Create a collection file for top action anime using MyAnimeList search and sort by score descending.",
+      "expected_output": "A collection file that uses mal_search with genre and score ordering.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses mal search",
+          "type": "contains_all",
+          "strings": [
+            "mal_search:"
+          ]
+        },
+        {
+          "name": "uses mal search criteria",
+          "type": "contains_any",
+          "strings": [
+            "genre: Action",
+            "sort_by: score.desc",
+            "limit:"
+          ]
+        },
+        {
+          "name": "uses ranked settings",
+          "type": "contains_all",
+          "strings": [
+            "collection_order: custom",
+            "sync_mode: sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-template-based-collection",
+      "prompt": "Create a collection file that imports an external template and uses it for an actor collection.",
+      "expected_output": "A collection file that uses external_templates and a template call correctly.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses external templates",
+          "type": "contains_all",
+          "strings": [
+            "external_templates:",
+            "file:"
+          ]
+        },
+        {
+          "name": "uses template call",
+          "type": "contains_all",
+          "strings": [
+            "template:",
+            "name:"
+          ]
+        },
+        {
+          "name": "stays in collection file shape",
+          "type": "contains_all",
+          "strings": [
+            "collections:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-boxofficemojo-collection",
+      "prompt": "Create a collection file for this year's worldwide box office using BoxOfficeMojo.",
+      "expected_output": "A collection file that uses a BoxOfficeMojo ranked builder.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses mojo builder",
+          "type": "contains_any",
+          "strings": [
+            "mojo_world:",
+            "mojo_domestic:",
+            "mojo_all_time:"
+          ]
+        },
+        {
+          "name": "uses chart argument",
+          "type": "contains_any",
+          "strings": [
+            "year: current",
+            "chart:"
+          ]
+        },
+        {
+          "name": "uses ranked settings",
+          "type": "contains_any",
+          "strings": [
+            "collection_order: custom",
+            "sync_mode: sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-sonarr-tag-collection",
+      "prompt": "Create a collection file for Sonarr series tagged anime, and mention the Sonarr dependency.",
+      "expected_output": "A collection file that uses sonarr_taglist in a valid collection shape.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses sonarr tag builder",
+          "type": "contains_all",
+          "strings": [
+            "collections:",
+            "sonarr_taglist:"
+          ]
+        },
+        {
+          "name": "stays in collection shape",
+          "type": "forbids_all",
+          "strings": [
+            "\nlibraries:\n",
+            "\nplaylists:\n"
+          ]
+        },
+        {
+          "name": "names dependency in caveats likely",
+          "type": "contains_any",
+          "strings": [
+            "Sonarr",
+            "dependency",
+            "config"
           ]
         }
       ]

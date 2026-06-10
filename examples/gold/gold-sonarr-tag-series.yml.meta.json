@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-sonarr-tag-series",
+  "source_path": "docs/files/builders/sonarr/taglist.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/sonarr/taglist.md",
+  "tags": [
+    "sonarr-builder",
+    "arr-operations"
+  ]
+}

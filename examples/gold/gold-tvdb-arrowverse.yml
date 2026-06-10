@@ -1,0 +1,5 @@
+collections:
+  Arrowverse:
+    tvdb_list_details: https://www.thetvdb.com/lists/arrowverse
+    collection_order: custom
+    sync_mode: sync

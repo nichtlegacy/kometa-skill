@@ -1,0 +1,15 @@
+templates:
+  CustomTemplate:
+    conditionals:
+      offset:
+        default: 15
+        conditions:
+          - align.exists: false
+            value: 150
+          - align: center
+            value: 0
+collections:
+  Example:
+    template:
+      name: CustomTemplate
+      align: center

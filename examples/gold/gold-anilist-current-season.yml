@@ -1,0 +1,8 @@
+collections:
+  Current Anime Season:
+    anilist_search:
+      season: current
+      year:
+      sort_by: popular
+    collection_order: custom
+    sync_mode: sync

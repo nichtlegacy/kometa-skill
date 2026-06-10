@@ -369,6 +369,117 @@ sort_title: +10_My Ranked Collection
 - `sync_mode: sync` plus `collection_order: custom` usually fits because these lists are ranked and moving
 - Tautulli can be combined with another builder, but say clearly when ranking source order stops being the only signal
 """,
+    "collections--provider-tvdb.md": """# TVDb Collections
+
+- Canon: `docs/files/builders/tvdb/overview.md`, `docs/files/builders/tvdb/list.md`
+- Best for: TVDb lists, user lists, and direct TVDb movie/show anchors
+
+## Reliable Patterns
+
+- `tvdb_list`
+- `tvdb_list_details`
+- `tvdb_show`
+- `tvdb_movie`
+
+## Rules
+
+- `sync_mode: sync` plus `collection_order: custom` is the usual list default
+- `tvdb_list_details` can import details from the first list
+- TVDb list URLs and user-list URLs both work
+""",
+    "collections--provider-mdblist.md": """# MDBList Collections
+
+- Canon: `docs/files/builders/mdblist/overview.md`, `docs/files/builders/mdblist/list.md`
+- Best for: ranked aggregator lists and rich cross-source sort orders
+
+## Reliable Patterns
+
+- `mdblist_list: <url>`
+- `mdblist_list` object with `url`, `limit`, and `sort_by`
+
+## Rules
+
+- multiple values are supported only as a YAML list, not a comma string
+- use `collection_order: custom` if MDBList sorting should be preserved in Plex
+- MDBList freshness can lag behind upstream sites
+- external mirrored lists may depend on API-key ownership or public external-list settings
+""",
+    "collections--provider-letterboxd.md": """# Letterboxd Collections
+
+- Canon: `docs/files/builders/letterboxd/overview.md`, `docs/files/builders/letterboxd/list.md`
+- Best for: curated movie lists, watched-film pulls, reviewed-film pulls, and owner-note filtering
+
+## Reliable Patterns
+
+- `letterboxd_list`
+- `letterboxd_list_details`
+- `letterboxd_user_films`
+- `letterboxd_user_reviews`
+
+## Rules
+
+- movie-only source
+- `limit` is strongly recommended on broad film-search style URLs
+- `year`, `rating`, and `note` filters can be applied directly to the builder
+- `collection_order: custom` plus `sync_mode: sync` is the safe ranked default
+""",
+    "collections--provider-anime.md": """# Anime Collections
+
+- Canon: `docs/files/builders/anidb/overview.md`, `docs/files/builders/anilist/overview.md`, `docs/files/builders/myanimelist/overview.md`
+- Best for: anime-specific discovery, seasonal charts, relation graphs, and user-list workflows
+
+## Provider Selection
+
+- AniDB: IDs, relation graphs, tags, tag names
+- AniList: richer search, trends, popular, top rated, studios, user lists, relations
+- MyAnimeList: top charts, seasonal lists, search, popularity, and user lists
+
+## Rules
+
+- MyAnimeList config is required for MAL builders
+- AniList and MAL chart/search results usually want `sync_mode: sync` plus `collection_order: custom`
+- AniDB relation/ID builders are stronger for franchise graph pulls than broad discovery
+- MAL search supports AND via commas and OR via pipes on some fields
+""",
+    "collections--provider-arr.md": """# Arr Collections
+
+- Canon: `docs/files/builders/radarr/overview.md`, `docs/files/builders/sonarr/overview.md`
+- Best for: local Arr-managed subsets, tag-based grouping, and operations-first workflows
+
+## Reliable Patterns
+
+- `radarr_all`
+- `radarr_taglist`
+- `sonarr_all`
+- `sonarr_taglist`
+
+## Rules
+
+- Radarr config is required for Radarr builders
+- Sonarr config is required for Sonarr builders
+- empty tag values mean “items without tags”
+- these builders pair well with `build_collection: false` when the real goal is labeling or Arr actions
+""",
+    "collections--provider-boxofficemojo.md": """# BoxOfficeMojo Collections
+
+- Canon: `docs/files/builders/boxofficemojo/overview.md`
+- Best for: box-office charts and record-style movie collections
+
+## Reliable Patterns
+
+- `mojo_world`
+- `mojo_domestic`
+- `mojo_international`
+- `mojo_all_time`
+- `mojo_never`
+- `mojo_record`
+
+## Rules
+
+- movie-only source
+- these builders are naturally ranked, so `collection_order: custom` is usually right
+- some use `year`, some use `chart`; match the builder's documented input shape
+""",
     "metadata--matching.md": """# Metadata Matching
 
 - Canon: `docs/files/metadata.md`
@@ -510,6 +621,45 @@ sort_title: +10_My Ranked Collection
 - templates cannot nest `template` calls
 - `default` and `optional` cannot be used on the same variable
 - if a user wants defaults-style `template_variables`, do not confuse that with general templates
+""",
+    "templates--variables.md": """# Template Variables Deep
+
+- Canon: `docs/files/templates.md`
+
+## Main Controls
+
+- `default`
+- `optional`
+- `conditionals`
+- `move_prefix`
+
+## Hard Rules
+
+- a variable cannot be both `default` and `optional`
+- a conditional variable cannot also be declared under `default` or `optional`
+- setting a variable to `null` can make it optional per call
+
+## Conditional Matching
+
+- plain key: equals static value or is in the static list
+- `.not`: must not equal those values
+- `.exists`: tests whether a variable was passed
+""",
+    "templates--external.md": """# External Templates
+
+- Canon: `docs/files/templates.md`, `docs/config/files.md`
+
+## Pattern
+
+- define `templates:` in one file
+- import them with `external_templates:`
+- call them from collections, playlists, metadata files, or overlays
+
+## Rules
+
+- `external_templates` uses normal file-block mechanics
+- imported template names must match exactly
+- this is best when multiple files should share one builder or formatting skeleton
 """,
     "overlays--core.md": """# Overlays Core
 

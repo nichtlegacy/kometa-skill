@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-boxofficemojo-worldwide",
+  "source_path": "docs/files/builders/boxofficemojo/world.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/boxofficemojo/world.md",
+  "tags": [
+    "boxofficemojo-builder",
+    "collection-ordering"
+  ]
+}

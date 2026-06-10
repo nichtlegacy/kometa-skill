@@ -1,0 +1,7 @@
+collections:
+  Vulture’s 101 Best Movie Endings From the 90s:
+    letterboxd_list_details:
+      url: https://letterboxd.com/brianformo/list/vultures-101-best-movie-endings/
+      year: 1990-1999
+    collection_order: custom
+    sync_mode: sync

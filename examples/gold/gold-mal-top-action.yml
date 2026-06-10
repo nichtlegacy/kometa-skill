@@ -1,0 +1,8 @@
+collections:
+  Top Action Anime:
+    mal_search:
+      limit: 100
+      sort_by: score.desc
+      genre: Action
+    collection_order: custom
+    sync_mode: sync

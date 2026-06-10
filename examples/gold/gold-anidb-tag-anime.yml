@@ -1,0 +1,5 @@
+collections:
+  Pirates Anime:
+    anidb_tag_name: Pirates
+    collection_order: custom
+    sync_mode: sync

@@ -1,0 +1,8 @@
+collections:
+  Top Movies of The Week:
+    mdblist_list:
+      url: https://mdblist.com/lists/linaspurinis/top-watched-movies-of-the-week
+      sort_by: imdbrating.desc
+      limit: 10
+    collection_order: custom
+    sync_mode: sync

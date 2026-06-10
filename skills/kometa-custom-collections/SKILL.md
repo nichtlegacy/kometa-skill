@@ -191,6 +191,31 @@ Default guidance:
 - tune with `list_days`, `list_size`, and sometimes `list_minimum`
 - ranked behavior usually wants `sync_mode: sync` + `collection_order: custom`
 
+### Long-Tail Providers
+
+- TVDb
+  - best for `tvdb_list`, `tvdb_list_details`, `tvdb_show`, `tvdb_movie`
+  - use when the user already has TVDb list URLs or IDs
+- MDBList
+  - best for `mdblist_list`
+  - use object form for `url`, `limit`, and `sort_by`
+  - `collection_order: custom` is important when MDBList sort order should be preserved
+- Letterboxd
+  - best for `letterboxd_list`, `letterboxd_list_details`, `letterboxd_user_films`, `letterboxd_user_reviews`
+  - movie-only source
+  - `year`, `rating`, `note`, and `limit` can belong directly under the builder
+- Anime providers
+  - AniDB for IDs, relation graphs, and tags
+  - AniList for richer search, trends, studios, and user lists
+  - MyAnimeList for charts, seasons, search, and user lists
+  - MAL builders require MyAnimeList config
+- Arr builders
+  - `radarr_all`, `radarr_taglist`, `sonarr_all`, `sonarr_taglist`
+  - strong fit for tag-based subsets and `build_collection: false` workflows
+- BoxOfficeMojo
+  - `mojo_world`, `mojo_domestic`, `mojo_international`, `mojo_all_time`, `mojo_never`, `mojo_record`
+  - movie-only and usually ranked enough to justify `collection_order: custom`
+
 ## Review Mode
 
 When reviewing broken YAML, classify findings under these labels when relevant:
@@ -209,6 +234,30 @@ Always check:
 - no `libraries:` root leakage
 - ordering choice matches builder count
 - provider dependencies called out when required
+
+## Collection Templates
+
+Collection files can also own:
+
+- `templates:`
+- `external_templates:`
+- per-collection `template:` calls
+
+Template rules:
+
+- templates can use builders, filters, settings, updates, and item updates
+- templates cannot nest another `template` call
+- `external_templates` is the right tool when many files share one template source
+- do not confuse defaults-style `template_variables` with general templates
+
+Variable mechanics to name when useful:
+
+- `default`
+- `optional`
+- `conditionals`
+- `move_prefix`
+
+If the user asks for reusable collection patterns, prefer a template instead of copy-pasting near-identical collection bodies.
 
 ## Embedded Examples
 
@@ -310,23 +359,16 @@ collections:
 
 Read only the relevant reference card for the job:
 
-- `references/cards/collections--core.md`
-- `references/cards/collections--ordering.md`
-- `references/cards/collections--provider-tmdb.md`
-- `references/cards/collections--provider-trakt.md`
-- `references/cards/collections--provider-imdb.md`
-- `references/cards/collections--provider-plex.md`
-- `references/cards/collections--provider-tautulli.md`
+- core shape: `references/cards/collections--core.md`
+- ordering: `references/cards/collections--ordering.md`
+- provider cards: `references/cards/collections--provider-*.md`
+- template mechanics: `references/cards/templates--core.md`, `references/cards/templates--variables.md`, `references/cards/templates--external.md`
 
 Use these tiny examples for prompt grounding:
 
-- `examples/gold/gold-tmdb-discover-sci-fi.yml`
-- `examples/gold/gold-trakt-list-smart-label.yml`
-- `examples/gold/gold-imdb-search-heist.yml`
-- `examples/gold/gold-plex-smart-filter-unwatched.yml`
-- `examples/gold/gold-tautulli-popular-30d.yml`
-- `examples/gold/gold-multi-provider-heist.yml`
-- `examples/gold/gold-radarr-tag-operations.yml`
+- mainline: `gold-tmdb-discover-sci-fi`, `gold-trakt-list-smart-label`, `gold-imdb-search-heist`, `gold-plex-smart-filter-unwatched`, `gold-tautulli-popular-30d`
+- long-tail: `gold-tvdb-arrowverse`, `gold-mdblist-weekly-top`, `gold-letterboxd-90s-endings`, `gold-anidb-tag-anime`, `gold-anilist-current-season`, `gold-mal-top-action`, `gold-sonarr-tag-series`, `gold-boxofficemojo-worldwide`
+- template/ops: `gold-template-external-actor`, `gold-template-conditional`, `gold-radarr-tag-operations`
 
 ## Stopping Condition
 

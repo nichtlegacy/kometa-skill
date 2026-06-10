@@ -41,9 +41,13 @@
     "tmdb-builder",
     "trakt-builder"
   ],
-  "gold_examples": 26,
+  "gold_examples": 35,
   "gold_topics": [
+    "anidb-builder",
+    "anilist-builder",
+    "anime-builder",
     "arr-operations",
+    "boxofficemojo-builder",
     "collection-ordering",
     "config-minimal",
     "custom-image-overlay",
@@ -55,7 +59,10 @@
     "dynamic-collection",
     "dynamic-people",
     "imdb-builder",
+    "letterboxd-builder",
     "library-wiring",
+    "mal-builder",
+    "mdblist-builder",
     "metadata-mapping-id",
     "metadata-match-edit",
     "metadata-show",
@@ -66,9 +73,12 @@
     "plex-smart-filter",
     "resolution-overlay",
     "smart-label",
+    "sonarr-builder",
     "tautulli-builder",
+    "template-conditional",
     "template-external",
     "tmdb-builder",
-    "trakt-builder"
+    "trakt-builder",
+    "tvdb-builder"
   ]
 }
