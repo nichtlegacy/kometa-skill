@@ -1,98 +1,338 @@
 ---
 name: kometa-custom-collections
-description: Use whenever the user wants a Kometa collection file, builders, filters, templates, collection operations, seasonal collections, chart collections, external list collections, Plex local collections, or collection YAML reviewed or repaired. Use this skill for any request that belongs in a standalone `collections:` file.
+description: Use whenever the user wants a Kometa collection file, collection builders, local Plex collections, TMDb/Trakt/IMDb/Tautulli collection YAML, filters, templates, collection ordering, collection schedules, collection operations, or a collection file reviewed or repaired. Use this skill for any request that belongs in a standalone `collections:` file.
 metadata:
-  short-description: Build and review custom Kometa collection files
+  short-description: Build and review deep Kometa collection files
 ---
 
 # Kometa Custom Collections
 
-Own collection files with `collections:` and related templates.
+Own standalone collection files with `collections:`.
 
 ## Goal
 
-- Produce valid-looking collection files.
-- Use builders, filters, settings, and collection operations in the right place.
-- Keep collection bodies out of `config.yml`.
+- Produce valid-looking Kometa collection YAML.
+- Keep collection logic in the correct file type.
+- Pick builders that match the user's real source of truth.
+- Explain ordering, filters, schedules, and connector dependencies without drifting into `config.yml`.
 
-## Output contract
+## Output Contract
 
-Return:
+Always return:
 
 1. YAML for a collection file
-2. 2-5 short bullets explaining builders, filters, and behavior
-3. Caveats for upstream connector dependencies and `build_collection: false` if used
+2. 2-5 short bullets explaining why the builder and structure fit
+3. A short caveat block for placeholders, auth dependencies, or ordering constraints
 
-## Belongs here
+## File Boundary
+
+Belongs in this file:
 
 - `collections:`
 - collection-local `templates`
-- builder combinations
-- filters
-- collection settings such as `sync_mode`, `collection_order`, `schedule`
-- collection operations such as `radarr_add_missing`, `item_label`, `delete_not_scheduled`
+- builder keys such as `tmdb_discover`, `trakt_list`, `imdb_search`, `plex_search`, `smart_filter`, `tautulli_popular`
+- `filters`
+- definition settings such as `sync_mode`, `collection_order`, `schedule`, `smart_label`, `build_collection`
+- collection operations such as `item_label`, `radarr_add_missing`, `sonarr_add_missing`
 
-## Does not belong here
+Does not belong in this file:
 
-- root `libraries:` or connector setup
-- playlist-only structures
-- item-level metadata edits that should use a metadata file
+- root `libraries:`
+- Plex, TMDb, Trakt, Tautulli, Radarr, or Sonarr auth setup
+- `playlist_files:` or `playlists:`
+- item-level metadata edits that belong in a metadata file
 
-## Rules
+If the user also needs `config.yml` wiring:
 
-- `collections:` appears once at top level.
-- Combining builders is valid for collections, unlike playlists.
-- If the user wants library-side wiring to this file, mention the needed `collection_files` entry but keep the actual YAML here focused on the collection file.
-- If the user only wants actions like tagging or arr sends, `build_collection: false` is valid and should be named explicitly.
+- mention `collection_files:` briefly
+- do not paste the whole collection body into `config.yml`
 
-## Example simple collection
+## Base Shape
+
+Use this as the default mental model:
 
 ```yaml
 collections:
-  Top 50 Grossing Films of All Time (Worldwide):
-    tmdb_list: 10
+  Example Name:
+    builder_key: builder_value
+    filters:
+      field: value
+    sync_mode: sync
+    collection_order: custom
+```
+
+Never invent a `builders:` wrapper unless the docs explicitly call for it. For normal collection files, builder keys sit directly under the collection entry.
+
+## Decision Rules
+
+Pick the builder family from the user's source:
+
+- User has TMDb-like discovery constraints, IDs, companies, keywords, regions, or charts: prefer TMDb
+- User already has a Trakt list or wants Trakt charts or recommendations: prefer Trakt
+- User wants awards, IMDb charts, advanced niche search, keywords, interests, or watchlists: prefer IMDb
+- User wants only items already inside Plex or wants a self-updating local smart collection: prefer Plex
+- User wants collections based on actual Plex watch activity: prefer Tautulli
+- User wants Arr tagging, missing-item pushes, or operations-only behavior: allow Arr builders and `build_collection: false`
+
+If the request mixes multiple sources:
+
+- combining builders is valid in collection files
+- say clearly when ordering becomes less purely “source ranked”
+- if `custom.asc` or `custom.desc` is requested, keep it to a single builder
+
+## Ordering Rules
+
+Treat these as different levers:
+
+- builder `sort_by`: controls the builder query order
+- `collection_order`: controls how Plex orders items in the collection
+- `sort_title`: controls where the collection sits in the library
+- `schedule`: controls when the collection definition runs
+
+Practical defaults:
+
+- ranked external lists: `sync_mode: sync` + `collection_order: custom`
+- local Plex smart collections: put `sort_by` inside `smart_filter` or `plex_search`
+- promote a collection in the library: `sort_title: +10_Name`
+- demote a collection in the library: `sort_title: ~90_Name`
+
+Hard rule:
+
+- `collection_order: custom.asc` and `custom.desc` only make sense with a single builder
+
+## Filters Rules
+
+- `filters` require at least one builder
+- `filters` apply after builder results are gathered
+- for large local libraries, prefer narrowing with `plex_search` or `smart_filter` instead of broad `plex_all: true` plus heavy filters
+- if the user wants OR groups, list multiple filter sets
+
+## Schedules And Smart Labels
+
+- collection-level `schedule` is valid in collection files
+- file-level schedule belongs in the `collection_files` block inside `config.yml`
+- `smart_label` is the right tool when the user wants a Plex smart collection driven by third-party builder results
+- `delete_not_scheduled: true` is useful for seasonal or rotating collections
+
+## Provider Playbook
+
+### TMDb
+
+Use TMDb for:
+
+- `tmdb_discover`
+- charts like `tmdb_trending_weekly`, `tmdb_popular`, `tmdb_top_rated`
+- `tmdb_list`, `tmdb_collection`, `tmdb_company`, `tmdb_keyword`, `tmdb_network`
+
+Default guidance:
+
+- keep `sort_by` inside `tmdb_discover`
+- use `sync_mode: sync` + `collection_order: custom` for ranked result sets
+- use IDs or exact discover parameters when possible
+
+### Trakt
+
+Use Trakt for:
+
+- `trakt_list`
+- `trakt_list_details`
+- `trakt_chart`
+- `trakt_recommendations`
+- `trakt_boxoffice`
+
+Default guidance:
+
+- Trakt auth is required
+- use normal Trakt list URLs, not share links
+- `collection_order: custom` is usually the right default
+
+### IMDb
+
+Use IMDb for:
+
+- `imdb_search`
+- `imdb_chart`
+- `imdb_list`
+- `imdb_watchlist`
+- `imdb_award`
+
+Default guidance:
+
+- IMDb search is best for interests, awards, cast, keywords, vote thresholds, runtime thresholds, and niche discovery
+- for complex search ask for exact IMDb search intent, not vague genre prose if accuracy matters
+- use `sync_mode: sync` + `collection_order: custom` for ranked result sets
+
+### Plex
+
+Use Plex for:
+
+- `smart_filter`
+- `plex_search`
+- `plex_all`
+- `plex_collectionless`
+
+Default guidance:
+
+- `smart_filter` is the best default for self-updating local smart collections
+- `plex_search` must start with `any` or `all`
+- nested `any` and `all` are valid
+- `builder_level` is required for season, episode, album, or track collections
+
+### Tautulli
+
+Use Tautulli for:
+
+- `tautulli_popular`
+- `tautulli_watched`
+
+Default guidance:
+
+- Tautulli auth is required
+- tune with `list_days`, `list_size`, and sometimes `list_minimum`
+- ranked behavior usually wants `sync_mode: sync` + `collection_order: custom`
+
+## Review Mode
+
+When reviewing broken YAML, classify findings under these labels when relevant:
+
+- `valid`
+- `wrong file type`
+- `wrong nesting`
+- `missing dependency`
+- `unsafe assumption`
+
+Always check:
+
+- correct top-level `collections:`
+- builder keys directly under the collection entry
+- no fake `builders:` wrapper
+- no `libraries:` root leakage
+- ordering choice matches builder count
+- provider dependencies called out when required
+
+## Embedded Examples
+
+### TMDb discover
+
+```yaml
+collections:
+  High Vote Sci-Fi:
+    collection_order: custom
+    sync_mode: sync
+    tmdb_discover:
+      with_genres: 878
+      vote_average.gte: 7.2
+      vote_count.gte: 500
+      sort_by: vote_average.desc
+```
+
+### Trakt list into smart collection
+
+```yaml
+collections:
+  Marvel Cinematic Universe:
+    trakt_list: https://trakt.tv/users/jawann2002/lists/marvel-cinematic-universe-movies?sort=rank,asc
+    smart_label:
+      sort_by: release.desc
+      all:
+        label: <<smart_label>>
+```
+
+### IMDb search
+
+```yaml
+collections:
+  Top Heist Movies:
+    collection_order: custom
+    sync_mode: sync
+    imdb_search:
+      type: movie
+      interests: heist
+      rating.gte: 7.0
+      votes.gte: 50000
+      sort_by: rating.desc
+```
+
+### Plex smart collection
+
+```yaml
+collections:
+  Unwatched 2024 Movies:
+    smart_filter:
+      all:
+        year: 2024
+        unplayed: true
+      sort_by: release.desc
+      limit: 50
+```
+
+### Tautulli popularity
+
+```yaml
+collections:
+  Most Popular Movies (30 Days):
+    sync_mode: sync
+    collection_order: custom
+    tautulli_popular:
+      list_days: 30
+      list_size: 20
+```
+
+### Multi-builder with filter
+
+```yaml
+collections:
+  Top Heist Movies:
+    tmdb_discover:
+      with_keywords: 10051
+      sort_by: popularity.desc
+    imdb_search:
+      type: movie
+      interests: heist
+      votes.gte: 25000
+    filters:
+      audience_rating.gte: 7
     collection_order: custom
     sync_mode: sync
 ```
 
-## Example multi-builder collection
+### Operations-only
 
 ```yaml
 collections:
-  Trending:
-    trakt_trending: 10
-    tmdb_trending_daily: 10
-    tmdb_trending_weekly: 10
-    sort_title: +1_Trending
-    sync_mode: sync
-    smart_label: random
-    summary: Movies Trending across the internet
-```
-
-## Example operations-only collection
-
-```yaml
-collections:
-  Radarr Tags:
+  Radarr Backfill:
     build_collection: false
-    radarr_taglist: mytag
-    item_label: myplextag
+    radarr_taglist: backlog
+    item_label: backlog
 ```
 
-## Good local references
+## Local References
 
-- `references/cards/files--collections.md`
-- `examples/community/full/Buzzie/Movies/config/collections/Trakt.yml`
-- `examples/community/full/Draper/Anime/Charts.yml`
-- `examples/community/full/Aldfeu/French.yml`
+Read only the relevant reference card for the job:
 
-## Review checklist
+- `references/cards/collections--core.md`
+- `references/cards/collections--ordering.md`
+- `references/cards/collections--provider-tmdb.md`
+- `references/cards/collections--provider-trakt.md`
+- `references/cards/collections--provider-imdb.md`
+- `references/cards/collections--provider-plex.md`
+- `references/cards/collections--provider-tautulli.md`
 
-- Is the file actually a collection file and not `config.yml`?
-- Is `collections:` the correct top-level key?
-- Are builders spelled as builder keys, not nested under an invented `builders:` key?
-- Are filters and settings under the collection entry, not at top level?
+Use these tiny examples for prompt grounding:
 
-## Stopping condition
+- `examples/gold/gold-tmdb-discover-sci-fi.yml`
+- `examples/gold/gold-trakt-list-smart-label.yml`
+- `examples/gold/gold-imdb-search-heist.yml`
+- `examples/gold/gold-plex-smart-filter-unwatched.yml`
+- `examples/gold/gold-tautulli-popular-30d.yml`
+- `examples/gold/gold-multi-provider-heist.yml`
+- `examples/gold/gold-radarr-tag-operations.yml`
 
-Finish when the collection file is valid-looking, the builder dependencies are named, and the user knows whether the result is a real collection or operations-only behavior.
+## Stopping Condition
+
+Finish when:
+
+- the YAML matches a collection-file shape
+- the builder family fits the user's source
+- ordering and dependency caveats are called out
+- no `config.yml` or playlist-only leakage remains

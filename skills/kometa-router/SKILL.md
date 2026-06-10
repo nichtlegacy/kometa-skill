@@ -65,10 +65,17 @@ Load only what matches the request:
 
 - `references/cards/config--overview.md` for high-level config orientation
 - `references/cards/files--overlays.md` for overlay work
-- `references/cards/files--collections.md` for collection work
+- `references/cards/files--collections.md` for generic collection orientation
+- `references/cards/collections--core.md` for collection structure and file boundaries
+- `references/cards/collections--ordering.md` for collection ordering, `sort_title`, and scheduling
+- `references/cards/collections--provider-tmdb.md` for TMDb collection work
+- `references/cards/collections--provider-trakt.md` for Trakt collection work
+- `references/cards/collections--provider-imdb.md` for IMDb collection work
+- `references/cards/collections--provider-plex.md` for Plex-local collection work
+- `references/cards/collections--provider-tautulli.md` for Tautulli collection work
 - `references/cards/files--playlists.md` for playlist work
 - `references/cards/defaults--guide.md` and `references/cards/defaults--overlay_variables.md` for defaults work
-- `examples/community/curated/` or `examples/official/` only for the relevant topic
+- `examples/gold/` first for collection generation, then `examples/community/curated/` only if a larger real-world style sample is needed
 
 ## Review checklist
 

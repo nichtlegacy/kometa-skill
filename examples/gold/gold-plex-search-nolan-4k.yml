@@ -1,0 +1,7 @@
+collections:
+  Christopher Nolan 4K:
+    plex_search:
+      all:
+        director: Christopher Nolan
+        resolution: 4K
+      sort_by: title.asc

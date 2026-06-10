@@ -1,0 +1,9 @@
+collections:
+  High Vote Sci-Fi:
+    collection_order: custom
+    sync_mode: sync
+    tmdb_discover:
+      with_genres: 878
+      vote_average.gte: 7.2
+      vote_count.gte: 500
+      sort_by: vote_average.desc

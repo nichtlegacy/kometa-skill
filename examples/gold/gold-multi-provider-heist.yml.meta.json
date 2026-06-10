@@ -1,0 +1,11 @@
+{
+  "kind": "official-gold",
+  "name": "gold-multi-provider-heist",
+  "source_path": "docs/files/builders/imdb/search.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/imdb/search.md",
+  "tags": [
+    "tmdb-builder",
+    "imdb-builder",
+    "multi-builder-collection"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "official-gold",
+  "name": "gold-radarr-tag-operations",
+  "source_path": "docs/files/settings.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/settings.md",
+  "tags": [
+    "arr-operations"
+  ]
+}

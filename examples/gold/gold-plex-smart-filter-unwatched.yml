@@ -1,0 +1,8 @@
+collections:
+  Unwatched 2024 Movies:
+    smart_filter:
+      all:
+        year: 2024
+        unplayed: true
+      sort_by: release.desc
+      limit: 50

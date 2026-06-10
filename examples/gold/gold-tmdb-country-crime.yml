@@ -1,0 +1,8 @@
+collections:
+  German Crime Movies:
+    collection_order: custom
+    sync_mode: sync
+    tmdb_discover:
+      with_origin_country: DE
+      with_genres: 80
+      sort_by: popularity.desc

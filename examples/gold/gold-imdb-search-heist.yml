@@ -1,0 +1,10 @@
+collections:
+  Top Heist Movies:
+    collection_order: custom
+    sync_mode: sync
+    imdb_search:
+      type: movie
+      interests: heist
+      rating.gte: 7.0
+      votes.gte: 50000
+      sort_by: rating.desc

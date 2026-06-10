@@ -66,6 +66,16 @@ Create a text overlay that places the release year in the top-left corner.
 Keep it smaller than the community example if possible.
 ```
 
+### Generate a deep collection
+
+```text
+Use kometa-custom-collections.
+Target file type: collection file.
+Build a TMDb discover collection for high rated sci-fi movies.
+Use one collections card and one gold snippet first.
+Explain collection_order, sync_mode, and any provider dependency.
+```
+
 ### Review broken YAML
 
 ```text
@@ -97,6 +107,7 @@ For review tasks, the model should return:
 
 - `examples/gold/`
   - smallest teaching snippets
+  - includes deeper collection snippets for TMDb, Trakt, IMDb, Plex, Tautulli, multi-builder, and operations-only flows
 - `examples/community/curated/`
   - compact real-world examples
 - `examples/community/full/`

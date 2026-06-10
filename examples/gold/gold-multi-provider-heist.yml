@@ -1,0 +1,13 @@
+collections:
+  Top Heist Movies:
+    tmdb_discover:
+      with_keywords: 10051
+      sort_by: popularity.desc
+    imdb_search:
+      type: movie
+      interests: heist
+      votes.gte: 25000
+    filters:
+      audience_rating.gte: 7
+    collection_order: custom
+    sync_mode: sync

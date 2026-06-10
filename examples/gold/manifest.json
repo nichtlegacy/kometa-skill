@@ -1,5 +1,5 @@
 {
-  "gold_examples": 9,
+  "gold_examples": 18,
   "gold_authors": [
     "0x5f3",
     "Adam-Pope",
@@ -11,15 +11,24 @@
     "charles15"
   ],
   "gold_topics": [
+    "arr-operations",
+    "collection-ordering",
     "config-minimal",
     "custom-image-overlay",
     "custom-text-overlay",
     "default-overlay",
     "dynamic-collection",
+    "imdb-builder",
     "library-wiring",
     "metadata-match-edit",
+    "multi-builder-collection",
     "playlist-cross-library",
+    "plex-search-builder",
+    "plex-smart-filter",
     "resolution-overlay",
+    "smart-label",
+    "tautulli-builder",
+    "tmdb-builder",
     "trakt-builder"
   ]
 }

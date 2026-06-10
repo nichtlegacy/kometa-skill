@@ -31,6 +31,9 @@ COMMUNITY_TAG_PATTERNS = {
     "trakt-builder": [r"\btrakt_", r"\btrakt_"],
     "imdb-builder": [r"\bimdb_", r"\bimdb_"],
     "plex-search-builder": [r"\bplex_search\b"],
+    "plex-smart-filter": [r"\bsmart_filter:\b"],
+    "smart-label": [r"\bsmart_label:\b"],
+    "tautulli-builder": [r"\btautulli_"],
     "dynamic-collection": [r"\bdynamic_collections:\b", r"\btemplate:\b"],
     "metadata-match-edit": [r"\bmetadata:\b", r"\bmatch:\b"],
     "playlist-cross-library": [r"\bplaylists:\b"],
@@ -312,6 +315,152 @@ playlist_files:
     sync_mode: sync
     libraries: Movies, TV Shows
     trakt_list: https://trakt.tv/users/donxy/lists/marvel-cinematic-universe?sort=rank,asc
+""",
+    },
+    {
+        "name": "gold-tmdb-discover-sci-fi",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/tmdb/discover/movie.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/discover/movie.md",
+        "tags": ["tmdb-builder", "collection-ordering"],
+        "content": """collections:
+  High Vote Sci-Fi:
+    collection_order: custom
+    sync_mode: sync
+    tmdb_discover:
+      with_genres: 878
+      vote_average.gte: 7.2
+      vote_count.gte: 500
+      sort_by: vote_average.desc
+""",
+    },
+    {
+        "name": "gold-tmdb-country-crime",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/tmdb/discover/movie.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/discover/movie.md",
+        "tags": ["tmdb-builder"],
+        "content": """collections:
+  German Crime Movies:
+    collection_order: custom
+    sync_mode: sync
+    tmdb_discover:
+      with_origin_country: DE
+      with_genres: 80
+      sort_by: popularity.desc
+""",
+    },
+    {
+        "name": "gold-trakt-list-smart-label",
+        "kind": "official-gold",
+        "source_path": "docs/files/settings.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/settings.md",
+        "tags": ["trakt-builder", "smart-label", "collection-ordering"],
+        "content": """collections:
+  Marvel Cinematic Universe:
+    trakt_list: https://trakt.tv/users/jawann2002/lists/marvel-cinematic-universe-movies?sort=rank,asc
+    smart_label:
+      sort_by: release.desc
+      all:
+        label: <<smart_label>>
+""",
+    },
+    {
+        "name": "gold-imdb-search-heist",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/imdb/search.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/imdb/search.md",
+        "tags": ["imdb-builder", "collection-ordering"],
+        "content": """collections:
+  Top Heist Movies:
+    collection_order: custom
+    sync_mode: sync
+    imdb_search:
+      type: movie
+      interests: heist
+      rating.gte: 7.0
+      votes.gte: 50000
+      sort_by: rating.desc
+""",
+    },
+    {
+        "name": "gold-plex-smart-filter-unwatched",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/plex/overview.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/plex/overview.md",
+        "tags": ["plex-smart-filter", "collection-ordering"],
+        "content": """collections:
+  Unwatched 2024 Movies:
+    smart_filter:
+      all:
+        year: 2024
+        unplayed: true
+      sort_by: release.desc
+      limit: 50
+""",
+    },
+    {
+        "name": "gold-plex-search-nolan-4k",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/plex/search.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/plex/search.md",
+        "tags": ["plex-search-builder", "collection-ordering"],
+        "content": """collections:
+  Christopher Nolan 4K:
+    plex_search:
+      all:
+        director: Christopher Nolan
+        resolution: 4K
+      sort_by: title.asc
+""",
+    },
+    {
+        "name": "gold-tautulli-popular-30d",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/tautulli/popular.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tautulli/popular.md",
+        "tags": ["tautulli-builder", "collection-ordering"],
+        "content": """collections:
+  Most Popular Movies (30 Days):
+    sync_mode: sync
+    collection_order: custom
+    tautulli_popular:
+      list_days: 30
+      list_size: 20
+""",
+    },
+    {
+        "name": "gold-multi-provider-heist",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/imdb/search.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/imdb/search.md",
+        "tags": ["tmdb-builder", "imdb-builder", "multi-builder-collection"],
+        "content": """collections:
+  Top Heist Movies:
+    tmdb_discover:
+      with_keywords: 10051
+      sort_by: popularity.desc
+    imdb_search:
+      type: movie
+      interests: heist
+      votes.gte: 25000
+    filters:
+      audience_rating.gte: 7
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-radarr-tag-operations",
+        "kind": "official-gold",
+        "source_path": "docs/files/settings.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/settings.md",
+        "tags": ["arr-operations"],
+        "content": """collections:
+  Radarr Backfill:
+    build_collection: false
+    radarr_taglist: backlog
+    item_label: backlog
 """,
     },
 ]

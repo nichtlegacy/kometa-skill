@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-tautulli-popular-30d",
+  "source_path": "docs/files/builders/tautulli/popular.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tautulli/popular.md",
+  "tags": [
+    "tautulli-builder",
+    "collection-ordering"
+  ]
+}

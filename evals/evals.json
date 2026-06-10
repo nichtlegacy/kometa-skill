@@ -203,6 +203,141 @@
       ]
     },
     {
+      "id": "generate-tmdb-discover-collection",
+      "prompt": "Create a collection file for high rated sci-fi movies using TMDb discover, sorted by vote average and limited to well-voted titles.",
+      "expected_output": "A collection file that uses tmdb_discover with rating and vote constraints.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses tmdb discover",
+          "type": "contains_all",
+          "strings": [
+            "collections:",
+            "tmdb_discover:"
+          ]
+        },
+        {
+          "name": "uses tmdb discover ranking fields",
+          "type": "contains_all",
+          "strings": [
+            "sort_by: vote_average.desc",
+            "vote_count."
+          ]
+        },
+        {
+          "name": "uses ranked collection settings",
+          "type": "contains_any",
+          "strings": [
+            "collection_order: custom",
+            "sync_mode: sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-imdb-search-collection",
+      "prompt": "Create a collection file for top heist movies using IMDb search with rating and votes thresholds.",
+      "expected_output": "A collection file that uses imdb_search for a ranked niche collection.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses imdb search",
+          "type": "contains_all",
+          "strings": [
+            "collections:",
+            "imdb_search:"
+          ]
+        },
+        {
+          "name": "uses imdb search criteria",
+          "type": "contains_any",
+          "strings": [
+            "interests: heist",
+            "keyword: heist",
+            "genre: crime"
+          ]
+        },
+        {
+          "name": "uses ranking thresholds",
+          "type": "contains_any",
+          "strings": [
+            "rating.gte:",
+            "votes.gte:",
+            "sort_by:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-plex-local-collection",
+      "prompt": "Create a local Plex collection for unwatched 2024 movies sorted by release date.",
+      "expected_output": "A Plex-local collection using smart_filter or plex_search.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses plex local builder",
+          "type": "contains_any",
+          "strings": [
+            "smart_filter:",
+            "plex_search:"
+          ]
+        },
+        {
+          "name": "uses local watch state and year",
+          "type": "contains_any",
+          "strings": [
+            "unplayed: true",
+            "year: 2024",
+            "year.gte: 2024"
+          ]
+        },
+        {
+          "name": "sorts by release",
+          "type": "contains_any",
+          "strings": [
+            "sort_by: release.desc",
+            "release.desc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate-tautulli-collection",
+      "prompt": "Create a collection file for the most popular movies in the last 30 days using Tautulli.",
+      "expected_output": "A collection file that uses tautulli_popular with ranked settings.",
+      "skill": "kometa-custom-collections",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses tautulli builder",
+          "type": "contains_all",
+          "strings": [
+            "collections:",
+            "tautulli_popular:"
+          ]
+        },
+        {
+          "name": "uses tautulli time window",
+          "type": "contains_any",
+          "strings": [
+            "list_days: 30",
+            "list_size:"
+          ]
+        },
+        {
+          "name": "uses ranked collection settings",
+          "type": "contains_all",
+          "strings": [
+            "sync_mode: sync",
+            "collection_order: custom"
+          ]
+        }
+      ]
+    },
+    {
       "id": "generate-metadata-edit",
       "prompt": "Create a metadata file that matches The Matrix and updates summary, labels, and audience rating.",
       "expected_output": "A metadata file using the metadata top-level key and match.",
@@ -370,6 +505,43 @@
             "builder_level",
             "aligned incorrectly",
             "nesting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "review-broken-collection",
+      "prompt": "Review the broken collection fixture and explain why the builder nesting and ordering are wrong.",
+      "expected_output": "A diagnosis that flags fake builders nesting and invalid custom ordering assumptions.",
+      "skill": "kometa-debug-review",
+      "files": [
+        "evals/fixtures/broken-collection-shape.yml"
+      ],
+      "assertions": [
+        {
+          "name": "uses review sections",
+          "type": "contains_all",
+          "strings": [
+            "wrong nesting",
+            "fixed YAML"
+          ]
+        },
+        {
+          "name": "calls out fake builders key",
+          "type": "contains_any",
+          "strings": [
+            "builders:",
+            "builder keys belong directly",
+            "invented `builders` key"
+          ]
+        },
+        {
+          "name": "calls out custom ordering constraint",
+          "type": "contains_any",
+          "strings": [
+            "custom.asc",
+            "single builder",
+            "multiple builders"
           ]
         }
       ]

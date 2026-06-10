@@ -1,0 +1,7 @@
+collections:
+  Most Popular Movies (30 Days):
+    sync_mode: sync
+    collection_order: custom
+    tautulli_popular:
+      list_days: 30
+      list_size: 20

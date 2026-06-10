@@ -1,0 +1,5 @@
+collections:
+  Radarr Backfill:
+    build_collection: false
+    radarr_taglist: backlog
+    item_label: backlog
