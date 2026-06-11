@@ -49,6 +49,40 @@ libraries:
     collection_files:
       - file: config/collections/movies.yml
 """,
+    "broken-operations-under-settings.yml": """settings:
+  operations:
+    split_duplicates: true
+libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml
+""",
+    "broken-operation-schedule-map.yml": """libraries:
+  Movies:
+    operations:
+      schedule: weekly(friday)
+      split_duplicates: true
+      mass_critic_rating_update:
+        - tmdb
+        - imdb
+""",
+    "broken-report-path-file-block.yml": """libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml
+        report_path: config/reports/movies.yml
+settings:
+  save_report: true
+""",
+    "broken-asset-workflow-no-item-scan.yml": """libraries:
+  Movies:
+    overlay_files:
+      - default: resolution
+settings:
+  asset_directory: config/assets
+  prioritize_assets: true
+  asset_folders: true
+""",
     "broken-template-variable-conflict.yml": """templates:
   Ranked:
     default:
@@ -179,6 +213,21 @@ settings:
 |                                                                                                    |
 | The Expanse - Season 01                                                                            |
 [ERROR] Overlay Error: This item's poster already has an Overlay. There is no Kometa setting to change; manual attention required.
+""",
+    "log-playlist-library-not-defined.log": """| Loading Playlist File: config/playlists/shared.yml                                                 |
+|                                                                                                    |
+| Friday Night Mix                                                                                   |
+[ERROR] Playlist Error: Library: Anime not defined                                                   |
+""",
+    "log-overlay-corrupt-original-poster.log": """| Loading Overlay File: config/overlays/tv.yml                                                       |
+|                                                                                                    |
+| The Expanse - Season 01                                                                            |
+[ERROR] Overlay Error: cannot identify image file '/config/overlays/TV Shows Original Posters/18482.jpg'
+""",
+    "log-plex-no-items-found.log": """| Loading Collection File: config/collections/resolution.yml                                         |
+|                                                                                                    |
+| Missing 4K Upgrades                                                                                |
+[ERROR] Plex Error: No Items found in Plex                                                           |
 """,
 }
 
@@ -700,6 +749,42 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-scheduled-operation-blocks",
+        "skill": "kometa-config-core",
+        "prompt": "Create a config.yml snippet with scheduled operation blocks for Movies: Friday should update critic ratings from TMDb, Saturday should split duplicates.",
+        "expected_output": "A library config snippet that uses operations as a YAML list with per-block schedules.",
+        "files": [],
+        "assertions": [
+            {"name": "uses operations list shape", "type": "contains_all", "strings": ["libraries:", "Movies:", "operations:", "- schedule: weekly(friday)"]},
+            {"name": "uses friday rating block", "type": "contains_any", "strings": ["mass_critic_rating_update: tmdb", "mass_critic_rating_update:", "tmdb"]},
+            {"name": "uses saturday cleanup block", "type": "contains_all", "strings": ["weekly(saturday)", "split_duplicates: true"]},
+        ],
+    },
+    {
+        "id": "generate-delete-unconfigured-collections-operation",
+        "skill": "kometa-config-core",
+        "prompt": "Create a config.yml snippet that deletes managed but unconfigured Movies collections if they have fewer than 2 items.",
+        "expected_output": "A library config snippet that uses delete_collections under operations.",
+        "files": [],
+        "assertions": [
+            {"name": "uses delete collections", "type": "contains_all", "strings": ["libraries:", "Movies:", "delete_collections:"]},
+            {"name": "uses managed and configured controls", "type": "contains_all", "strings": ["managed: true", "configured: false"]},
+            {"name": "uses less threshold", "type": "contains_any", "strings": ["less: 2", "less: 1"]},
+        ],
+    },
+    {
+        "id": "generate-asset-directory-multi-root-config",
+        "skill": "kometa-config-core",
+        "prompt": "Create a config.yml settings snippet that uses two asset directories, asset folders, one level of asset depth, and creates missing asset folders while hiding missing-asset warnings.",
+        "expected_output": "A config settings snippet with asset workflow controls only.",
+        "files": [],
+        "assertions": [
+            {"name": "uses asset directory list", "type": "contains_all", "strings": ["settings:", "asset_directory:", "- config/assets", "- config/more_assets"]},
+            {"name": "uses folder and depth controls", "type": "contains_all", "strings": ["asset_folders: true", "asset_depth: 1"]},
+            {"name": "uses creation or warning controls", "type": "contains_all", "strings": ["create_asset_folders: true", "show_missing_assets: false"]},
+        ],
+    },
+    {
         "id": "generate-asset-first-overlay-config",
         "skill": "kometa-config-core",
         "prompt": "Create a config.yml snippet for an asset-first overlay workflow with a Movies library, resolution overlays, an asset directory, and prioritized clean art.",
@@ -724,6 +809,18 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-reporting-missing-pipeline",
+        "skill": "kometa-config-core",
+        "prompt": "Create a config.yml snippet that writes a Movies report to config/reports/movies.yml, saves reports, only filters missing items, ignores unreleased missing items, and keeps filtered-item output quiet.",
+        "expected_output": "A config snippet with library report_path and deeper missing-item settings.",
+        "files": [],
+        "assertions": [
+            {"name": "uses report path", "type": "contains_all", "strings": ["libraries:", "Movies:", "report_path: config/reports/movies.yml"]},
+            {"name": "uses missing workflow toggles", "type": "contains_all", "strings": ["save_report: true", "only_filter_missing: true", "missing_only_released: true"]},
+            {"name": "quiets filtered output", "type": "contains_any", "strings": ["show_filtered: false", "show_unfiltered: false"]},
+        ],
+    },
+    {
         "id": "generate-collection-report-controls",
         "skill": "kometa-custom-collections",
         "prompt": "Create a collection file that reports missing items, shows filtered items, and only applies supported filters to missing unreleased items.",
@@ -745,6 +842,18 @@ PROMPTS = [
             {"name": "uses collection root", "type": "contains_all", "strings": ["collections:"]},
             {"name": "uses preroll controls", "type": "contains_all", "strings": ["build_collection: false", "server_preroll:"]},
             {"name": "uses schedule", "type": "contains_any", "strings": ["schedule: range(12/01-12/31)", "range(12/01-12/31)"]},
+        ],
+    },
+    {
+        "id": "generate-remove-overlay-label-episode",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a collection file repair snippet that removes the Overlay label from episodes of The Expanse without building a real collection.",
+        "expected_output": "A collection definition that uses builder_level episode and item_label.remove for clean-art repair.",
+        "files": [],
+        "assertions": [
+            {"name": "uses collection root", "type": "contains_all", "strings": ["collections:", "Remove Overlay Labels:"]},
+            {"name": "uses repair controls", "type": "contains_all", "strings": ["build_collection: false", "builder_level: episode", "item_label.remove: Overlay"]},
+            {"name": "uses episode plex search", "type": "contains_all", "strings": ["plex_search:", "episode_label: Overlay"]},
         ],
     },
     {
@@ -976,6 +1085,54 @@ PROMPTS = [
         ],
     },
     {
+        "id": "review-broken-operations-under-settings",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the broken config snippet and explain why operations under settings is the wrong Kometa shape.",
+        "expected_output": "A diagnosis that moves operations under the library block.",
+        "files": ["evals/fixtures/broken-operations-under-settings.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "fixed YAML"]},
+            {"name": "calls out library operations", "type": "contains_any", "strings": ["operations", "library", "settings"]},
+            {"name": "shows library-level fix", "type": "contains_any", "strings": ["libraries:", "Movies:", "operations:"]},
+        ],
+    },
+    {
+        "id": "review-broken-operation-schedule-map",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the broken operations snippet and explain why schedule is not valid in that map shape.",
+        "expected_output": "A diagnosis that switches operations to a YAML list of scheduled blocks.",
+        "files": ["evals/fixtures/broken-operation-schedule-map.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "fixed YAML"]},
+            {"name": "calls out list block requirement", "type": "contains_any", "strings": ["YAML list", "operations", "schedule"]},
+            {"name": "shows schedule list fix", "type": "contains_any", "strings": ["- schedule:", "weekly(friday)", "split_duplicates"]},
+        ],
+    },
+    {
+        "id": "review-broken-report-path-file-block",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the broken config snippet and explain why report_path does not belong inside a collection_files block.",
+        "expected_output": "A diagnosis that moves report_path back to the library.",
+        "files": ["evals/fixtures/broken-report-path-file-block.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "fixed YAML"]},
+            {"name": "calls out file-block mistake", "type": "contains_any", "strings": ["collection_files", "report_path", "library"]},
+            {"name": "shows library report path", "type": "contains_all", "strings": ["libraries:", "Movies:", "report_path:"]},
+        ],
+    },
+    {
+        "id": "review-broken-asset-workflow-no-item-scan",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the asset-first overlay config and explain the unsafe assumption that item assets will be used automatically.",
+        "expected_output": "A diagnosis that asks for item-asset scan operations instead of random overlay toggles.",
+        "files": ["evals/fixtures/broken-asset-workflow-no-item-scan.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "mentions asset scan dependency", "type": "contains_any", "strings": ["assets_for_all", "asset_directory", "prioritize_assets"]},
+            {"name": "does not misclassify as file type", "type": "contains_any", "strings": ["config.yml", "overlay_files", "library"]},
+        ],
+    },
+    {
         "id": "review-broken-template-variable-conflict",
         "skill": "kometa-debug-review",
         "prompt": "Review the broken template fixture and explain the template-variable rule that is being violated.",
@@ -1189,6 +1346,42 @@ PROMPTS = [
             {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
             {"name": "identifies already overlaid art", "type": "contains_any", "strings": ["already has an Overlay", "clean art", "asset directory"]},
             {"name": "points away from random setting flips", "type": "contains_any", "strings": ["manual", "Overlay label", "poster"]},
+        ],
+    },
+    {
+        "id": "read-log-playlist-library-not-defined",
+        "skill": "kometa-debug-review",
+        "prompt": "Read the playlist log fixture and explain the root cause and smallest config area to fix.",
+        "expected_output": "A diagnosis that recognizes the playlist library name mismatch.",
+        "files": ["evals/fixtures/log-playlist-library-not-defined.log"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["missing dependency", "fixed YAML"]},
+            {"name": "identifies library mismatch", "type": "contains_any", "strings": ["Library: Anime not defined", "library name", "playlist"]},
+            {"name": "points to config library list", "type": "contains_any", "strings": ["libraries:", "playlist file", "Plex"]},
+        ],
+    },
+    {
+        "id": "read-log-overlay-corrupt-original-poster",
+        "skill": "kometa-debug-review",
+        "prompt": "Read the overlay log fixture and explain why this is a backup-poster problem rather than a YAML nesting problem.",
+        "expected_output": "A diagnosis that identifies corrupt Original Posters backup art.",
+        "files": ["evals/fixtures/log-overlay-corrupt-original-poster.log"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "identifies backup poster issue", "type": "contains_any", "strings": ["Original Posters", "corrupt", "backup"]},
+            {"name": "avoids fake nesting diagnosis", "type": "contains_any", "strings": ["not a nesting", "asset directory", "storage"]},
+        ],
+    },
+    {
+        "id": "read-log-plex-no-items-found",
+        "skill": "kometa-debug-review",
+        "prompt": "Read the collection log fixture and explain why this may be a builder-result problem instead of broken YAML syntax.",
+        "expected_output": "A diagnosis that separates zero Plex results from file-boundary mistakes.",
+        "files": ["evals/fixtures/log-plex-no-items-found.log"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "unsafe assumption", "fixed YAML"]},
+            {"name": "identifies zero-result behavior", "type": "contains_any", "strings": ["No Items found in Plex", "builder", "filter"]},
+            {"name": "allows no yaml fix", "type": "contains_any", "strings": ["none", "Plex search", "criteria"]},
         ],
     },
     {

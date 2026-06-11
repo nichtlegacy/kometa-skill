@@ -206,8 +206,13 @@ If the model starts inventing large Kometa files from scratch, stop and give it 
 For operations, assets, reports, and logs, the best pair is usually one of:
 
 - `references/cards/config--operations.md` + `examples/gold/gold-library-operations-ratings.yml`
+- `references/cards/config--operations.md` + `examples/gold/gold-operations-blocks-scheduled.yml`
+- `references/cards/config--operations.md` + `examples/gold/gold-delete-unconfigured-managed-collections.yml`
+- `references/cards/config--asset-workflow.md` + `examples/gold/gold-asset-directory-multi-root.yml`
 - `references/cards/overlays--clean-art.md` + `examples/gold/gold-asset-first-overlay-config.yml`
+- `references/cards/overlays--clean-art.md` + `examples/gold/gold-remove-overlay-label-episode.yml`
 - `references/cards/config--reports.md` + `examples/gold/gold-reporting-config.yml`
+- `references/cards/config--reports.md` + `examples/gold/gold-reporting-missing-pipeline.yml`
 - `references/cards/logs--reading.md` + one file from `evals/fixtures/*.log`
 
 For defaults, templates, text-file lists, and smart labels, strong pairs are:

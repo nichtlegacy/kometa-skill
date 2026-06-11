@@ -1,0 +1,7 @@
+libraries:
+  Movies:
+    operations:
+      mass_content_rating_update:
+        - mdb_commonsense
+        - mdb_age_rating
+        - NR

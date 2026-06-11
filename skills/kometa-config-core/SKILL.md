@@ -180,6 +180,20 @@ settings:
   prioritize_assets: true
 ```
 
+## Scheduled Operations Example
+
+```yaml
+libraries:
+  Movies:
+    operations:
+      - schedule: weekly(friday)
+        mass_critic_rating_update:
+          - tmdb
+          - imdb
+      - schedule: weekly(saturday)
+        split_duplicates: true
+```
+
 ## Report-Aware Library Example
 
 ```yaml
@@ -205,6 +219,7 @@ Read only what matches the request:
 - `references/cards/config--libraries.md`
 - `references/cards/config--libraries-deep.md`
 - `references/cards/config--operations.md`
+- `references/cards/config--asset-workflow.md`
 - `references/cards/config--reports.md`
 - `references/cards/config--playlists.md`
 - `references/cards/config--schedule.md`
@@ -216,7 +231,11 @@ Use these examples first:
 - `examples/gold/gold-library-wiring.yml`
 - `examples/gold/gold-default-playlist-call.yml`
 - `examples/gold/gold-asset-first-overlay-config.yml`
+- `examples/gold/gold-asset-directory-multi-root.yml`
+- `examples/gold/gold-operations-blocks-scheduled.yml`
+- `examples/gold/gold-delete-unconfigured-managed-collections.yml`
 - `examples/gold/gold-reporting-config.yml`
+- `examples/gold/gold-reporting-missing-pipeline.yml`
 
 ## Review Checklist
 
@@ -225,8 +244,11 @@ Use these examples first:
 - are file references under the correct library?
 - is schedule applied at the correct level?
 - are operations under the library and not under `settings`?
+- if operations are scheduled, are they YAML list items rather than one mapping with `schedule`?
 - is `report_path` on the library rather than root `settings`?
+- is `report_path` kept out of file blocks?
 - does the overlay or poster workflow create avoidable image bloat?
+- if asset art should hit items, is `assets_for_all` present?
 - are required connectors present for downstream builders and operations?
 
 ## Stopping Condition

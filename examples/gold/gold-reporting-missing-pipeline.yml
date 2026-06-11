@@ -1,0 +1,9 @@
+libraries:
+  Movies:
+    report_path: config/reports/movies.yml
+settings:
+  save_report: true
+  show_missing: true
+  only_filter_missing: true
+  missing_only_released: true
+  show_filtered: false

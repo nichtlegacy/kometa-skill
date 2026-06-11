@@ -17,4 +17,5 @@
 - keep `report_path` under the library, not under root `settings:`
 - `save_report` and `show_missing` can be expensive on big libraries
 - collection and playlist definitions can override reporting toggles, but not `report_path`
+- file blocks cannot take `report_path`
 - use `only_filter_missing` when filters should gate Radarr/Sonarr missing-item pushes rather than the built collection itself

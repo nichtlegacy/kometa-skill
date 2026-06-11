@@ -1,0 +1,8 @@
+settings:
+  asset_directory:
+    - config/assets
+    - config/more_assets
+  asset_folders: true
+  asset_depth: 1
+  create_asset_folders: true
+  show_missing_assets: false

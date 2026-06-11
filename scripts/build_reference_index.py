@@ -116,11 +116,13 @@ CUSTOM_CARD_CONTENT = {
 - `operations:` belongs under a library block in `config.yml`
 - one block is fine for steady-state runs
 - a YAML list of blocks is valid when each block needs its own `schedule`
+- a plain mapping cannot take `schedule`; scheduled operation blocks must be list items
 
 ## High-Value Operation Families
 
 - asset scan: `assets_for_all`, `assets_for_all_collections`
 - rating and field sync: `mass_audience_rating_update`, `mass_critic_rating_update`, `mass_content_rating_update`, `mass_genre_update`
+- title and language sync: `mass_original_title_update`, `mass_originally_available_update`, `mass_imdb_parental_labels`
 - poster/background sync: `mass_poster_update`, `mass_background_update`
 - cleanup and repair: `split_duplicates`, `delete_collections`
 - library export and scale: `metadata_backup`, `plex_bulk_edit_batch_size`
@@ -129,9 +131,39 @@ CUSTOM_CARD_CONTENT = {
 ## Practical Rules
 
 - item art from the asset directory needs `assets_for_all: true`
+- unmanaged collection art needs `assets_for_all_collections: true`
 - `mass_poster_update` plus overlays can create image bloat if it resets posters every run
 - `metadata_backup` is for generating or maintaining a metadata file, not a collection file
+- `delete_collections` is strongest when you combine `managed`, `configured`, and optionally `less`
+- external-source mass updates can be rate-limited by service tiers; free runs may need to be spread out
 - use `plex_bulk_edit_batch_size` on large libraries when mass operations are heavy
+""",
+    "config--asset-workflow.md": """# Config Asset Workflow
+
+- Canon: `docs/kometa/guides/assets.md`, `docs/config/settings.md`, `docs/config/operations.md`
+
+## Core Knobs
+
+- `asset_directory`: one path or YAML list of paths
+- `asset_folders`: folder-per-item vs flat filenames
+- `asset_depth`: how deep Kometa searches under each asset root
+- `create_asset_folders`: create missing item folders inside existing asset roots
+- `prioritize_assets`: use assets as the clean-art source of truth
+- `show_missing_assets`: quiet missing-art warnings when wanted
+
+## Hard Rules
+
+- movie and show item assets require media to live in individual folders
+- collection assets use the collection mapping name unless `name_mapping` overrides it
+- Kometa can create item folders inside an asset root, but not the asset root itself
+- container or remote runs need the asset path mounted and visible to Kometa
+
+## Workflow Rules
+
+- item assets need `assets_for_all: true`
+- unmanaged collection assets need `assets_for_all_collections: true`
+- asset-first overlays are the safest poster workflow because the asset becomes the clean-art source
+- if assets never apply, check folder names before changing random overlay settings
 """,
     "config--reports.md": """# Config Reports
 
@@ -152,6 +184,7 @@ CUSTOM_CARD_CONTENT = {
 - keep `report_path` under the library, not under root `settings:`
 - `save_report` and `show_missing` can be expensive on big libraries
 - collection and playlist definitions can override reporting toggles, but not `report_path`
+- file blocks cannot take `report_path`
 - use `only_filter_missing` when filters should gate Radarr/Sonarr missing-item pushes rather than the built collection itself
 """,
     "defaults--core.md": """# Defaults Core
@@ -1288,6 +1321,8 @@ sort_title: +10_My Ranked Collection
 - `reapply_overlays: true` is a temporary repair knob, not a normal default
 - `mass_poster_update` can reset art and trigger fresh overlay uploads, so use carefully around overlays
 - if Plex art was changed manually, removing the `Overlay` label from the item can force Kometa to treat it as clean art again
+- seasons and episodes often fail because Plex hands back already-overlaid parent art
+- corrupt `Original Posters` backups are a storage or backup problem, not a setting-toggle problem
 """,
     "logs--reading.md": """# Logs Reading
 
@@ -1298,6 +1333,7 @@ sort_title: +10_My Ranked Collection
 - version header near the top
 - `[CRITICAL]` lines
 - `[ERROR]` lines
+- `[WARNING]` lines that mention ID conversion or missing source IDs
 - relevant item lines immediately above the error
 
 ## Common Pattern Mapping
@@ -1306,10 +1342,14 @@ sort_title: +10_My Ranked Collection
   - missing connector in `config.yml`
 - `Playlist Error: Library: XYZ not defined`
   - wrong Plex library name or missing library reference
+- `Plex Error: No Items found in Plex`
+  - builder or filter returned zero items; often not a nesting problem
 - `Overlay Error: This item's poster already has an Overlay`
   - Plex returned already-overlaid art; manual clean art or asset workflow fix needed
 - `cannot identify image file ... Original Posters`
   - clean-art backup is corrupt or unreadable
+- `Failed to parse URL`
+  - broken builder URL, not missing connector
 - `Overlay Update Not Needed`
   - success path, not an error
 
@@ -1317,6 +1357,7 @@ sort_title: +10_My Ranked Collection
 
 - classify whether the failure is wrong file type, wrong nesting, missing dependency, or unsafe workflow
 - when the log points to config, give the smallest config snippet that would fix it
+- when the log is informational or source-data related, say so and avoid fake YAML fixes
 """,
 }
 

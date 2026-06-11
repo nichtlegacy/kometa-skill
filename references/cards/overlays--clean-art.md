@@ -15,3 +15,5 @@
 - `reapply_overlays: true` is a temporary repair knob, not a normal default
 - `mass_poster_update` can reset art and trigger fresh overlay uploads, so use carefully around overlays
 - if Plex art was changed manually, removing the `Overlay` label from the item can force Kometa to treat it as clean art again
+- seasons and episodes often fail because Plex hands back already-overlaid parent art
+- corrupt `Original Posters` backups are a storage or backup problem, not a setting-toggle problem

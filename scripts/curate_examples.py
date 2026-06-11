@@ -1079,6 +1079,22 @@ settings:
 """,
     },
     {
+        "name": "gold-asset-directory-multi-root",
+        "kind": "official-gold",
+        "source_path": "docs/kometa/guides/assets.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/assets.md",
+        "tags": ["asset-workflow", "config-minimal"],
+        "content": """settings:
+  asset_directory:
+    - config/assets
+    - config/more_assets
+  asset_folders: true
+  asset_depth: 1
+  create_asset_folders: true
+  show_missing_assets: false
+""",
+    },
+    {
         "name": "gold-library-operations-ratings",
         "kind": "official-gold",
         "source_path": "docs/config/operations.md",
@@ -1094,6 +1110,67 @@ settings:
       mass_critic_rating_update:
         - imdb
         - omdb
+""",
+    },
+    {
+        "name": "gold-operations-blocks-scheduled",
+        "kind": "official-gold",
+        "source_path": "docs/config/operations.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/operations.md",
+        "tags": ["library-operations", "scheduled-operations"],
+        "content": """libraries:
+  Movies:
+    operations:
+      - schedule: weekly(friday)
+        mass_critic_rating_update:
+          - tmdb
+          - imdb
+      - schedule: weekly(saturday)
+        split_duplicates: true
+""",
+    },
+    {
+        "name": "gold-delete-unconfigured-managed-collections",
+        "kind": "official-gold",
+        "source_path": "docs/config/operations.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/operations.md",
+        "tags": ["library-operations", "cleanup-workflow"],
+        "content": """libraries:
+  Movies:
+    operations:
+      delete_collections:
+        configured: false
+        managed: true
+        less: 2
+""",
+    },
+    {
+        "name": "gold-content-rating-fallback-operation",
+        "kind": "official-gold",
+        "source_path": "docs/config/operations.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/operations.md",
+        "tags": ["library-operations", "ratings-workflow"],
+        "content": """libraries:
+  Movies:
+    operations:
+      mass_content_rating_update:
+        - mdb_commonsense
+        - mdb_age_rating
+        - NR
+""",
+    },
+    {
+        "name": "gold-original-title-anime-operation",
+        "kind": "official-gold",
+        "source_path": "docs/config/operations.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/operations.md",
+        "tags": ["library-operations", "anime-workflow"],
+        "content": """libraries:
+  Anime:
+    operations:
+      mass_original_title_update:
+        - anidb_official
+        - mal
 """,
     },
     {
@@ -1143,6 +1220,23 @@ settings:
 """,
     },
     {
+        "name": "gold-reporting-missing-pipeline",
+        "kind": "official-gold",
+        "source_path": "docs/config/libraries.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/config/libraries.md",
+        "tags": ["reporting", "config-minimal"],
+        "content": """libraries:
+  Movies:
+    report_path: config/reports/movies.yml
+settings:
+  save_report: true
+  show_missing: true
+  only_filter_missing: true
+  missing_only_released: true
+  show_filtered: false
+""",
+    },
+    {
         "name": "gold-collection-report-controls",
         "kind": "official-gold",
         "source_path": "docs/files/settings.md",
@@ -1173,6 +1267,35 @@ settings:
       all:
         season_label: Overlay
         title: NAME OF SHOW HERE
+""",
+    },
+    {
+        "name": "gold-remove-overlay-label-episode",
+        "kind": "official-gold",
+        "source_path": "docs/kometa/guides/overlays.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/overlays.md",
+        "tags": ["overlay-workflow", "collection-settings"],
+        "content": """collections:
+  Remove Overlay Labels:
+    build_collection: false
+    builder_level: episode
+    item_label.remove: Overlay
+    plex_search:
+      all:
+        episode_label: Overlay
+        title: The Expanse
+""",
+    },
+    {
+        "name": "gold-collection-name-mapping-assets",
+        "kind": "official-gold",
+        "source_path": "docs/kometa/guides/assets.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/kometa/guides/assets.md",
+        "tags": ["asset-workflow", "collection-settings"],
+        "content": """collections:
+  /// < : ** : > ?:
+    name_mapping: crazy-punctuation-collection
+    trakt_list: https://trakt.tv/users/moonilism/lists/a24
 """,
     },
     {

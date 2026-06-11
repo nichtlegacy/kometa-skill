@@ -1,0 +1,7 @@
+settings:
+  operations:
+    split_duplicates: true
+libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml

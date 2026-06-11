@@ -1,0 +1,7 @@
+libraries:
+  Movies:
+    operations:
+      delete_collections:
+        configured: false
+        managed: true
+        less: 2

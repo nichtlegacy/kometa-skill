@@ -1,0 +1,7 @@
+libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml
+        report_path: config/reports/movies.yml
+settings:
+  save_report: true

@@ -1,0 +1,1 @@
+Create a config.yml snippet that writes a Movies report to config/reports/movies.yml, saves reports, only filters missing items, ignores unreleased missing items, and keeps filtered-item output quiet.

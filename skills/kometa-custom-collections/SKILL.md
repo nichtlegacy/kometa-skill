@@ -458,6 +458,7 @@ Use these tiny examples for prompt grounding:
 - provider depth: `gold-tmdb-watch-provider-region`, `gold-imdb-language-keyword`, `gold-trakt-list-details-summary`, `gold-trakt-chart-time-window`, `gold-mdblist-object-limit`, `gold-letterboxd-note-filter`, `gold-anilist-country-tag`, `gold-anidb-relation-franchise`, `gold-mal-studio-score`
 - long-tail: `gold-tvdb-arrowverse`, `gold-mdblist-weekly-top`, `gold-letterboxd-90s-endings`, `gold-anidb-tag-anime`, `gold-anilist-current-season`, `gold-mal-top-action`, `gold-sonarr-tag-series`, `gold-boxofficemojo-worldwide`
 - template/ops: `gold-template-external-actor`, `gold-template-external-reuse`, `gold-template-conditional`, `gold-template-optional-null`, `gold-smart-label-expanded`, `gold-textfile-ranked-order`, `gold-textfile-episode-builder-level`, `gold-radarr-tag-operations`, `gold-collection-report-controls`, `gold-remove-overlay-label-season`, `gold-server-preroll-schedule`, `gold-sync-to-trakt-list`, `gold-item-language-preferences`, `gold-item-episode-retention`, `gold-item-arr-tag-sync`
+- repair/clean-art: `gold-remove-overlay-label-episode`, `gold-collection-name-mapping-assets`
 
 ## Stopping Condition
 

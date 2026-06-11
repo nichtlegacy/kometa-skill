@@ -1,5 +1,5 @@
 {
-  "gold_examples": 74,
+  "gold_examples": 82,
   "gold_authors": [
     "0x5f3",
     "Adam-Pope",
@@ -14,10 +14,12 @@
     "anidb-builder",
     "anilist-builder",
     "anime-builder",
+    "anime-workflow",
     "arr-operations",
     "asset-workflow",
     "boxofficemojo-builder",
     "builder-level",
+    "cleanup-workflow",
     "collection-ordering",
     "collection-settings",
     "config-minimal",
@@ -59,6 +61,7 @@
     "reporting",
     "resolution-overlay",
     "ribbon-overlay",
+    "scheduled-operations",
     "seasonal-default",
     "server-preroll",
     "show-policies",

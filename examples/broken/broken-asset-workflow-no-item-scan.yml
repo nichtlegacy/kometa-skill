@@ -1,0 +1,8 @@
+libraries:
+  Movies:
+    overlay_files:
+      - default: resolution
+settings:
+  asset_directory: config/assets
+  prioritize_assets: true
+  asset_folders: true

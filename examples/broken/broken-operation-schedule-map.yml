@@ -1,0 +1,8 @@
+libraries:
+  Movies:
+    operations:
+      schedule: weekly(friday)
+      split_duplicates: true
+      mass_critic_rating_update:
+        - tmdb
+        - imdb

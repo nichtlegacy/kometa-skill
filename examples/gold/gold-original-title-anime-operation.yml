@@ -1,0 +1,6 @@
+libraries:
+  Anime:
+    operations:
+      mass_original_title_update:
+        - anidb_official
+        - mal

@@ -185,7 +185,9 @@ Use these examples first:
 - `examples/gold/gold-custom-resolution-overlay.yml`
 - `examples/gold/gold-default-resolution-call.yml`
 - `examples/gold/gold-asset-first-overlay-config.yml`
+- `examples/gold/gold-asset-directory-multi-root.yml`
 - `examples/gold/gold-remove-overlay-label-season.yml`
+- `examples/gold/gold-remove-overlay-label-episode.yml`
 
 ## Review Checklist
 
@@ -196,6 +198,7 @@ Use these examples first:
 - does the answer imply unsafe overlay scheduling behavior?
 - does the advice protect clean art or does it casually recommend `reapply_overlays`?
 - does the wider workflow need asset-directory guidance even if the output file itself is only `overlays:`?
+- if the user is really fixing bad clean art, should this be routed to a small repair collection instead of more overlay YAML?
 
 ## Stopping Condition
 

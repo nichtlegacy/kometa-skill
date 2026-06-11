@@ -62,6 +62,10 @@ If the input is a log excerpt rather than YAML:
 - dynamic collections missing required `type` or `data`
 - metadata edits placed at the wrong hierarchy level for seasons, episodes, albums, or tracks
 - `report_path` placed under root `settings:` instead of the library
+- `operations` placed under root `settings:` instead of the library
+- `schedule` placed inside a plain operations mapping instead of scheduled operation list items
+- `report_path` placed inside a file block instead of the library
+- asset-first overlay configs missing `assets_for_all`
 - `reapply_overlays: true` left on with poster-reset workflows
 - overlay failures caused by already-overlaid art or corrupt backup posters
 
@@ -80,8 +84,11 @@ If the input is a log excerpt rather than YAML:
 - Read `[CRITICAL]` first, then `[ERROR]`
 - Use the item line above the error when it narrows the scope
 - `trakt_list requires Trakt to be configured` means missing dependency, not bad nesting
+- `Playlist Error: Library: XYZ not defined` means wrong Plex library name or missing library reference
+- `Plex Error: No Items found in Plex` is often zero builder results, not malformed YAML
 - `This item's poster already has an Overlay` means clean-art workflow failure, not a random setting toggle problem
 - `cannot identify image file ... Original Posters` points to corrupt or unreadable clean-art backups
+- `Failed to parse URL` points to a bad builder URL, not a missing connector
 - `Overlay Update Not Needed` is a success message, not a failure
 - for template review, check variable rules before assuming YAML indentation is the problem
 
@@ -126,6 +133,10 @@ Diagnosis:
 - `evals/fixtures/broken-collection-shape.yml`
 - `evals/fixtures/broken-playlist-multi-builder.yml`
 - `evals/fixtures/broken-report-path-placement.yml`
+- `evals/fixtures/broken-operations-under-settings.yml`
+- `evals/fixtures/broken-operation-schedule-map.yml`
+- `evals/fixtures/broken-report-path-file-block.yml`
+- `evals/fixtures/broken-asset-workflow-no-item-scan.yml`
 - `evals/fixtures/broken-template-variable-conflict.yml`
 - `evals/fixtures/broken-template-file-boundary.yml`
 - `evals/fixtures/broken-smart-label-shape.yml`
@@ -144,9 +155,15 @@ Diagnosis:
 - `evals/fixtures/risky-overlay-bloat-config.yml`
 - `evals/fixtures/log-trakt-missing-config.log`
 - `evals/fixtures/log-overlay-already-overlaid.log`
+- `evals/fixtures/log-playlist-library-not-defined.log`
+- `evals/fixtures/log-overlay-corrupt-original-poster.log`
+- `evals/fixtures/log-plex-no-items-found.log`
 - `references/cards/kometa--yaml.md`
 - `references/cards/logs--reading.md`
 - `references/cards/overlays--clean-art.md`
+- `references/cards/config--operations.md`
+- `references/cards/config--asset-workflow.md`
+- `references/cards/config--reports.md`
 - `references/cards/collections--smart-label.md`
 - `references/cards/templates--conditionals.md`
 - `references/cards/templates--reuse.md`
