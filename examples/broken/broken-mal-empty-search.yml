@@ -1,0 +1,5 @@
+collections:
+  MAL Search:
+    mal_search:
+    collection_order: custom
+    sync_mode: sync

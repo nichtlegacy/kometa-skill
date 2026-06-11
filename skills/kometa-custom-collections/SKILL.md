@@ -176,6 +176,8 @@ Use TMDb for:
 Default guidance:
 
 - keep `sort_by` inside `tmdb_discover`
+- `watch_region` and `region` should stay uppercase
+- provider filters like `with_watch_providers` usually need `watch_region`
 - use `sync_mode: sync` + `collection_order: custom` for ranked result sets
 - use IDs or exact discover parameters when possible
 
@@ -193,6 +195,7 @@ Default guidance:
 
 - Trakt auth is required
 - use normal Trakt list URLs, not share links
+- `time_period` does not apply to `trending` or `popular` chart types
 - `collection_order: custom` is usually the right default
 
 ### IMDb
@@ -208,6 +211,7 @@ Use IMDb for:
 Default guidance:
 
 - IMDb search is best for interests, awards, cast, keywords, vote thresholds, runtime thresholds, and niche discovery
+- language filters use IMDb-compatible three-letter codes, not two-letter Plex-style codes
 - for complex search ask for exact IMDb search intent, not vague genre prose if accuracy matters
 - use `sync_mode: sync` + `collection_order: custom` for ranked result sets
 
@@ -249,6 +253,13 @@ Default guidance:
 - Arr builders: `radarr_all`, `radarr_taglist`, `sonarr_all`, `sonarr_taglist`
 - BoxOfficeMojo: `mojo_world`, `mojo_domestic`, `mojo_international`, `mojo_all_time`, `mojo_never`, `mojo_record`
 - hand-curated lists: `text_file`, best when a local text file is the real source of truth
+
+Provider gotchas:
+
+- MDBList multi-list inputs should be YAML lists or object form, not one comma-packed string
+- Letterboxd is movie-only, so push back on TV collection asks
+- AniDB relation wants an AniDB ID or AniDB URL, not a title string
+- MAL search needs at least one real subattribute
 
 ## Text File Builder
 
@@ -358,6 +369,21 @@ collections:
       sort_by: rating.desc
 ```
 
+### TMDb watch providers
+
+```yaml
+collections:
+  Streaming Action In Germany:
+    tmdb_discover:
+      with_genres: 28
+      with_watch_providers: 8|9
+      watch_region: DE
+      with_watch_monetization_types: flatrate
+      sort_by: popularity.desc
+    collection_order: custom
+    sync_mode: sync
+```
+
 ### Plex smart collection
 
 ```yaml
@@ -421,6 +447,7 @@ Read only the relevant reference card for the job:
 - item bulk edits: `references/cards/collections--item-updates.md`
 - Arr behavior: `references/cards/collections--arr-settings.md`
 - provider cards: `references/cards/collections--provider-*.md`
+- provider deep cards: `references/cards/collections--provider-tmdb-deep.md`, `references/cards/collections--provider-trakt-deep.md`, `references/cards/collections--provider-imdb-deep.md`, `references/cards/collections--provider-mdblist-deep.md`, `references/cards/collections--provider-letterboxd-deep.md`, `references/cards/collections--provider-anime-deep.md`
 - smart collections: `references/cards/collections--smart-label.md`
 - text file lists: `references/cards/builders--textfile.md`
 - template mechanics: `references/cards/templates--core.md`, `references/cards/templates--variables.md`, `references/cards/templates--conditionals.md`, `references/cards/templates--external.md`, `references/cards/templates--reuse.md`
@@ -428,6 +455,7 @@ Read only the relevant reference card for the job:
 Use these tiny examples for prompt grounding:
 
 - mainline: `gold-tmdb-discover-sci-fi`, `gold-trakt-list-smart-label`, `gold-imdb-search-heist`, `gold-plex-smart-filter-unwatched`, `gold-tautulli-popular-30d`
+- provider depth: `gold-tmdb-watch-provider-region`, `gold-imdb-language-keyword`, `gold-trakt-list-details-summary`, `gold-trakt-chart-time-window`, `gold-mdblist-object-limit`, `gold-letterboxd-note-filter`, `gold-anilist-country-tag`, `gold-anidb-relation-franchise`, `gold-mal-studio-score`
 - long-tail: `gold-tvdb-arrowverse`, `gold-mdblist-weekly-top`, `gold-letterboxd-90s-endings`, `gold-anidb-tag-anime`, `gold-anilist-current-season`, `gold-mal-top-action`, `gold-sonarr-tag-series`, `gold-boxofficemojo-worldwide`
 - template/ops: `gold-template-external-actor`, `gold-template-external-reuse`, `gold-template-conditional`, `gold-template-optional-null`, `gold-smart-label-expanded`, `gold-textfile-ranked-order`, `gold-textfile-episode-builder-level`, `gold-radarr-tag-operations`, `gold-collection-report-controls`, `gold-remove-overlay-label-season`, `gold-server-preroll-schedule`, `gold-sync-to-trakt-list`, `gold-item-language-preferences`, `gold-item-episode-retention`, `gold-item-arr-tag-sync`
 

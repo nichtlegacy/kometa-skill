@@ -1,0 +1,8 @@
+collections:
+  Japanese Pirate Anime:
+    anilist_search:
+      tag: Pirates
+      country: JP
+      sort_by: popular
+    collection_order: custom
+    sync_mode: sync

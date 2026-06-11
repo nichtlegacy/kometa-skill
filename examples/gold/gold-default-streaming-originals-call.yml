@@ -1,0 +1,6 @@
+overlay_files:
+  - default: streaming
+    template_variables:
+      originals_only: true
+      use_disney: false
+      weight_amazon: 170

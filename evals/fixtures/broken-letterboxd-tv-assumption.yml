@@ -1,0 +1,7 @@
+collections:
+  TV Favorites:
+    letterboxd_list_details:
+      url: https://letterboxd.com/example/list/tv-favorites/
+      limit: 20
+    collection_order: custom
+    sync_mode: sync

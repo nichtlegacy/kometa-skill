@@ -1,0 +1,7 @@
+overlay_files:
+  - default: resolution
+    template_variables:
+      use_1080p: false
+      use_720p: false
+      use_576p: false
+      use_480p: false

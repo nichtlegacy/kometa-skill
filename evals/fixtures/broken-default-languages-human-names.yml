@@ -1,0 +1,6 @@
+overlay_files:
+  - default: languages
+    template_variables:
+      languages:
+        - English
+        - Japanese

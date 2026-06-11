@@ -108,6 +108,8 @@ Important rules:
 - overlapping default packs often expose `weight_<key>` to force one generated overlay to win
 - `builder_level` belongs inside `template_variables` when a default overlay should target seasons or episodes
 - poster rating defaults often assume matching rating-update operations already exist in `config.yml`
+- `originals_only: true` on the streaming pack changes the source behavior, so call that out
+- network and studio packs do not expose per-network or per-studio toggle lists
 - do not invent raw `overlays:` bodies when the user only asked for a default call
 - overlay scheduling happens at the library level with `schedule_overlays`, not per overlay file
 
@@ -190,6 +192,34 @@ libraries:
           schedule_valentine: range(02/10-02/15)
 ```
 
+### Streaming pack
+
+```yaml
+libraries:
+  Movies:
+    overlay_files:
+      - default: streaming
+        template_variables:
+          originals_only: true
+          use_disney: false
+          weight_amazon: 170
+```
+
+### Languages pack
+
+```yaml
+libraries:
+  Movies:
+    overlay_files:
+      - default: languages
+        template_variables:
+          languages:
+            - en
+            - ja
+          use_subtitles: true
+          style: square
+```
+
 ### Default playlist pack
 
 ```yaml
@@ -212,6 +242,12 @@ Read only what matches the request:
 - `references/cards/defaults--playlist-deep.md`
 - `references/cards/defaults--guide.md`
 - `references/cards/defaults--overlay-packs.md`
+- `references/cards/defaults--ratings-pack.md`
+- `references/cards/defaults--streaming-pack.md`
+- `references/cards/defaults--resolution-pack.md`
+- `references/cards/defaults--languages-pack.md`
+- `references/cards/defaults--network-pack.md`
+- `references/cards/defaults--studio-pack.md`
 - `references/cards/defaults--overlay_variables.md`
 - `references/cards/defaults--overlay_text_variables.md`
 
@@ -219,6 +255,11 @@ Use these tiny examples first:
 
 - `examples/gold/gold-default-imdb-call.yml`
 - `examples/gold/gold-default-resolution-call.yml`
+- `examples/gold/gold-default-streaming-originals-call.yml`
+- `examples/gold/gold-default-resolution-4k-library-call.yml`
+- `examples/gold/gold-default-languages-subtitles-call.yml`
+- `examples/gold/gold-default-network-episode-white-call.yml`
+- `examples/gold/gold-default-studio-bigger-season-call.yml`
 - `examples/gold/gold-default-ratings-episode-call.yml`
 - `examples/gold/gold-default-ribbon-priority-call.yml`
 - `examples/gold/gold-default-seasonal-data-call.yml`

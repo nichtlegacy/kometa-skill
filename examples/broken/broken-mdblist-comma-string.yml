@@ -1,0 +1,5 @@
+collections:
+  Combined Lists:
+    mdblist_list: https://mdblist.com/lists/example/one, https://mdblist.com/lists/example/two
+    collection_order: custom
+    sync_mode: sync

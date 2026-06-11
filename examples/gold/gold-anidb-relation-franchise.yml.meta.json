@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-anidb-relation-franchise",
+  "source_path": "docs/files/builders/anidb/relation.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anidb/relation.md",
+  "tags": [
+    "anidb-builder",
+    "anime-builder"
+  ]
+}

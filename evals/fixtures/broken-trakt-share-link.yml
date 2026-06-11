@@ -1,0 +1,5 @@
+collections:
+  Reddit Top 250:
+    trakt_list: https://trakt.tv/shares/lists/123456
+    collection_order: custom
+    sync_mode: sync

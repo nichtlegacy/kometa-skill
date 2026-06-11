@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-default-streaming-originals-call",
+  "source_path": "docs/defaults/overlays/streaming.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/streaming.md",
+  "tags": [
+    "default-overlay",
+    "streaming-overlay"
+  ]
+}

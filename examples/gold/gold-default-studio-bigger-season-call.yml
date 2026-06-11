@@ -1,0 +1,7 @@
+overlay_files:
+  - default: studio
+    template_variables:
+      builder_level: season
+      style: bigger
+      vertical_align: bottom
+      horizontal_align: left

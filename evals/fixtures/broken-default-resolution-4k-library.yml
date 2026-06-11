@@ -1,0 +1,4 @@
+libraries:
+  4K Movies:
+    overlay_files:
+      - default: resolution

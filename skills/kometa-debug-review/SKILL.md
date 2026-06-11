@@ -51,6 +51,13 @@ If the input is a log excerpt rather than YAML:
 - template variable declared as both `default` and `optional`
 - `external_templates` or raw `collections:` pasted into `config.yml`
 - `smart_label` used without a real builder or with smart-filter criteria nested in the wrong place
+- default ratings pack called with no meaningful template variables
+- invented default-pack toggles like `use_hbo` or `use_pixar` on packs that do not expose them
+- TMDb region or watch-region values using the wrong case or shape
+- Trakt share links used instead of standard browser list URLs
+- MDBList multi-list values packed into one comma string
+- Letterboxd treated like a TV-capable source
+- MAL search blocks with no real subattributes
 - Trakt or MDBList builders with no matching connector in `config.yml`
 - dynamic collections missing required `type` or `data`
 - metadata edits placed at the wrong hierarchy level for seasons, episodes, albums, or tracks
@@ -122,6 +129,18 @@ Diagnosis:
 - `evals/fixtures/broken-template-variable-conflict.yml`
 - `evals/fixtures/broken-template-file-boundary.yml`
 - `evals/fixtures/broken-smart-label-shape.yml`
+- `evals/fixtures/broken-default-ratings-no-variables.yml`
+- `evals/fixtures/broken-default-streaming-unsupported-region-toggle.yml`
+- `evals/fixtures/broken-default-resolution-4k-library.yml`
+- `evals/fixtures/broken-default-languages-human-names.yml`
+- `evals/fixtures/broken-default-network-custom-toggle.yml`
+- `evals/fixtures/broken-default-studio-custom-toggle.yml`
+- `evals/fixtures/broken-tmdb-watch-region.yml`
+- `evals/fixtures/broken-imdb-language-code.yml`
+- `evals/fixtures/broken-trakt-share-link.yml`
+- `evals/fixtures/broken-mdblist-comma-string.yml`
+- `evals/fixtures/broken-letterboxd-tv-assumption.yml`
+- `evals/fixtures/broken-mal-empty-search.yml`
 - `evals/fixtures/risky-overlay-bloat-config.yml`
 - `evals/fixtures/log-trakt-missing-config.log`
 - `evals/fixtures/log-overlay-already-overlaid.log`

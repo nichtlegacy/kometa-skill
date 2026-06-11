@@ -246,6 +246,80 @@ playlist_files:
 """,
     },
     {
+        "name": "gold-default-streaming-originals-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/overlays/streaming.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/streaming.md",
+        "tags": ["default-overlay", "streaming-overlay"],
+        "content": """overlay_files:
+  - default: streaming
+    template_variables:
+      originals_only: true
+      use_disney: false
+      weight_amazon: 170
+""",
+    },
+    {
+        "name": "gold-default-resolution-4k-library-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/overlays/resolution.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/resolution.md",
+        "tags": ["default-overlay", "resolution-overlay"],
+        "content": """overlay_files:
+  - default: resolution
+    template_variables:
+      use_1080p: false
+      use_720p: false
+      use_576p: false
+      use_480p: false
+""",
+    },
+    {
+        "name": "gold-default-languages-subtitles-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/overlays/languages.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/languages.md",
+        "tags": ["default-overlay", "language-overlay"],
+        "content": """overlay_files:
+  - default: languages
+    template_variables:
+      languages:
+        - en
+        - ja
+      use_subtitles: true
+      style: square
+""",
+    },
+    {
+        "name": "gold-default-network-episode-white-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/overlays/network.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/network.md",
+        "tags": ["default-overlay", "network-overlay", "builder-level"],
+        "content": """overlay_files:
+  - default: network
+    template_variables:
+      style: white
+      vertical_offset: 390
+      builder_level: episode
+""",
+    },
+    {
+        "name": "gold-default-studio-bigger-season-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/overlays/studio.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/studio.md",
+        "tags": ["default-overlay", "studio-overlay", "builder-level"],
+        "content": """overlay_files:
+  - default: studio
+    template_variables:
+      builder_level: season
+      style: bigger
+      vertical_align: bottom
+      horizontal_align: left
+""",
+    },
+    {
         "name": "gold-default-seasonal-data-call",
         "kind": "official-gold",
         "source_path": "docs/defaults/movie/seasonal.md",
@@ -309,6 +383,36 @@ playlist_files:
     collection_order: custom
     schedule:
       - weekly(sunday)
+""",
+    },
+    {
+        "name": "gold-trakt-list-details-summary",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/trakt/list.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/trakt/list.md",
+        "tags": ["trakt-builder", "collection-ordering"],
+        "content": """collections:
+  Reddit Top 250:
+    trakt_list_details: https://trakt.tv/users/jaygreene/lists/reddit-top-250-2019-edition
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-trakt-chart-time-window",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/trakt/chart.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/trakt/chart.md",
+        "tags": ["trakt-builder", "collection-ordering"],
+        "content": """collections:
+  Monthly Popular Sci-Fi:
+    trakt_chart:
+      chart: watched
+      time_period: monthly
+      genres: science-fiction
+      limit: 25
+    collection_order: custom
+    sync_mode: sync
 """,
     },
     {
@@ -392,6 +496,24 @@ playlist_files:
 """,
     },
     {
+        "name": "gold-tmdb-watch-provider-region",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/tmdb/discover/movie.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/tmdb/discover/movie.md",
+        "tags": ["tmdb-builder", "collection-ordering"],
+        "content": """collections:
+  Streaming Action In Germany:
+    tmdb_discover:
+      with_genres: 28
+      with_watch_providers: 8|9
+      watch_region: DE
+      with_watch_monetization_types: flatrate
+      sort_by: popularity.desc
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
         "name": "gold-trakt-list-smart-label",
         "kind": "official-gold",
         "source_path": "docs/files/settings.md",
@@ -422,6 +544,25 @@ playlist_files:
       rating.gte: 7.0
       votes.gte: 50000
       sort_by: rating.desc
+""",
+    },
+    {
+        "name": "gold-imdb-language-keyword",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/imdb/search.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/imdb/search.md",
+        "tags": ["imdb-builder", "collection-ordering"],
+        "content": """collections:
+  German Crime Thrillers:
+    imdb_search:
+      type: movie
+      keyword: thriller
+      language.primary: ger
+      rating.gte: 6.5
+      votes.gte: 10000
+      sort_by: rating.desc
+    collection_order: custom
+    sync_mode: sync
 """,
     },
     {
@@ -661,6 +802,22 @@ collections:
 """,
     },
     {
+        "name": "gold-mdblist-object-limit",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/mdblist/list.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/mdblist/list.md",
+        "tags": ["mdblist-builder", "collection-ordering"],
+        "content": """collections:
+  Serialized Crime Picks:
+    mdblist_list:
+      url: https://mdblist.com/lists/example/serialized-crime
+      limit: 20
+      sort_by: rank.asc
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
         "name": "gold-letterboxd-90s-endings",
         "kind": "official-gold",
         "source_path": "docs/files/builders/letterboxd/list.md",
@@ -671,6 +828,22 @@ collections:
     letterboxd_list_details:
       url: https://letterboxd.com/brianformo/list/vultures-101-best-movie-endings/
       year: 1990-1999
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-letterboxd-note-filter",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/letterboxd/list.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/letterboxd/list.md",
+        "tags": ["letterboxd-builder", "collection-ordering"],
+        "content": """collections:
+  Four-Star Rewatches:
+    letterboxd_list_details:
+      url: https://letterboxd.com/example/list/rewatch-favorites/
+      rating: 4-5
+      note: rewatch
     collection_order: custom
     sync_mode: sync
 """,
@@ -692,6 +865,22 @@ collections:
 """,
     },
     {
+        "name": "gold-anilist-country-tag",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/anilist/search.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anilist/search.md",
+        "tags": ["anilist-builder", "anime-builder"],
+        "content": """collections:
+  Japanese Pirate Anime:
+    anilist_search:
+      tag: Pirates
+      country: JP
+      sort_by: popular
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
         "name": "gold-anidb-tag-anime",
         "kind": "official-gold",
         "source_path": "docs/files/builders/anidb/overview.md",
@@ -702,6 +891,17 @@ collections:
     anidb_tag_name: Pirates
     collection_order: custom
     sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-anidb-relation-franchise",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/anidb/relation.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/anidb/relation.md",
+        "tags": ["anidb-builder", "anime-builder"],
+        "content": """collections:
+  All Sword Art Online:
+    anidb_relation: 8692
 """,
     },
     {
@@ -716,6 +916,23 @@ collections:
       limit: 100
       sort_by: score.desc
       genre: Action
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-mal-studio-score",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/myanimelist/search.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/myanimelist/search.md",
+        "tags": ["mal-builder", "anime-builder"],
+        "content": """collections:
+  Top Bones TV Anime:
+    mal_search:
+      type: tv
+      studio: Bones
+      score.gte: 7.5
+      sort_by: score.desc
     collection_order: custom
     sync_mode: sync
 """,

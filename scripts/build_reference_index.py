@@ -275,6 +275,114 @@ CUSTOM_CARD_CONTENT = {
 - use per-key toggles to trim noisy overlays before writing a custom overlay file
 - if the user wants arbitrary placement logic or custom selectors, route to a custom overlay file
 """,
+    "defaults--ratings-pack.md": """# Default Ratings Pack
+
+- Canon: `docs/defaults/overlays/ratings.md`, `docs/kometa/guides/ratings.md`, `docs/config/operations.md`
+
+## High-Value Variables
+
+- `rating1`, `rating2`, `rating3`
+- `rating1_image`, `rating2_image`, `rating3_image`
+- `horizontal_position`
+- `builder_level`
+- per-rating style overrides like `rating1_horizontal_offset`
+
+## Hard Rules
+
+- this pack needs explicit template variables or it will not apply overlays
+- it reads ratings already stored in Plex; it does not fetch them directly
+- matching `mass_*_rating_update` operations are usually required for meaningful output
+- episode ratings need `builder_level: episode` plus episode rating operations
+""",
+    "defaults--streaming-pack.md": """# Default Streaming Pack
+
+- Canon: `docs/defaults/overlays/streaming.md`
+
+## High-Value Variables
+
+- `originals_only`
+- `use_<service>`
+- `weight_<service>`
+- shared overlay placement variables
+
+## Practical Rules
+
+- `originals_only: true` switches the source to Kometa-maintained MDBLists
+- without `originals_only`, the pack uses TMDb discover data
+- regional service availability is baked into the pack and some keys are region-gated
+- use `weight_<service>` when multiple streaming overlays can compete for one slot
+""",
+    "defaults--resolution-pack.md": """# Default Resolution Pack
+
+- Canon: `docs/defaults/overlays/resolution.md`
+
+## High-Value Variables
+
+- `use_1080p`, `use_720p`, `use_576p`, `use_480p`
+- `use_dv`, `use_hdr`, `use_hlg`, `use_dvhdrplus`
+- edition toggles like `use_extended`, `use_imax`, `use_directors`
+- `builder_level`
+
+## Practical Rules
+
+- this pack reads Plex resolution and edition data, not third-party metadata
+- on 4K-only libraries, disabling lower-resolution keys can reduce wasted work
+- edition overlays rely on Plex edition values or TRaSH-style filenames
+- dovetail overlays are internal implementation details, not user-facing switches
+""",
+    "defaults--languages-pack.md": """# Default Languages Pack
+
+- Canon: `docs/defaults/overlays/languages.md`
+
+## High-Value Variables
+
+- `languages`
+- `use_subtitles`
+- `style`
+- shared placement variables
+
+## Practical Rules
+
+- `languages` should use ISO 639-1 style codes such as `en`, `de`, or `ja`
+- `use_subtitles: true` switches the pack from audio-track matching to subtitle-track matching
+- `style` selects among round, square, and half variants
+- this pack reads track names from Plex/file metadata, so naming quality affects results
+""",
+    "defaults--network-pack.md": """# Default Network Pack
+
+- Canon: `docs/defaults/overlays/network.md`
+
+## High-Value Variables
+
+- `style`
+- `builder_level`
+- shared placement variables
+
+## Practical Rules
+
+- valid levels are show, season, and episode
+- `style: white` selects the alternate image variant
+- the network list is internal to the default and is not exposed through per-network template variables
+- use a custom overlay file if the user wants arbitrary include or exclude logic per network
+""",
+    "defaults--studio-pack.md": """# Default Studio Pack
+
+- Canon: `docs/defaults/overlays/studio.md`
+
+## High-Value Variables
+
+- `style`
+- `builder_level`
+- `horizontal_align`, `vertical_align`
+- `horizontal_offset`, `vertical_offset`
+
+## Practical Rules
+
+- valid levels are movie, show, season, and episode
+- `style: bigger` selects the alternate studio image set
+- studio names come from Plex metadata and are not exposed as a per-studio toggle list
+- use a custom overlay file if the user needs studio-specific filtering or custom assets
+""",
     "collections--core.md": """# Collection Core
 
 - Scope: standalone `collections:` files only
@@ -511,6 +619,25 @@ sort_title: +10_My Ranked Collection
 - Commas inside supported discover filters mean AND, pipes mean OR
 - `tmdb_region` is a definition setting for some TMDb charts; `region` inside `tmdb_discover` filters discover output
 """,
+    "collections--provider-tmdb-deep.md": """# TMDb Discover Deep
+
+- Canon: `docs/files/builders/tmdb/discover/movie.md`
+
+## High-Value Patterns
+
+- ratings: `vote_average.gte`, `vote_count.gte`
+- release windows: `primary_release_date.gte`, `primary_release_date.lte`
+- geography: `region`, `with_origin_country`, `with_original_language`
+- providers: `with_watch_providers`, `watch_region`, `with_watch_monetization_types`
+- discover logic: commas mean AND, pipes mean OR on supported fields
+
+## Practical Rules
+
+- `region` and `watch_region` should use uppercase ISO 3166-1 codes
+- `with_watch_providers` is weak without a matching `watch_region`
+- keep `sort_by` inside the builder, not at collection root
+- use exact numeric IDs when the source field expects IDs rather than names
+""",
     "collections--provider-trakt.md": """# Trakt Collections
 
 - Canon: `docs/files/builders/trakt/overview.md`, `docs/files/builders/trakt/list.md`, `docs/files/settings.md`
@@ -536,6 +663,24 @@ sort_title: +10_My Ranked Collection
 - `collection_order: custom` usually fits best because list order matters
 - `smart_label` is a good match when the user wants a smart Plex collection from a third-party list
 """,
+    "collections--provider-trakt-deep.md": """# Trakt Provider Deep
+
+- Canon: `docs/files/builders/trakt/list.md`, `docs/files/builders/trakt/chart.md`, `docs/files/builders/trakt/recommendations.md`
+
+## High-Value Patterns
+
+- `trakt_list`: public or private list URLs in normal browser form
+- `trakt_list_details`: same list pull plus description import
+- `trakt_chart`: `chart`, `time_period`, `limit`, `years`, `genres`, `languages`
+- `trakt_recommendations`: personalized recommendation pulls
+
+## Practical Rules
+
+- private lists require Trakt auth but still use the normal browser URL
+- do not use Trakt share links
+- `time_period` does not apply to `trending` or `popular` chart types
+- `trakt_recommendations` implies a stronger auth dependency than plain public charts
+""",
     "collections--provider-imdb.md": """# IMDb Collections
 
 - Canon: `docs/files/builders/imdb/overview.md`, `docs/files/builders/imdb/search.md`
@@ -559,6 +704,24 @@ sort_title: +10_My Ranked Collection
 - Recommend manual verification on IMDb search pages when the query is complex
 - `sync_mode: sync` plus `collection_order: custom` is the safe default for ranked IMDb result sets
 - Use IMDb IDs or exact option values when possible; free-text guesses are weaker than explicit IDs
+""",
+    "collections--provider-imdb-deep.md": """# IMDb Search Deep
+
+- Canon: `docs/files/builders/imdb/search.md`
+
+## High-Value Patterns
+
+- interests and keywords: `interests`, `keyword`, `keyword.any`
+- list intersection: `list`, `list.any`, `list.not`
+- language filters: `language`, `language.primary`
+- thresholds: `rating.gte`, `votes.gte`, `runtime.gte`, `popularity.gte`
+
+## Practical Rules
+
+- IMDb language filters use ISO 639-2 codes, not two-letter Plex-style language codes
+- IMDb interests accept either the documented key or the interest ID
+- for ranked niche collections, pair topic filters with vote or rating floors
+- if the query is very complex, ground it against the IMDb search page instead of guessing combinations
 """,
     "collections--provider-plex.md": """# Plex Local Collections
 
@@ -642,6 +805,23 @@ sort_title: +10_My Ranked Collection
 - MDBList freshness can lag behind upstream sites
 - external mirrored lists may depend on API-key ownership or public external-list settings
 """,
+    "collections--provider-mdblist-deep.md": """# MDBList Deep
+
+- Canon: `docs/files/builders/mdblist/list.md`
+
+## High-Value Patterns
+
+- scalar URL form for one list
+- object form with `url`, `limit`, and `sort_by`
+- YAML list form for multiple lists
+
+## Practical Rules
+
+- do not cram multiple URLs into one comma-separated string
+- prefer object form when the user needs limit or sort control
+- MDBList ordering is worth preserving with `collection_order: custom`
+- call out freshness drift when the user expects real-time parity with upstream sites
+""",
     "collections--provider-letterboxd.md": """# Letterboxd Collections
 
 - Canon: `docs/files/builders/letterboxd/overview.md`, `docs/files/builders/letterboxd/list.md`
@@ -661,6 +841,23 @@ sort_title: +10_My Ranked Collection
 - `year`, `rating`, and `note` filters can be applied directly to the builder
 - `collection_order: custom` plus `sync_mode: sync` is the safe ranked default
 """,
+    "collections--provider-letterboxd-deep.md": """# Letterboxd Deep
+
+- Canon: `docs/files/builders/letterboxd/list.md`, `docs/files/builders/letterboxd/user_films.md`, `docs/files/builders/letterboxd/user_reviews.md`
+
+## High-Value Patterns
+
+- `letterboxd_list_details` for curated list URLs plus details
+- `year`, `rating`, and `note` filters directly on the builder
+- `letterboxd_user_films` and `letterboxd_user_reviews` for account-centric pulls
+
+## Practical Rules
+
+- this provider is movie-only
+- broad user-film pulls usually need a `limit`
+- `note` is useful when the user tags or annotates films inside Letterboxd
+- if the user expects TV support, route away before generating movie-only YAML
+""",
     "collections--provider-anime.md": """# Anime Collections
 
 - Canon: `docs/files/builders/anidb/overview.md`, `docs/files/builders/anilist/overview.md`, `docs/files/builders/myanimelist/overview.md`
@@ -678,6 +875,23 @@ sort_title: +10_My Ranked Collection
 - AniList and MAL chart/search results usually want `sync_mode: sync` plus `collection_order: custom`
 - AniDB relation/ID builders are stronger for franchise graph pulls than broad discovery
 - MAL search supports AND via commas and OR via pipes on some fields
+""",
+    "collections--provider-anime-deep.md": """# Anime Provider Deep
+
+- Canon: `docs/files/builders/anidb/relation.md`, `docs/files/builders/anilist/search.md`, `docs/files/builders/myanimelist/search.md`
+
+## Provider Split
+
+- AniDB relation: franchise graph expansion from one AniDB anchor
+- AniList search: seasonal, tag, country, source, adult, and popularity-aware discovery
+- MyAnimeList search: score, popularity, type, status, genre, studio, and SFW filtering
+
+## Practical Rules
+
+- AniDB relation expects an AniDB ID or AniDB URL, not a title guess
+- AniList search can leave `season` or `year` blank for current-season behavior
+- MAL search requires at least one subattribute
+- MAL genre and studio fields support comma for AND and pipe for OR
 """,
     "collections--provider-arr.md": """# Arr Collections
 

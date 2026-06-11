@@ -1,0 +1,8 @@
+collections:
+  German Crime Thrillers:
+    imdb_search:
+      type: movie
+      keyword: thriller
+      language.primary: de
+      rating.gte: 6.5
+      votes.gte: 10000

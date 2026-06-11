@@ -1,0 +1,8 @@
+collections:
+  Four-Star Rewatches:
+    letterboxd_list_details:
+      url: https://letterboxd.com/example/list/rewatch-favorites/
+      rating: 4-5
+      note: rewatch
+    collection_order: custom
+    sync_mode: sync

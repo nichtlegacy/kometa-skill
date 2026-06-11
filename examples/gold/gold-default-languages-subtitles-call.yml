@@ -1,0 +1,8 @@
+overlay_files:
+  - default: languages
+    template_variables:
+      languages:
+        - en
+        - ja
+      use_subtitles: true
+      style: square

@@ -1,0 +1,6 @@
+overlay_files:
+  - default: network
+    template_variables:
+      style: white
+      vertical_offset: 390
+      builder_level: episode

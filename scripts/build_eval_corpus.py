@@ -80,6 +80,84 @@ collections:
     all:
       label: <<smart_label>>
 """,
+    "broken-default-ratings-no-variables.yml": """overlay_files:
+  - default: ratings
+""",
+    "broken-default-streaming-unsupported-region-toggle.yml": """overlay_files:
+  - default: streaming
+    template_variables:
+      region: uk
+      use_disney: false
+""",
+    "broken-default-resolution-4k-library.yml": """libraries:
+  4K Movies:
+    overlay_files:
+      - default: resolution
+""",
+    "broken-default-languages-human-names.yml": """overlay_files:
+  - default: languages
+    template_variables:
+      languages:
+        - English
+        - Japanese
+""",
+    "broken-default-network-custom-toggle.yml": """overlay_files:
+  - default: network
+    template_variables:
+      use_hbo: false
+      style: white
+""",
+    "broken-default-studio-custom-toggle.yml": """overlay_files:
+  - default: studio
+    template_variables:
+      use_pixar: false
+      style: bigger
+""",
+    "broken-tmdb-watch-region.yml": """collections:
+  Streaming Action In Germany:
+    tmdb_discover:
+      with_genres: 28
+      with_watch_providers: 8|9
+      watch_region: de
+      sort_by: popularity.desc
+    collection_order: custom
+    sync_mode: sync
+""",
+    "broken-imdb-language-code.yml": """collections:
+  German Crime Thrillers:
+    imdb_search:
+      type: movie
+      keyword: thriller
+      language.primary: de
+      rating.gte: 6.5
+      votes.gte: 10000
+""",
+    "broken-trakt-share-link.yml": """collections:
+  Reddit Top 250:
+    trakt_list: https://trakt.tv/shares/lists/123456
+    collection_order: custom
+    sync_mode: sync
+""",
+    "broken-mdblist-comma-string.yml": """collections:
+  Combined Lists:
+    mdblist_list: https://mdblist.com/lists/example/one, https://mdblist.com/lists/example/two
+    collection_order: custom
+    sync_mode: sync
+""",
+    "broken-letterboxd-tv-assumption.yml": """collections:
+  TV Favorites:
+    letterboxd_list_details:
+      url: https://letterboxd.com/example/list/tv-favorites/
+      limit: 20
+    collection_order: custom
+    sync_mode: sync
+""",
+    "broken-mal-empty-search.yml": """collections:
+  MAL Search:
+    mal_search:
+    collection_order: custom
+    sync_mode: sync
+""",
     "risky-overlay-bloat-config.yml": """libraries:
   Movies:
     overlay_files:
@@ -190,6 +268,78 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-default-ratings-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a default ratings overlay block for episodes that uses critic and audience ratings on the right side and make the builder_level explicit.",
+        "expected_output": "An overlay_files default call for ratings with explicit rating slots and episode scope.",
+        "files": [],
+        "assertions": [
+            {"name": "uses ratings default", "type": "contains_all", "strings": ["default: ratings", "template_variables:"]},
+            {"name": "uses rating slot variables", "type": "contains_any", "strings": ["rating1:", "rating2:", "rating1_image:", "rating2_image:"]},
+            {"name": "uses episode builder level", "type": "contains_all", "strings": ["builder_level: episode"]},
+        ],
+    },
+    {
+        "id": "generate-default-streaming-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a default streaming overlay block that only shows originals, disables Disney+, and makes Amazon win overlap conflicts.",
+        "expected_output": "An overlay_files default call for streaming using originals_only, per-service toggles, and weights.",
+        "files": [],
+        "assertions": [
+            {"name": "uses streaming default", "type": "contains_all", "strings": ["default: streaming", "template_variables:"]},
+            {"name": "uses originals and toggle", "type": "contains_all", "strings": ["originals_only: true", "use_disney: false"]},
+            {"name": "uses service weight", "type": "contains_any", "strings": ["weight_amazon:", "weight_netflix:", "weight_disney:"]},
+        ],
+    },
+    {
+        "id": "generate-default-resolution-4k-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a default resolution overlay block for a 4K-only library and disable all lower-resolution keys for performance.",
+        "expected_output": "An overlay_files default call that trims lower-resolution overlays.",
+        "files": [],
+        "assertions": [
+            {"name": "uses resolution default", "type": "contains_all", "strings": ["default: resolution", "template_variables:"]},
+            {"name": "disables lower resolutions", "type": "contains_all", "strings": ["use_1080p: false", "use_720p: false", "use_576p: false", "use_480p: false"]},
+            {"name": "stays in default block shape", "type": "forbids_all", "strings": ["\noverlays:\n"]},
+        ],
+    },
+    {
+        "id": "generate-default-languages-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a default languages overlay block that shows English and Japanese subtitle flags in square style.",
+        "expected_output": "An overlay_files default call for languages with explicit codes and subtitle mode.",
+        "files": [],
+        "assertions": [
+            {"name": "uses languages default", "type": "contains_all", "strings": ["default: languages", "template_variables:"]},
+            {"name": "uses codes and subtitle mode", "type": "contains_all", "strings": ["use_subtitles: true", "- en", "- ja"]},
+            {"name": "uses style", "type": "contains_any", "strings": ["style: square", "style: half", "style: round"]},
+        ],
+    },
+    {
+        "id": "generate-default-network-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a default network overlay block for TV episodes using the white style and a lower vertical offset.",
+        "expected_output": "An overlay_files default call for network overlays scoped to episodes.",
+        "files": [],
+        "assertions": [
+            {"name": "uses network default", "type": "contains_all", "strings": ["default: network", "template_variables:"]},
+            {"name": "uses white style and offset", "type": "contains_all", "strings": ["style: white", "vertical_offset:"]},
+            {"name": "uses episode builder level", "type": "contains_all", "strings": ["builder_level: episode"]},
+        ],
+    },
+    {
+        "id": "generate-default-studio-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a default studio overlay block for seasons using the bigger style at the bottom-left corner.",
+        "expected_output": "An overlay_files default call for studio overlays with season scope and placement overrides.",
+        "files": [],
+        "assertions": [
+            {"name": "uses studio default", "type": "contains_all", "strings": ["default: studio", "template_variables:"]},
+            {"name": "uses style and placement", "type": "contains_all", "strings": ["style: bigger", "vertical_align: bottom", "horizontal_align: left"]},
+            {"name": "uses season builder level", "type": "contains_all", "strings": ["builder_level: season"]},
+        ],
+    },
+    {
         "id": "generate-custom-text-overlay",
         "skill": "kometa-custom-overlays",
         "prompt": "Create a custom text overlay file that marks recently added movies with a NEW ribbon.",
@@ -262,6 +412,18 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-tmdb-watch-provider-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a TMDb discover collection for popular action movies on providers 8 or 9 in Germany using flatrate monetization.",
+        "expected_output": "A collection file using TMDb provider and region filters correctly.",
+        "files": [],
+        "assertions": [
+            {"name": "uses tmdb discover", "type": "contains_all", "strings": ["collections:", "tmdb_discover:"]},
+            {"name": "uses provider and region filters", "type": "contains_all", "strings": ["with_watch_providers:", "watch_region: DE", "with_watch_monetization_types: flatrate"]},
+            {"name": "uses ranked settings", "type": "contains_any", "strings": ["collection_order: custom", "sync_mode: sync"]},
+        ],
+    },
+    {
         "id": "generate-imdb-search-collection",
         "skill": "kometa-custom-collections",
         "prompt": "Create a collection file for top heist movies using IMDb search with rating and votes thresholds.",
@@ -270,6 +432,18 @@ PROMPTS = [
         "assertions": [
             {"name": "uses imdb search", "type": "contains_all", "strings": ["collections:", "imdb_search:"]},
             {"name": "uses imdb search criteria", "type": "contains_any", "strings": ["interests: heist", "keyword: heist", "genre: crime"]},
+            {"name": "uses ranking thresholds", "type": "contains_any", "strings": ["rating.gte:", "votes.gte:", "sort_by:"]},
+        ],
+    },
+    {
+        "id": "generate-imdb-language-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create an IMDb search collection for German-language crime thrillers with strong ratings and vote counts.",
+        "expected_output": "A collection file using IMDb language and keyword filters correctly.",
+        "files": [],
+        "assertions": [
+            {"name": "uses imdb search", "type": "contains_all", "strings": ["collections:", "imdb_search:"]},
+            {"name": "uses imdb language and topic fields", "type": "contains_any", "strings": ["language.primary: ger", "language: ger", "keyword: thriller"]},
             {"name": "uses ranking thresholds", "type": "contains_any", "strings": ["rating.gte:", "votes.gte:", "sort_by:"]},
         ],
     },
@@ -322,6 +496,42 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-trakt-list-details-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a collection file from a Trakt list URL and import the list description into the collection metadata.",
+        "expected_output": "A collection file using trakt_list_details with ranked settings.",
+        "files": [],
+        "assertions": [
+            {"name": "uses trakt list details", "type": "contains_all", "strings": ["collections:", "trakt_list_details:"]},
+            {"name": "uses normal list URL", "type": "contains_any", "strings": ["https://trakt.tv/users/", "/lists/"]},
+            {"name": "uses ranked settings", "type": "contains_all", "strings": ["collection_order: custom", "sync_mode: sync"]},
+        ],
+    },
+    {
+        "id": "generate-trakt-chart-window-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a Trakt chart collection for monthly watched science-fiction titles with a limit of 25.",
+        "expected_output": "A collection file using trakt_chart with a valid time period and genre filter.",
+        "files": [],
+        "assertions": [
+            {"name": "uses trakt chart", "type": "contains_all", "strings": ["collections:", "trakt_chart:"]},
+            {"name": "uses time window and genre", "type": "contains_all", "strings": ["chart: watched", "time_period: monthly", "genres: science-fiction"]},
+            {"name": "uses limit or ranked settings", "type": "contains_any", "strings": ["limit: 25", "collection_order: custom", "sync_mode: sync"]},
+        ],
+    },
+    {
+        "id": "generate-mdblist-object-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create an MDBList collection using object form with a URL, limit 20, and rank ascending sort.",
+        "expected_output": "A collection file that uses mdblist_list object form cleanly.",
+        "files": [],
+        "assertions": [
+            {"name": "uses mdblist object form", "type": "contains_all", "strings": ["collections:", "mdblist_list:", "url:", "limit: 20", "sort_by: rank.asc"]},
+            {"name": "uses ranked settings", "type": "contains_any", "strings": ["collection_order: custom", "sync_mode: sync"]},
+            {"name": "stays out of config shape", "type": "forbids_all", "strings": ["\nlibraries:\n"]},
+        ],
+    },
+    {
         "id": "generate-letterboxd-collection",
         "skill": "kometa-custom-collections",
         "prompt": "Create a collection file from a Letterboxd list, but only keep 1990s entries and import list details.",
@@ -334,6 +544,18 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-letterboxd-note-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a Letterboxd collection from a list URL that only keeps four- and five-star entries marked with a rewatch note.",
+        "expected_output": "A collection file using Letterboxd list filters on rating and note.",
+        "files": [],
+        "assertions": [
+            {"name": "uses letterboxd builder", "type": "contains_any", "strings": ["letterboxd_list_details:", "letterboxd_list:"]},
+            {"name": "uses note or rating filters", "type": "contains_all", "strings": ["rating:", "note:"]},
+            {"name": "uses ranked settings", "type": "contains_any", "strings": ["collection_order: custom", "sync_mode: sync"]},
+        ],
+    },
+    {
         "id": "generate-anilist-collection",
         "skill": "kometa-custom-collections",
         "prompt": "Create a collection file for the current anime season using AniList search sorted by popularity.",
@@ -342,6 +564,18 @@ PROMPTS = [
         "assertions": [
             {"name": "uses anilist search", "type": "contains_all", "strings": ["anilist_search:"]},
             {"name": "uses season or anime fields", "type": "contains_any", "strings": ["season:", "year:", "sort_by: popular"]},
+            {"name": "uses ranked settings", "type": "contains_all", "strings": ["collection_order: custom", "sync_mode: sync"]},
+        ],
+    },
+    {
+        "id": "generate-anilist-country-tag-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create an AniList search collection for Japanese pirate anime sorted by popularity.",
+        "expected_output": "A collection file using AniList tag and country filters.",
+        "files": [],
+        "assertions": [
+            {"name": "uses anilist search", "type": "contains_all", "strings": ["collections:", "anilist_search:"]},
+            {"name": "uses tag and country", "type": "contains_all", "strings": ["tag: Pirates", "country: JP"]},
             {"name": "uses ranked settings", "type": "contains_all", "strings": ["collection_order: custom", "sync_mode: sync"]},
         ],
     },
@@ -358,6 +592,18 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-anidb-relation-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a collection file that expands the full Sword Art Online franchise from one AniDB relation anchor.",
+        "expected_output": "A collection file using anidb_relation with a valid AniDB anchor.",
+        "files": [],
+        "assertions": [
+            {"name": "uses anidb relation", "type": "contains_all", "strings": ["collections:", "anidb_relation:"]},
+            {"name": "uses a relation anchor value", "type": "contains_any", "strings": ["8692", "https://anidb.net/anime/"]},
+            {"name": "stays in collection shape", "type": "forbids_all", "strings": ["\nlibraries:\n"]},
+        ],
+    },
+    {
         "id": "generate-mal-collection",
         "skill": "kometa-custom-collections",
         "prompt": "Create a collection file for top action anime using MyAnimeList search and sort by score descending.",
@@ -366,6 +612,18 @@ PROMPTS = [
         "assertions": [
             {"name": "uses mal search", "type": "contains_all", "strings": ["mal_search:"]},
             {"name": "uses mal search criteria", "type": "contains_any", "strings": ["genre: Action", "sort_by: score.desc", "limit:"]},
+            {"name": "uses ranked settings", "type": "contains_all", "strings": ["collection_order: custom", "sync_mode: sync"]},
+        ],
+    },
+    {
+        "id": "generate-mal-studio-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a MyAnimeList search collection for top Bones TV anime with a score floor of 7.5.",
+        "expected_output": "A collection file using MAL studio and score filters.",
+        "files": [],
+        "assertions": [
+            {"name": "uses mal search", "type": "contains_all", "strings": ["collections:", "mal_search:"]},
+            {"name": "uses studio and score", "type": "contains_all", "strings": ["studio: Bones", "score.gte: 7.5"]},
             {"name": "uses ranked settings", "type": "contains_all", "strings": ["collection_order: custom", "sync_mode: sync"]},
         ],
     },
@@ -751,6 +1009,150 @@ PROMPTS = [
             {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "unsafe assumption", "fixed YAML"]},
             {"name": "calls out smart label requirement", "type": "contains_any", "strings": ["smart_label", "builder", "label: <<smart_label>>"]},
             {"name": "mentions misplaced filter nesting", "type": "contains_any", "strings": ["all:", "under `smart_label`", "under smart_label"]},
+        ],
+    },
+    {
+        "id": "review-broken-default-ratings",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the default ratings fixture and explain why it is a bad assumptions case even though the YAML is tiny.",
+        "expected_output": "A diagnosis that flags missing rating template variables and likely missing rating operations.",
+        "files": ["evals/fixtures/broken-default-ratings-no-variables.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out missing rating variables", "type": "contains_any", "strings": ["rating1", "template_variables", "ratings"]},
+            {"name": "mentions operations dependency", "type": "contains_any", "strings": ["mass_critic_rating_update", "mass_audience_rating_update", "operations"]},
+        ],
+    },
+    {
+        "id": "review-broken-default-streaming",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the default streaming fixture and explain which template variable is unsupported and what the pack actually handles internally.",
+        "expected_output": "A diagnosis that rejects an invented region variable on the default call.",
+        "files": ["evals/fixtures/broken-default-streaming-unsupported-region-toggle.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out invented region variable", "type": "contains_any", "strings": ["region", "unsupported", "template_variables"]},
+            {"name": "mentions internal region gating or originals_only behavior", "type": "contains_any", "strings": ["originals_only", "MDBList", "region-gated"]},
+        ],
+    },
+    {
+        "id": "review-broken-default-resolution",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the 4K-only resolution fixture and explain the performance mistake.",
+        "expected_output": "A diagnosis that flags lower-resolution overlays left enabled on a 4K-only library.",
+        "files": ["evals/fixtures/broken-default-resolution-4k-library.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out lower-resolution waste", "type": "contains_any", "strings": ["use_1080p: false", "use_720p: false", "4K-only"]},
+            {"name": "keeps it in default overlay shape", "type": "contains_any", "strings": ["default: resolution", "template_variables"]},
+        ],
+    },
+    {
+        "id": "review-broken-default-languages",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the default languages fixture and explain why the language values are wrong for this pack.",
+        "expected_output": "A diagnosis that calls for ISO 639-1 style codes rather than human language names.",
+        "files": ["evals/fixtures/broken-default-languages-human-names.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out code format", "type": "contains_any", "strings": ["ISO", "en", "ja", "language code"]},
+            {"name": "mentions languages pack", "type": "contains_any", "strings": ["default: languages", "use_subtitles", "style"]},
+        ],
+    },
+    {
+        "id": "review-broken-default-network",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the default network fixture and explain why the per-network toggle is invented.",
+        "expected_output": "A diagnosis that notes the network list is not exposed through per-network template variables.",
+        "files": ["evals/fixtures/broken-default-network-custom-toggle.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out invented per-network toggle", "type": "contains_any", "strings": ["use_hbo", "not exposed", "network"]},
+            {"name": "keeps valid variables", "type": "contains_any", "strings": ["style: white", "builder_level"]},
+        ],
+    },
+    {
+        "id": "review-broken-default-studio",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the default studio fixture and explain why the per-studio toggle is invented.",
+        "expected_output": "A diagnosis that notes the studio list is not exposed through per-studio template variables.",
+        "files": ["evals/fixtures/broken-default-studio-custom-toggle.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out invented per-studio toggle", "type": "contains_any", "strings": ["use_pixar", "not exposed", "studio"]},
+            {"name": "mentions supported style", "type": "contains_any", "strings": ["style: bigger", "builder_level"]},
+        ],
+    },
+    {
+        "id": "review-broken-tmdb-watch-region",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the TMDb discover fixture and explain the region mistake.",
+        "expected_output": "A diagnosis that flags lowercase watch_region and fixes it to uppercase ISO country code form.",
+        "files": ["evals/fixtures/broken-tmdb-watch-region.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "unsafe assumption", "fixed YAML"]},
+            {"name": "calls out uppercase region rule", "type": "contains_any", "strings": ["watch_region: DE", "uppercase", "ISO"]},
+            {"name": "mentions tmdb discover context", "type": "contains_any", "strings": ["tmdb_discover", "with_watch_providers"]},
+        ],
+    },
+    {
+        "id": "review-broken-imdb-language-code",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the IMDb search fixture and explain why the language code is wrong.",
+        "expected_output": "A diagnosis that flags the two-letter code and replaces it with an IMDb-compatible language code.",
+        "files": ["evals/fixtures/broken-imdb-language-code.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out imdb language code rule", "type": "contains_any", "strings": ["language.primary: ger", "ISO 639-2", "IMDb"]},
+            {"name": "mentions imdb search", "type": "contains_any", "strings": ["imdb_search", "keyword: thriller"]},
+        ],
+    },
+    {
+        "id": "review-broken-trakt-share-link",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the Trakt fixture and explain why the list URL shape is wrong.",
+        "expected_output": "A diagnosis that rejects Trakt share links and replaces them with a normal browser list URL.",
+        "files": ["evals/fixtures/broken-trakt-share-link.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out share-link problem", "type": "contains_any", "strings": ["share", "standard browser link", "trakt.tv/users/"]},
+            {"name": "mentions trakt builder", "type": "contains_any", "strings": ["trakt_list", "Trakt"]},
+        ],
+    },
+    {
+        "id": "review-broken-mdblist-comma-string",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the MDBList fixture and explain why the multi-list value shape is wrong.",
+        "expected_output": "A diagnosis that calls for YAML list or object form instead of one comma-packed string.",
+        "files": ["evals/fixtures/broken-mdblist-comma-string.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "unsafe assumption", "fixed YAML"]},
+            {"name": "calls out comma-string issue", "type": "contains_any", "strings": ["YAML list", "object form", "comma"]},
+            {"name": "mentions mdblist builder", "type": "contains_any", "strings": ["mdblist_list"]},
+        ],
+    },
+    {
+        "id": "review-broken-letterboxd-tv-assumption",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the Letterboxd fixture and explain the wrong media-type assumption.",
+        "expected_output": "A diagnosis that flags Letterboxd as movie-only and calls out the TV assumption.",
+        "files": ["evals/fixtures/broken-letterboxd-tv-assumption.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["unsafe assumption", "fixed YAML"]},
+            {"name": "calls out movie-only provider", "type": "contains_any", "strings": ["movie-only", "TV", "Letterboxd"]},
+            {"name": "mentions letterboxd builder", "type": "contains_any", "strings": ["letterboxd_list_details", "limit: 20"]},
+        ],
+    },
+    {
+        "id": "review-broken-mal-empty-search",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the MyAnimeList fixture and explain why the search block is invalid even though the key exists.",
+        "expected_output": "A diagnosis that requires at least one MAL search subattribute.",
+        "files": ["evals/fixtures/broken-mal-empty-search.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "unsafe assumption", "fixed YAML"]},
+            {"name": "calls out missing mal subattribute", "type": "contains_any", "strings": ["at least one", "mal_search", "genre", "studio"]},
+            {"name": "mentions mal builder", "type": "contains_any", "strings": ["MyAnimeList", "collection_order: custom"]},
         ],
     },
     {

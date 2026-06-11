@@ -1,5 +1,5 @@
 {
-  "gold_examples": 60,
+  "gold_examples": 74,
   "gold_authors": [
     "0x5f3",
     "Adam-Pope",
@@ -33,6 +33,7 @@
     "dynamic-people",
     "imdb-builder",
     "item-updates",
+    "language-overlay",
     "language-preferences",
     "letterboxd-builder",
     "library-operations",
@@ -45,6 +46,7 @@
     "metadata-match-edit",
     "metadata-show",
     "multi-builder-collection",
+    "network-overlay",
     "overlay-workflow",
     "playlist-cross-library",
     "playlist-updates",
@@ -62,6 +64,8 @@
     "show-policies",
     "smart-label",
     "sonarr-builder",
+    "streaming-overlay",
+    "studio-overlay",
     "tautulli-builder",
     "template-conditional",
     "template-external",

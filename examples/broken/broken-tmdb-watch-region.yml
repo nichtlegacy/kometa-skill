@@ -1,0 +1,9 @@
+collections:
+  Streaming Action In Germany:
+    tmdb_discover:
+      with_genres: 28
+      with_watch_providers: 8|9
+      watch_region: de
+      sort_by: popularity.desc
+    collection_order: custom
+    sync_mode: sync

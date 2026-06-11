@@ -1,0 +1,5 @@
+overlay_files:
+  - default: studio
+    template_variables:
+      use_pixar: false
+      style: bigger

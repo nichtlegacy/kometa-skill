@@ -217,3 +217,21 @@ For defaults, templates, text-file lists, and smart labels, strong pairs are:
 - `references/cards/builders--textfile.md` + `examples/gold/gold-textfile-ranked-order.yml`
 - `references/cards/templates--conditionals.md` + `examples/gold/gold-template-conditional.yml`
 - `references/cards/collections--smart-label.md` + `examples/gold/gold-smart-label-expanded.yml`
+
+For deeper defaults pack work, strong pairs are:
+
+- `references/cards/defaults--ratings-pack.md` + `examples/gold/gold-default-ratings-episode-call.yml`
+- `references/cards/defaults--streaming-pack.md` + `examples/gold/gold-default-streaming-originals-call.yml`
+- `references/cards/defaults--resolution-pack.md` + `examples/gold/gold-default-resolution-4k-library-call.yml`
+- `references/cards/defaults--languages-pack.md` + `examples/gold/gold-default-languages-subtitles-call.yml`
+- `references/cards/defaults--network-pack.md` + `examples/gold/gold-default-network-episode-white-call.yml`
+- `references/cards/defaults--studio-pack.md` + `examples/gold/gold-default-studio-bigger-season-call.yml`
+
+For deeper provider-matrix work, strong pairs are:
+
+- `references/cards/collections--provider-tmdb-deep.md` + `examples/gold/gold-tmdb-watch-provider-region.yml`
+- `references/cards/collections--provider-imdb-deep.md` + `examples/gold/gold-imdb-language-keyword.yml`
+- `references/cards/collections--provider-trakt-deep.md` + `examples/gold/gold-trakt-chart-time-window.yml`
+- `references/cards/collections--provider-mdblist-deep.md` + `examples/gold/gold-mdblist-object-limit.yml`
+- `references/cards/collections--provider-letterboxd-deep.md` + `examples/gold/gold-letterboxd-note-filter.yml`
+- `references/cards/collections--provider-anime-deep.md` + `examples/gold/gold-anilist-country-tag.yml`

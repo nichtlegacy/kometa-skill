@@ -1,0 +1,8 @@
+collections:
+  Serialized Crime Picks:
+    mdblist_list:
+      url: https://mdblist.com/lists/example/serialized-crime
+      limit: 20
+      sort_by: rank.asc
+    collection_order: custom
+    sync_mode: sync

@@ -1,0 +1,5 @@
+collections:
+  Reddit Top 250:
+    trakt_list_details: https://trakt.tv/users/jaygreene/lists/reddit-top-250-2019-edition
+    collection_order: custom
+    sync_mode: sync
