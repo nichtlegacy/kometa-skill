@@ -1,0 +1,7 @@
+interface:
+  display_name: "Kometa Router"
+  short_description: "Route Kometa requests to the correct file type"
+  default_prompt: "Use $kometa-router to identify the target Kometa file type, choose the smallest correct skill, and only then generate or review YAML."
+
+policy:
+  allow_implicit_invocation: true

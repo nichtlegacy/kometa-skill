@@ -1,0 +1,7 @@
+interface:
+  display_name: "Kometa Config Core"
+  short_description: "Build and review Kometa config.yml files"
+  default_prompt: "Use $kometa-config-core to create, repair, or explain Kometa config.yml files for Plex libraries, connectors, file wiring, operations, schedules, and root playlist wiring."
+
+policy:
+  allow_implicit_invocation: true

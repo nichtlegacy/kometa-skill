@@ -1,0 +1,7 @@
+interface:
+  display_name: "Kometa Custom Overlays"
+  short_description: "Build and review Kometa overlay files"
+  default_prompt: "Use $kometa-custom-overlays to create, repair, or explain standalone Kometa overlay files, including text overlays, image overlays, queues, stacking, and clean-art workflows."
+
+policy:
+  allow_implicit_invocation: true

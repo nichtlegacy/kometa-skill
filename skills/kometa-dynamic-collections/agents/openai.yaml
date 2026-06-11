@@ -1,0 +1,7 @@
+interface:
+  display_name: "Kometa Dynamic Collections"
+  short_description: "Build and review Kometa dynamic collection files"
+  default_prompt: "Use $kometa-dynamic-collections to create, repair, or explain Kometa collection files that use dynamic_collections, fan-out generation, naming controls, and per-key template variables."
+
+policy:
+  allow_implicit_invocation: true

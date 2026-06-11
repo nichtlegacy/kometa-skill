@@ -1,0 +1,21 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Kometa",
+      "description": "Skills for generating, reviewing, and routing Kometa YAML for Plex automation workflows.",
+      "skills": [
+        "kometa-router",
+        "kometa-config-core",
+        "kometa-defaults",
+        "kometa-custom-collections",
+        "kometa-custom-overlays",
+        "kometa-metadata-files",
+        "kometa-playlists",
+        "kometa-dynamic-collections",
+        "kometa-debug-review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Kometa Defaults"
+  short_description: "Configure Kometa default calls safely"
+  default_prompt: "Use $kometa-defaults to build or review Kometa default file references, template_variables, per-key toggles, and built-in default packs without drifting into custom file bodies."
+
+policy:
+  allow_implicit_invocation: true

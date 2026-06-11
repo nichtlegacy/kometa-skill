@@ -1,0 +1,7 @@
+interface:
+  display_name: "Kometa Metadata Files"
+  short_description: "Build and review Kometa metadata files"
+  default_prompt: "Use $kometa-metadata-files to create, repair, or explain standalone Kometa metadata files for item matching, summaries, posters, ratings, seasons, episodes, albums, and tracks."
+
+policy:
+  allow_implicit_invocation: true

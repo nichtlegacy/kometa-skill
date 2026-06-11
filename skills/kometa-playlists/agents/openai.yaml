@@ -1,0 +1,7 @@
+interface:
+  display_name: "Kometa Playlists"
+  short_description: "Build and review Kometa playlist files"
+  default_prompt: "Use $kometa-playlists to create, repair, or explain standalone Kometa playlist files for cross-library playlists, user sync, builder choice, and playlist update behavior."
+
+policy:
+  allow_implicit_invocation: true

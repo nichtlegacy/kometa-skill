@@ -1,0 +1,7 @@
+interface:
+  display_name: "Kometa Debug Review"
+  short_description: "Review and repair broken Kometa YAML"
+  default_prompt: "Use $kometa-debug-review to diagnose broken Kometa YAML or log excerpts, identify the intended file type, explain the failure, and return the smallest relevant fix."
+
+policy:
+  allow_implicit_invocation: true

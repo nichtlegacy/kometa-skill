@@ -1,0 +1,7 @@
+interface:
+  display_name: "Kometa Custom Collections"
+  short_description: "Build and review Kometa collection files"
+  default_prompt: "Use $kometa-custom-collections to create, repair, or explain standalone Kometa collection files with builders, filters, templates, schedules, and collection operations."
+
+policy:
+  allow_implicit_invocation: true
