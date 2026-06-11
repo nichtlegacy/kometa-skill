@@ -76,6 +76,34 @@ Use one collections card and one gold snippet first.
 Explain collection_order, sync_mode, and any provider dependency.
 ```
 
+### Generate a defaults pack safely
+
+```text
+Use kometa-defaults.
+Target file type: config.yml file-reference block.
+Build a default overlay or collection pack call only.
+Use per-key template_variables where supported.
+Do not switch to raw overlays: or collections: unless the default cannot express the request.
+```
+
+### Generate a text file collection
+
+```text
+Use kometa-custom-collections.
+Target file type: collection file.
+Build a text_file collection from config/lists/watchlist.txt.
+Keep exact file order and call out if builder_level is needed.
+```
+
+### Generate reusable templates
+
+```text
+Use kometa-custom-collections.
+Target file type: collection file.
+Import external_templates from one shared file and keep the template call minimal.
+Explain any default/optional/conditional variable behavior you rely on.
+```
+
 ### Generate a collection that edits items
 
 ```text
@@ -181,3 +209,11 @@ For operations, assets, reports, and logs, the best pair is usually one of:
 - `references/cards/overlays--clean-art.md` + `examples/gold/gold-asset-first-overlay-config.yml`
 - `references/cards/config--reports.md` + `examples/gold/gold-reporting-config.yml`
 - `references/cards/logs--reading.md` + one file from `evals/fixtures/*.log`
+
+For defaults, templates, text-file lists, and smart labels, strong pairs are:
+
+- `references/cards/defaults--overlay-packs.md` + `examples/gold/gold-default-ribbon-priority-call.yml`
+- `references/cards/defaults--collection-packs.md` + `examples/gold/gold-default-seasonal-data-call.yml`
+- `references/cards/builders--textfile.md` + `examples/gold/gold-textfile-ranked-order.yml`
+- `references/cards/templates--conditionals.md` + `examples/gold/gold-template-conditional.yml`
+- `references/cards/collections--smart-label.md` + `examples/gold/gold-smart-label-expanded.yml`

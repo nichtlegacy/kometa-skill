@@ -1,0 +1,10 @@
+templates:
+  Actor:
+    optional:
+      - my_sync_mode
+    sync_mode: <<my_sync_mode>>
+collections:
+  Chris Pratt:
+    template:
+      name: Actor
+      my_sync_mode: null

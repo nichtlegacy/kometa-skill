@@ -1,0 +1,6 @@
+collections:
+  Marvel Cinematic Universe:
+    smart_label:
+      sort_by: release.desc
+    all:
+      label: <<smart_label>>

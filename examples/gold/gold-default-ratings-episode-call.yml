@@ -1,0 +1,6 @@
+overlay_files:
+  - default: ratings
+    template_variables:
+      rating1: critic
+      rating1_image: imdb
+      builder_level: episode

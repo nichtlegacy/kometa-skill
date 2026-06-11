@@ -1,0 +1,5 @@
+collections:
+  Hand Curated Watchlist:
+    text_file: config/lists/watchlist.txt
+    collection_order: custom
+    sync_mode: sync

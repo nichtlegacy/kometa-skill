@@ -1,0 +1,7 @@
+collections:
+  Marvel Cinematic Universe:
+    trakt_list: https://trakt.tv/users/example/lists/mcu
+    smart_label:
+      sort_by: release.desc
+      all:
+        label: <<smart_label>>

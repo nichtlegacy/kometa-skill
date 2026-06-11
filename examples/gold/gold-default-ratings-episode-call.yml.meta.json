@@ -1,0 +1,11 @@
+{
+  "kind": "official-gold",
+  "name": "gold-default-ratings-episode-call",
+  "source_path": "docs/defaults/overlays.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays.md",
+  "tags": [
+    "default-overlay",
+    "ratings-overlay",
+    "builder-level"
+  ]
+}

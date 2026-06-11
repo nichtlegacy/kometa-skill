@@ -92,6 +92,8 @@ Important rules:
 - `use_separator: false` can be set at library level or per default call
 - `collection_section` changes where that default family sorts in Plex
 - `data` is the usual deep-tuning payload when a default supports richer custom input
+- per-key schedule-style overrides often follow `schedule_<key>`
+- do not invent `data` or `append_data` shapes without that default's page
 
 ## Overlay Defaults
 
@@ -102,6 +104,10 @@ Use overlay defaults when:
 Important rules:
 
 - overlay alignment and color variables are often shared across many overlay defaults
+- per-key overlay toggles usually follow `use_<key>`
+- overlapping default packs often expose `weight_<key>` to force one generated overlay to win
+- `builder_level` belongs inside `template_variables` when a default overlay should target seasons or episodes
+- poster rating defaults often assume matching rating-update operations already exist in `config.yml`
 - do not invent raw `overlays:` bodies when the user only asked for a default call
 - overlay scheduling happens at the library level with `schedule_overlays`, not per overlay file
 
@@ -159,6 +165,31 @@ libraries:
           back_color: "#00000000"
 ```
 
+### Overlay default with per-key priority
+
+```yaml
+libraries:
+  Movies:
+    overlay_files:
+      - default: ribbon
+        template_variables:
+          weight_IMDB: 200
+          use_common: false
+```
+
+### Collection default with deeper per-key overrides
+
+```yaml
+libraries:
+  Movies:
+    collection_files:
+      - default: seasonal
+        template_variables:
+          use_separator: false
+          use_independence: false
+          schedule_valentine: range(02/10-02/15)
+```
+
 ### Default playlist pack
 
 ```yaml
@@ -177,8 +208,10 @@ Read only what matches the request:
 
 - `references/cards/defaults--core.md`
 - `references/cards/defaults--collections-deep.md`
+- `references/cards/defaults--collection-packs.md`
 - `references/cards/defaults--playlist-deep.md`
 - `references/cards/defaults--guide.md`
+- `references/cards/defaults--overlay-packs.md`
 - `references/cards/defaults--overlay_variables.md`
 - `references/cards/defaults--overlay_text_variables.md`
 
@@ -186,6 +219,9 @@ Use these tiny examples first:
 
 - `examples/gold/gold-default-imdb-call.yml`
 - `examples/gold/gold-default-resolution-call.yml`
+- `examples/gold/gold-default-ratings-episode-call.yml`
+- `examples/gold/gold-default-ribbon-priority-call.yml`
+- `examples/gold/gold-default-seasonal-data-call.yml`
 - `examples/gold/gold-default-playlist-call.yml`
 
 ## Review Checklist

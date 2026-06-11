@@ -219,6 +219,47 @@ playlist_files:
 """,
     },
     {
+        "name": "gold-default-ratings-episode-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/overlays.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays.md",
+        "tags": ["default-overlay", "ratings-overlay", "builder-level"],
+        "content": """overlay_files:
+  - default: ratings
+    template_variables:
+      rating1: critic
+      rating1_image: imdb
+      builder_level: episode
+""",
+    },
+    {
+        "name": "gold-default-ribbon-priority-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/overlays/ribbon.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/overlays/ribbon.md",
+        "tags": ["default-overlay", "ribbon-overlay"],
+        "content": """overlay_files:
+  - default: ribbon
+    template_variables:
+      weight_IMDB: 200
+      use_common: false
+""",
+    },
+    {
+        "name": "gold-default-seasonal-data-call",
+        "kind": "official-gold",
+        "source_path": "docs/defaults/movie/seasonal.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/defaults/movie/seasonal.md",
+        "tags": ["default-collection", "seasonal-default"],
+        "content": """collection_files:
+  - default: seasonal
+    template_variables:
+      use_separator: false
+      use_independence: false
+      schedule_valentine: range(02/10-02/15)
+""",
+    },
+    {
         "name": "gold-custom-year-overlay",
         "kind": "community-gold",
         "source_path": "Adam-Pope/Movies/overlay_years.yml",
@@ -725,6 +766,81 @@ collections:
     template:
       name: CustomTemplate
       align: center
+""",
+    },
+    {
+        "name": "gold-template-optional-null",
+        "kind": "official-gold",
+        "source_path": "docs/files/templates.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/templates.md",
+        "tags": ["template-conditional", "template-optional"],
+        "content": """templates:
+  Actor:
+    optional:
+      - my_sync_mode
+    sync_mode: <<my_sync_mode>>
+collections:
+  Chris Pratt:
+    template:
+      name: Actor
+      my_sync_mode: null
+""",
+    },
+    {
+        "name": "gold-template-external-reuse",
+        "kind": "official-gold",
+        "source_path": "docs/files/templates.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/templates.md",
+        "tags": ["template-external", "template-reuse"],
+        "content": """external_templates:
+  - file: config/templates/shared.yml
+collections:
+  Directors:
+    template:
+      name: PersonList
+      role: director
+""",
+    },
+    {
+        "name": "gold-textfile-ranked-order",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/textfile/text-file.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/textfile/text-file.md",
+        "tags": ["textfile-builder", "collection-ordering"],
+        "content": """collections:
+  Hand Curated Watchlist:
+    text_file: config/lists/watchlist.txt
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-textfile-episode-builder-level",
+        "kind": "official-gold",
+        "source_path": "docs/files/builders/textfile/text-file.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/builders/textfile/text-file.md",
+        "tags": ["textfile-builder", "builder-level"],
+        "content": """collections:
+  Tracker Episodes:
+    builder_level: episode
+    text_file: config/lists/tracker-episodes.txt
+    collection_order: custom
+    sync_mode: sync
+""",
+    },
+    {
+        "name": "gold-smart-label-expanded",
+        "kind": "official-gold",
+        "source_path": "docs/files/settings.md",
+        "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/settings.md",
+        "tags": ["smart-label", "trakt-builder"],
+        "content": """collections:
+  Marvel Cinematic Universe:
+    trakt_list: https://trakt.tv/users/example/lists/mcu
+    smart_label:
+      sort_by: release.desc
+      all:
+        label: <<smart_label>>
 """,
     },
     {

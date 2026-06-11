@@ -1,0 +1,11 @@
+libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml
+external_templates:
+  - file: config/templates/shared.yml
+collections:
+  Trending:
+    template:
+      name: Ranked
+      slug: trending

@@ -1,0 +1,5 @@
+overlay_files:
+  - default: ribbon
+    template_variables:
+      weight_IMDB: 200
+      use_common: false

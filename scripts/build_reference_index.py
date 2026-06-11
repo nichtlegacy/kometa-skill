@@ -204,6 +204,30 @@ CUSTOM_CARD_CONTENT = {
 - changing `collection_section` changes where the whole default section sits in Plex
 - use file-wide `collection_order` only when the default explicitly supports it
 """,
+    "defaults--collection-packs.md": """# Default Collection Packs
+
+- Canon: `docs/defaults/collections.md`, `docs/defaults/movie/seasonal.md`
+
+## Pack Patterns
+
+- collection packs usually generate many keys from one `default:` call
+- per-key toggles follow the `use_<key>` pattern
+- per-key visibility overrides follow `visible_library_<key>`, `visible_home_<key>`, or `visible_shared_<key>`
+- separators are usually part of the same pack flow unless disabled
+
+## Deep Tuning
+
+- `collection_section` repositions the whole pack in Plex sorting
+- `use_separator: false` disables separator entries for the pack
+- `data` is the rich tuning payload for defaults that support structured input
+- `append_data` extends an existing data-driven default instead of replacing it
+
+## Practical Rules
+
+- if the user wants one built-in family with a few toggles, stay in defaults
+- if the user wants a builder query the default does not expose, route to a custom collection file
+- do not invent `data` keys unless that default page documents them
+""",
     "defaults--playlist-deep.md": """# Default Playlist Deep
 
 - Canon: `docs/defaults/playlist.md`
@@ -224,6 +248,32 @@ CUSTOM_CARD_CONTENT = {
 - this belongs under root `playlist_files:`, not under a library
 - this is still a default call, not a custom `playlists:` file
 - if the user wants a custom builder or custom naming, route to the playlist skill instead
+""",
+    "defaults--overlay-packs.md": """# Default Overlay Packs
+
+- Canon: `docs/defaults/overlays.md`, `docs/defaults/overlay_variables.md`
+
+## Pack Patterns
+
+- one default call often generates many overlay keys
+- per-key toggles usually follow `use_<key>`
+- per-key priority overrides usually follow `weight_<key>`
+- shared placement variables often apply across the full pack
+
+## High-Value Packs
+
+- `resolution`: codec, HDR, and edition markers
+- `audio_codec`: audio format badges with weight conflicts
+- `ratings`: poster ratings that often depend on mass rating operations
+- `ribbon` and `streaming`: shared-corner packs where weight matters
+- `network`, `studio`, `episode_info`, `runtimes`: show, season, or episode-friendly defaults
+
+## Practical Rules
+
+- use `builder_level` inside `template_variables` for season or episode default overlays
+- use `weight_<key>` when multiple generated overlays can fight for the same slot
+- use per-key toggles to trim noisy overlays before writing a custom overlay file
+- if the user wants arbitrary placement logic or custom selectors, route to a custom overlay file
 """,
     "collections--core.md": """# Collection Core
 
@@ -343,6 +393,28 @@ sort_title: +10_My Ranked Collection
 - `sync_missing_to_trakt_list` extends that mirror to missing items too
 - `tmdb_region` only affects the TMDb chart builders that support it
 - `ignore_blank_results: true` prevents hard failures on empty builder output
+""",
+    "collections--smart-label.md": """# Smart Label Collections
+
+- Canon: `docs/files/settings.md`, `docs/files/collections.md`
+
+## What It Does
+
+- Kometa gathers items from a normal builder
+- Kometa applies a label matching `<<smart_label>>`
+- Kometa then creates a Plex smart collection that searches for that label
+
+## Valid Shapes
+
+- short form: `smart_label: release.desc`
+- full form: `smart_label:` with `sort_by` and smart-filter criteria under `all` or `any`
+
+## Practical Rules
+
+- use it when third-party builder results should stay self-updating inside Plex
+- keep at least one real builder such as `trakt_list` or `tmdb_list`; `smart_label` is not a standalone source
+- extra smart criteria like `unplayed: true` belong under the `smart_label` mapping, not beside it
+- do not treat it like manual custom ordering; smart collections sort by smart-filter logic
 """,
     "collections--metadata-updates.md": """# Collection Metadata Updates
 
@@ -873,6 +945,25 @@ sort_title: +10_My Ranked Collection
 - `.not`: must not equal those values
 - `.exists`: tests whether a variable was passed
 """,
+    "templates--conditionals.md": """# Template Conditionals
+
+- Canon: `docs/files/templates.md`
+
+## Main Controls
+
+- `conditionals`
+- `conditions`
+- `default`
+- `.exists`
+- `.not`
+
+## Practical Rules
+
+- each conditional variable gets its own mapping under `conditionals`
+- when no `default` exists, the derived variable behaves like an optional variable
+- use `.exists: false` when placement or style should change only if a variable was omitted
+- do not also declare the same variable under top-level `default` or `optional`
+""",
     "templates--external.md": """# External Templates
 
 - Canon: `docs/files/templates.md`, `docs/config/files.md`
@@ -888,6 +979,58 @@ sort_title: +10_My Ranked Collection
 - `external_templates` uses normal file-block mechanics
 - imported template names must match exactly
 - this is best when multiple files should share one builder or formatting skeleton
+""",
+    "templates--reuse.md": """# Template Reuse Patterns
+
+- Canon: `docs/files/templates.md`, `docs/config/files.md`
+
+## Preferred Flow
+
+- keep shared `templates:` in one file
+- import them with `external_templates:`
+- pass only the variables that differ per collection, playlist, metadata entry, or overlay
+
+## Good Uses
+
+- actor or studio collection families
+- repeated overlay badge layouts
+- shared playlist formatting
+- dynamic collection templates with per-key overrides
+
+## Hard Rules
+
+- templates cannot nest another `template` call
+- `external_templates` belongs in the same standalone file that uses the imported templates
+- defaults-style `template_variables` are not the same thing as template-local `default`, `optional`, or `conditionals`
+""",
+    "builders--textfile.md": """# Text File Builder
+
+- Canon: `docs/files/builders/textfile/text-file.md`
+
+## What It Accepts
+
+- IMDb IDs or IMDb URLs
+- TMDb IDs
+- TVDb IDs
+- Plex item GUIDs
+- typed prefixes like `imdb:`, `tmdb:`, `tvdb:`, `tvdb_season:`, `tvdb_episode:`, `plex:`, `url:`
+
+## Ordering Rules
+
+- `sync_mode: sync` plus `collection_order: custom` preserves text-file order best
+- multiple files are concatenated into one logical `text_file` input
+- file boundaries do not create separate builder groups
+
+## Show-Part Rules
+
+- `builder_level: season` plus `tvdb_season` targets whole seasons
+- `builder_level: episode` plus `tvdb_season` expands to all episodes in that season
+- `builder_level: episode` plus `tvdb_episode` targets one specific episode
+
+## Practical Rules
+
+- prefer typed prefixes when mixed library or playlist context would be ambiguous
+- use this builder when the source of truth is a hand-curated list, not a live provider query
 """,
     "overlays--core.md": """# Overlays Core
 

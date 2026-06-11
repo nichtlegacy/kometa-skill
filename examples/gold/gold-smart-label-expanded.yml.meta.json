@@ -1,0 +1,10 @@
+{
+  "kind": "official-gold",
+  "name": "gold-smart-label-expanded",
+  "source_path": "docs/files/settings.md",
+  "source_url": "https://github.com/Kometa-Team/Kometa/blob/master/docs/files/settings.md",
+  "tags": [
+    "smart-label",
+    "trakt-builder"
+  ]
+}

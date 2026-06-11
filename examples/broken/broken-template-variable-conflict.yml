@@ -1,0 +1,11 @@
+templates:
+  Ranked:
+    default:
+      my_sync_mode: sync
+    optional:
+      - my_sync_mode
+    sync_mode: <<my_sync_mode>>
+collections:
+  Trending:
+    template:
+      name: Ranked

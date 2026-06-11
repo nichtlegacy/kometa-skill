@@ -248,6 +248,23 @@ Default guidance:
 - Anime providers: AniDB for tags/relations, AniList for richer search, MAL for charts and seasons
 - Arr builders: `radarr_all`, `radarr_taglist`, `sonarr_all`, `sonarr_taglist`
 - BoxOfficeMojo: `mojo_world`, `mojo_domestic`, `mojo_international`, `mojo_all_time`, `mojo_never`, `mojo_record`
+- hand-curated lists: `text_file`, best when a local text file is the real source of truth
+
+## Text File Builder
+
+Use `text_file` when:
+
+- the user already has a hand-curated list in a local `.txt` file
+- exact file order matters more than live provider ranking
+- season or episode collections need explicit `tvdb_season` or `tvdb_episode` targeting
+
+Rules:
+
+- pair it with `sync_mode: sync` and `collection_order: custom` when order must match the file
+- multiple text files are concatenated into one ordered input
+- `builder_level: episode` plus `tvdb_season` expands to every episode in that season
+- `builder_level: episode` plus `tvdb_episode` targets one specific episode
+- prefer typed prefixes like `imdb:` or `tvdb_episode:` when mixed context would be ambiguous
 
 ## Review Mode
 
@@ -280,6 +297,7 @@ Template rules:
 - templates can use builders, filters, settings, updates, and item updates
 - templates cannot nest another `template` call
 - `external_templates` is the right tool when many files share one template source
+- keep `external_templates` in the same standalone file that uses the shared templates
 - do not confuse defaults-style `template_variables` with general templates
 
 Variable mechanics to name when useful:
@@ -287,6 +305,13 @@ Variable mechanics to name when useful:
 - `optional`
 - `conditionals`
 - `move_prefix`
+
+Conditionals rules:
+
+- a variable cannot be both `default` and `optional`
+- a conditional variable cannot also be declared under `default` or `optional`
+- when a conditional has no `default`, it behaves like an optional variable
+- setting an optional variable to `null` on the template call is a valid way to drop that attribute per collection
 
 If the user asks for reusable collection patterns, prefer a template instead of copy-pasting near-identical collection bodies.
 
@@ -374,6 +399,16 @@ collections:
     item_label: backlog
 ```
 
+### Text file with preserved order
+
+```yaml
+collections:
+  Hand Curated Watchlist:
+    text_file: config/lists/watchlist.txt
+    collection_order: custom
+    sync_mode: sync
+```
+
 ## Local References
 
 Read only the relevant reference card for the job:
@@ -386,13 +421,15 @@ Read only the relevant reference card for the job:
 - item bulk edits: `references/cards/collections--item-updates.md`
 - Arr behavior: `references/cards/collections--arr-settings.md`
 - provider cards: `references/cards/collections--provider-*.md`
-- template mechanics: `references/cards/templates--core.md`, `references/cards/templates--variables.md`, `references/cards/templates--external.md`
+- smart collections: `references/cards/collections--smart-label.md`
+- text file lists: `references/cards/builders--textfile.md`
+- template mechanics: `references/cards/templates--core.md`, `references/cards/templates--variables.md`, `references/cards/templates--conditionals.md`, `references/cards/templates--external.md`, `references/cards/templates--reuse.md`
 
 Use these tiny examples for prompt grounding:
 
 - mainline: `gold-tmdb-discover-sci-fi`, `gold-trakt-list-smart-label`, `gold-imdb-search-heist`, `gold-plex-smart-filter-unwatched`, `gold-tautulli-popular-30d`
 - long-tail: `gold-tvdb-arrowverse`, `gold-mdblist-weekly-top`, `gold-letterboxd-90s-endings`, `gold-anidb-tag-anime`, `gold-anilist-current-season`, `gold-mal-top-action`, `gold-sonarr-tag-series`, `gold-boxofficemojo-worldwide`
-- template/ops: `gold-template-external-actor`, `gold-template-conditional`, `gold-radarr-tag-operations`, `gold-collection-report-controls`, `gold-remove-overlay-label-season`, `gold-server-preroll-schedule`, `gold-sync-to-trakt-list`, `gold-item-language-preferences`, `gold-item-episode-retention`, `gold-item-arr-tag-sync`
+- template/ops: `gold-template-external-actor`, `gold-template-external-reuse`, `gold-template-conditional`, `gold-template-optional-null`, `gold-smart-label-expanded`, `gold-textfile-ranked-order`, `gold-textfile-episode-builder-level`, `gold-radarr-tag-operations`, `gold-collection-report-controls`, `gold-remove-overlay-label-season`, `gold-server-preroll-schedule`, `gold-sync-to-trakt-list`, `gold-item-language-preferences`, `gold-item-episode-retention`, `gold-item-arr-tag-sync`
 
 ## Stopping Condition
 

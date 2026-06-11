@@ -1,0 +1,6 @@
+collection_files:
+  - default: seasonal
+    template_variables:
+      use_separator: false
+      use_independence: false
+      schedule_valentine: range(02/10-02/15)

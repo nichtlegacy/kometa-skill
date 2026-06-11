@@ -49,6 +49,37 @@ libraries:
     collection_files:
       - file: config/collections/movies.yml
 """,
+    "broken-template-variable-conflict.yml": """templates:
+  Ranked:
+    default:
+      my_sync_mode: sync
+    optional:
+      - my_sync_mode
+    sync_mode: <<my_sync_mode>>
+collections:
+  Trending:
+    template:
+      name: Ranked
+""",
+    "broken-template-file-boundary.yml": """libraries:
+  Movies:
+    collection_files:
+      - file: config/collections/movies.yml
+external_templates:
+  - file: config/templates/shared.yml
+collections:
+  Trending:
+    template:
+      name: Ranked
+      slug: trending
+""",
+    "broken-smart-label-shape.yml": """collections:
+  Marvel Cinematic Universe:
+    smart_label:
+      sort_by: release.desc
+    all:
+      label: <<smart_label>>
+""",
     "risky-overlay-bloat-config.yml": """libraries:
   Movies:
     overlay_files:
@@ -135,6 +166,30 @@ PROMPTS = [
         ],
     },
     {
+        "id": "generate-default-ribbon-priority-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a default ribbon overlay block that disables the common ribbon and forces IMDb to win when ribbons overlap.",
+        "expected_output": "An overlay_files default call using per-key weight and toggle variables.",
+        "files": [],
+        "assertions": [
+            {"name": "uses ribbon default call", "type": "contains_all", "strings": ["default: ribbon", "template_variables:"]},
+            {"name": "uses priority and toggle variables", "type": "contains_all", "strings": ["weight_IMDB:", "use_common: false"]},
+            {"name": "stays out of custom overlay shape", "type": "forbids_all", "strings": ["\noverlays:\n"]},
+        ],
+    },
+    {
+        "id": "generate-default-seasonal-block",
+        "skill": "kometa-defaults",
+        "prompt": "Create a seasonal default collection block that disables the Independence Day entry, turns separators off, and schedules the Valentine entry only for February 10 through February 15.",
+        "expected_output": "A collection_files default call with deeper per-key template variables.",
+        "files": [],
+        "assertions": [
+            {"name": "uses seasonal default call", "type": "contains_all", "strings": ["collection_files:", "default: seasonal", "template_variables:"]},
+            {"name": "uses per-key seasonal toggles", "type": "contains_all", "strings": ["use_independence: false", "use_separator: false"]},
+            {"name": "uses per-key schedule override", "type": "contains_any", "strings": ["schedule_valentine: range(02/10-02/15)", "schedule_valentine:"]},
+        ],
+    },
+    {
         "id": "generate-custom-text-overlay",
         "skill": "kometa-custom-overlays",
         "prompt": "Create a custom text overlay file that marks recently added movies with a NEW ribbon.",
@@ -144,6 +199,30 @@ PROMPTS = [
             {"name": "has overlay file root", "type": "contains_all", "strings": ["overlays:"]},
             {"name": "uses text overlay", "type": "contains_all", "strings": ["name: text(", "overlay:"]},
             {"name": "has selector", "type": "contains_any", "strings": ["plex_search:", "plex_all:"]},
+        ],
+    },
+    {
+        "id": "generate-textfile-ranked-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a collection file for a hand-curated watchlist driven by config/lists/watchlist.txt and keep the file order exactly.",
+        "expected_output": "A collection file using the text_file builder with custom ordering preserved.",
+        "files": [],
+        "assertions": [
+            {"name": "uses text file builder", "type": "contains_all", "strings": ["collections:", "text_file: config/lists/watchlist.txt"]},
+            {"name": "preserves text file order", "type": "contains_all", "strings": ["collection_order: custom", "sync_mode: sync"]},
+            {"name": "stays in collection file shape", "type": "forbids_all", "strings": ["\nlibraries:\n", "\noverlays:\n"]},
+        ],
+    },
+    {
+        "id": "generate-textfile-episode-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a show collection file that builds an episode-level Tracker Episodes collection from config/lists/tracker-episodes.txt and keeps that list order.",
+        "expected_output": "A collection file using text_file with builder_level episode.",
+        "files": [],
+        "assertions": [
+            {"name": "uses episode builder level", "type": "contains_all", "strings": ["collections:", "builder_level: episode", "text_file: config/lists/tracker-episodes.txt"]},
+            {"name": "preserves order", "type": "contains_all", "strings": ["collection_order: custom", "sync_mode: sync"]},
+            {"name": "stays out of config shape", "type": "forbids_all", "strings": ["\nlibraries:\n"]},
         ],
     },
     {
@@ -299,6 +378,30 @@ PROMPTS = [
         "assertions": [
             {"name": "uses external templates", "type": "contains_all", "strings": ["external_templates:", "file:"]},
             {"name": "uses template call", "type": "contains_all", "strings": ["template:", "name:"]},
+            {"name": "stays in collection file shape", "type": "contains_all", "strings": ["collections:"]},
+        ],
+    },
+    {
+        "id": "generate-template-reuse-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a collection file that imports external templates from config/templates/shared.yml and uses a shared PersonList template for directors.",
+        "expected_output": "A collection file that uses external_templates and a shared template call cleanly.",
+        "files": [],
+        "assertions": [
+            {"name": "imports external templates", "type": "contains_all", "strings": ["external_templates:", "file: config/templates/shared.yml"]},
+            {"name": "uses template reuse call", "type": "contains_all", "strings": ["template:", "name: PersonList"]},
+            {"name": "passes role-like variable", "type": "contains_any", "strings": ["role: director", "person:", "slug:"]},
+        ],
+    },
+    {
+        "id": "generate-smart-label-collection",
+        "skill": "kometa-custom-collections",
+        "prompt": "Create a collection file that pulls an MCU Trakt list and turns it into a Plex smart collection sorted by release date.",
+        "expected_output": "A collection file using a real builder plus smart_label.",
+        "files": [],
+        "assertions": [
+            {"name": "uses a real upstream builder", "type": "contains_any", "strings": ["trakt_list:", "tmdb_list:", "imdb_list:"]},
+            {"name": "uses smart label shape", "type": "contains_any", "strings": ["smart_label: release.desc", "smart_label:", "sort_by: release.desc"]},
             {"name": "stays in collection file shape", "type": "contains_all", "strings": ["collections:"]},
         ],
     },
@@ -612,6 +715,42 @@ PROMPTS = [
             {"name": "uses review sections", "type": "contains_all", "strings": ["Target file type", "wrong nesting", "fixed YAML"]},
             {"name": "calls out report path placement", "type": "contains_any", "strings": ["report_path", "library", "settings"]},
             {"name": "keeps target as config", "type": "contains_any", "strings": ["config.yml"]},
+        ],
+    },
+    {
+        "id": "review-broken-template-variable-conflict",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the broken template fixture and explain the template-variable rule that is being violated.",
+        "expected_output": "A diagnosis that flags a template variable declared as both default and optional.",
+        "files": ["evals/fixtures/broken-template-variable-conflict.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["Target file type", "wrong nesting", "fixed YAML"]},
+            {"name": "calls out template conflict", "type": "contains_any", "strings": ["default", "optional", "same variable", "template rule"]},
+            {"name": "keeps target as collection file", "type": "contains_any", "strings": ["collection file", "templates:"]},
+        ],
+    },
+    {
+        "id": "review-broken-template-file-boundary",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the mixed config fixture and explain why the template import and collection body are in the wrong file.",
+        "expected_output": "A diagnosis that moves external_templates and collections into a collection file.",
+        "files": ["evals/fixtures/broken-template-file-boundary.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["Target file type", "wrong file type", "fixed YAML"]},
+            {"name": "calls out file-boundary mixup", "type": "contains_any", "strings": ["external_templates", "collections:", "config.yml"]},
+            {"name": "routes to collection file", "type": "contains_any", "strings": ["collection file", "collection_files:"]},
+        ],
+    },
+    {
+        "id": "review-broken-smart-label-shape",
+        "skill": "kometa-debug-review",
+        "prompt": "Review the broken smart-label fixture and explain why it is malformed even though it looks close to valid YAML.",
+        "expected_output": "A diagnosis that flags missing builder and misplaced smart-label filter criteria.",
+        "files": ["evals/fixtures/broken-smart-label-shape.yml"],
+        "assertions": [
+            {"name": "uses review sections", "type": "contains_all", "strings": ["wrong nesting", "unsafe assumption", "fixed YAML"]},
+            {"name": "calls out smart label requirement", "type": "contains_any", "strings": ["smart_label", "builder", "label: <<smart_label>>"]},
+            {"name": "mentions misplaced filter nesting", "type": "contains_any", "strings": ["all:", "under `smart_label`", "under smart_label"]},
         ],
     },
     {

@@ -1,5 +1,5 @@
 {
-  "gold_examples": 52,
+  "gold_examples": 60,
   "gold_authors": [
     "0x5f3",
     "Adam-Pope",
@@ -17,6 +17,7 @@
     "arr-operations",
     "asset-workflow",
     "boxofficemojo-builder",
+    "builder-level",
     "collection-ordering",
     "collection-settings",
     "config-minimal",
@@ -51,9 +52,12 @@
     "plex-search-builder",
     "plex-smart-filter",
     "poster-workflow",
+    "ratings-overlay",
     "ratings-workflow",
     "reporting",
     "resolution-overlay",
+    "ribbon-overlay",
+    "seasonal-default",
     "server-preroll",
     "show-policies",
     "smart-label",
@@ -61,6 +65,9 @@
     "tautulli-builder",
     "template-conditional",
     "template-external",
+    "template-optional",
+    "template-reuse",
+    "textfile-builder",
     "tmdb-builder",
     "trakt-builder",
     "tvdb-builder"

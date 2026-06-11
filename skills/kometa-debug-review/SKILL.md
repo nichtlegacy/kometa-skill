@@ -48,6 +48,9 @@ If the input is a log excerpt rather than YAML:
 - bad indentation under `overlay:` or under list items
 - trying to combine multiple builders in a playlist
 - using default-only `template_variables` as if they work everywhere
+- template variable declared as both `default` and `optional`
+- `external_templates` or raw `collections:` pasted into `config.yml`
+- `smart_label` used without a real builder or with smart-filter criteria nested in the wrong place
 - Trakt or MDBList builders with no matching connector in `config.yml`
 - dynamic collections missing required `type` or `data`
 - metadata edits placed at the wrong hierarchy level for seasons, episodes, albums, or tracks
@@ -73,6 +76,7 @@ If the input is a log excerpt rather than YAML:
 - `This item's poster already has an Overlay` means clean-art workflow failure, not a random setting toggle problem
 - `cannot identify image file ... Original Posters` points to corrupt or unreadable clean-art backups
 - `Overlay Update Not Needed` is a success message, not a failure
+- for template review, check variable rules before assuming YAML indentation is the problem
 
 ## Broken config example
 
@@ -115,12 +119,18 @@ Diagnosis:
 - `evals/fixtures/broken-collection-shape.yml`
 - `evals/fixtures/broken-playlist-multi-builder.yml`
 - `evals/fixtures/broken-report-path-placement.yml`
+- `evals/fixtures/broken-template-variable-conflict.yml`
+- `evals/fixtures/broken-template-file-boundary.yml`
+- `evals/fixtures/broken-smart-label-shape.yml`
 - `evals/fixtures/risky-overlay-bloat-config.yml`
 - `evals/fixtures/log-trakt-missing-config.log`
 - `evals/fixtures/log-overlay-already-overlaid.log`
 - `references/cards/kometa--yaml.md`
 - `references/cards/logs--reading.md`
 - `references/cards/overlays--clean-art.md`
+- `references/cards/collections--smart-label.md`
+- `references/cards/templates--conditionals.md`
+- `references/cards/templates--reuse.md`
 
 ## Stopping condition
 
