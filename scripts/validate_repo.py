@@ -19,6 +19,11 @@ REQUIRED_SKILLS = [
 ]
 
 MAX_SKILL_LINES = 350
+REQUIRED_ROOT_FILES = [
+    Path("README.md"),
+    Path("LICENSE"),
+    Path("skills.sh.json"),
+]
 
 
 def fail(message: str) -> None:
@@ -37,6 +42,22 @@ def check_skills() -> None:
                 f"Skill too long for context budget: {relative_to_repo(path)} has "
                 f"{line_count} lines (max {MAX_SKILL_LINES})"
             )
+        agent_path = SKILLS_ROOT / skill / "agents" / "openai.yaml"
+        if not agent_path.exists():
+            fail(f"Missing agent metadata: {relative_to_repo(agent_path)}")
+
+
+def check_release_metadata() -> None:
+    for path in REQUIRED_ROOT_FILES:
+        if not path.exists():
+            fail(f"Missing release metadata file: {relative_to_repo(path)}")
+    skills_metadata = json.loads(Path("skills.sh.json").read_text(encoding="utf-8"))
+    grouped = []
+    for grouping in skills_metadata.get("groupings", []):
+        grouped.extend(grouping.get("skills", []))
+    missing = [skill for skill in REQUIRED_SKILLS if skill not in grouped]
+    if missing:
+        fail(f"skills.sh.json missing skills: {', '.join(missing)}")
 
 
 def check_mirror() -> None:
@@ -103,6 +124,7 @@ def check_evals() -> None:
 
 def main() -> None:
     check_skills()
+    check_release_metadata()
     check_mirror()
     check_normalized_index()
     check_curated_examples()

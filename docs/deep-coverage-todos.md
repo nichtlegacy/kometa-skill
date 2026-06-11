@@ -64,4 +64,4 @@ Wave goal: push defaults pack coverage and collection-provider coverage deeper w
 - [x] updated Codex/Claude usage guide with stronger grounding pairs
 - [x] regenerate artifacts
 - [x] validate repo
-- [ ] commit and push
+- [x] commit and push
