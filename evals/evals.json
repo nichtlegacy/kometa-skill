@@ -3322,6 +3322,135 @@
       ]
     },
     {
+      "id": "route-config-assets-reports-request",
+      "prompt": "I need a Kometa snippet with asset_directory, prioritize_assets, report_path, save_report, and show_missing for my Movies library.",
+      "expected_output": "A routing answer that identifies config.yml work and chooses the config core skill.",
+      "skill": "kometa-router",
+      "files": [],
+      "assertions": [
+        {
+          "name": "states config target",
+          "type": "contains_all",
+          "strings": [
+            "Target file type:",
+            "config.yml"
+          ]
+        },
+        {
+          "name": "chooses config skill",
+          "type": "contains_all",
+          "strings": [
+            "Chosen skill:",
+            "kometa-config-core"
+          ]
+        },
+        {
+          "name": "does not route to overlays",
+          "type": "forbids_all",
+          "strings": [
+            "kometa-custom-overlays"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route-default-pack-request",
+      "prompt": "Build me a default streaming overlay call with template_variables so I can disable Disney and keep originals only.",
+      "expected_output": "A routing answer that identifies a defaults file-reference block and chooses the defaults skill.",
+      "skill": "kometa-router",
+      "files": [],
+      "assertions": [
+        {
+          "name": "states config-style target",
+          "type": "contains_all",
+          "strings": [
+            "Target file type:"
+          ]
+        },
+        {
+          "name": "chooses defaults skill",
+          "type": "contains_all",
+          "strings": [
+            "Chosen skill:",
+            "kometa-defaults"
+          ]
+        },
+        {
+          "name": "does not route to raw overlays",
+          "type": "forbids_all",
+          "strings": [
+            "kometa-custom-overlays"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route-clean-art-repair-request",
+      "prompt": "I changed posters in Plex and now need a Kometa snippet to remove the Overlay label from episodes of The Expanse so clean art can rebuild.",
+      "expected_output": "A routing answer that recognizes clean-art repair as collection-file work.",
+      "skill": "kometa-router",
+      "files": [],
+      "assertions": [
+        {
+          "name": "states collection target",
+          "type": "contains_all",
+          "strings": [
+            "Target file type:",
+            "collection file"
+          ]
+        },
+        {
+          "name": "chooses collection skill",
+          "type": "contains_all",
+          "strings": [
+            "Chosen skill:",
+            "kometa-custom-collections"
+          ]
+        },
+        {
+          "name": "does not route to overlays skill",
+          "type": "forbids_all",
+          "strings": [
+            "kometa-custom-overlays"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route-log-review-request",
+      "prompt": "Read this meta.log excerpt and tell me why the overlay run failed.",
+      "expected_output": "A routing answer that recognizes a log-review request and chooses the debug skill.",
+      "skill": "kometa-router",
+      "files": [
+        "evals/fixtures/log-overlay-already-overlaid.log"
+      ],
+      "assertions": [
+        {
+          "name": "states a review target",
+          "type": "contains_all",
+          "strings": [
+            "Target file type:",
+            "Chosen skill:"
+          ]
+        },
+        {
+          "name": "chooses debug review",
+          "type": "contains_all",
+          "strings": [
+            "kometa-debug-review"
+          ]
+        },
+        {
+          "name": "does not route to generation skill",
+          "type": "forbids_all",
+          "strings": [
+            "kometa-custom-overlays",
+            "kometa-config-core"
+          ]
+        }
+      ]
+    },
+    {
       "id": "explain-community-example",
       "prompt": "Explain why a curated community example works and which file type it belongs in.",
       "expected_output": "A routed explanation that identifies the right file type and the important keys.",

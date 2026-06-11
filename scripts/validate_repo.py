@@ -18,6 +18,8 @@ REQUIRED_SKILLS = [
     "kometa-debug-review",
 ]
 
+MAX_SKILL_LINES = 350
+
 
 def fail(message: str) -> None:
     print(message, file=sys.stderr)
@@ -29,6 +31,12 @@ def check_skills() -> None:
         path = SKILLS_ROOT / skill / "SKILL.md"
         if not path.exists():
             fail(f"Missing skill file: {relative_to_repo(path)}")
+        line_count = len(path.read_text(encoding="utf-8").splitlines())
+        if line_count > MAX_SKILL_LINES:
+            fail(
+                f"Skill too long for context budget: {relative_to_repo(path)} has "
+                f"{line_count} lines (max {MAX_SKILL_LINES})"
+            )
 
 
 def check_mirror() -> None:

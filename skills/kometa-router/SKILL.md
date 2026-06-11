@@ -31,25 +31,51 @@ Then either:
 
 ## Routing table
 
+- review, repair, `meta.log`, log excerpts, "why failing", unknown errors
+  - route to `kometa-debug-review`
 - `config.yml`
   - top-level connectors like `plex`, `tmdb`, `trakt`, `radarr`, `sonarr`
   - root `settings`, `playlist_files`
   - library wiring such as `collection_files`, `metadata_files`, `overlay_files`
+  - `operations`, `asset_directory`, `prioritize_assets`, `report_path`, `save_report`, `show_missing`, `schedule_overlays`
   - route to `kometa-config-core`
 - default files and `template_variables`
   - route to `kometa-defaults`
-- custom overlays, poster placement, text or image overlays, queues
-  - route to `kometa-custom-overlays`
-- custom collections, builders, filters, templates, collection operations
-  - route to `kometa-custom-collections`
-- item edits with `metadata:` and `match:`
+- `metadata:` item edits, `match:`, season/episode hierarchy
   - route to `kometa-metadata-files`
 - `playlists:` files and cross-library playlist behavior
   - route to `kometa-playlists`
 - `dynamic_collections:` blocks
   - route to `kometa-dynamic-collections`
-- broken YAML, unknown errors, wrong indentation, wrong file boundaries
-  - route to `kometa-debug-review`
+- custom overlays, poster placement, text or image overlays, queues
+  - route to `kometa-custom-overlays`
+- custom collections, builders, filters, templates, collection operations
+  - route to `kometa-custom-collections`
+
+## Routing priority
+
+When signals conflict, use this order:
+
+1. log or review request beats generation
+2. `config.yml` wiring beats collection or overlay details
+3. `default:` beats custom collections or overlays
+4. explicit top-level keys win:
+   - `metadata:` -> metadata skill
+   - `playlists:` -> playlist skill
+   - `dynamic_collections:` -> dynamic skill
+   - `overlays:` -> overlay skill
+   - `collections:` -> collection skill
+
+## Conflict rules
+
+- `remove Overlay label`, `item_label.remove: Overlay`, or clean-art repair collections
+  - route to `kometa-custom-collections`, not overlays
+- `asset_directory`, `report_path`, `operations`, `save_report`, or `show_missing`
+  - route to `kometa-config-core` even if the user mentions overlays or collections
+- default overlay or default collection packs with `template_variables`
+  - route to `kometa-defaults` unless the user explicitly wants raw `overlays:` or `collections:`
+- "read this log", "meta.log", or pasted error output
+  - route to `kometa-debug-review` even if the underlying fix will be in another file
 
 ## File boundary rules
 
@@ -63,24 +89,15 @@ Then either:
 
 Load only what matches the request:
 
-- `references/cards/config--overview.md` for high-level config orientation
-- `references/cards/config--file-blocks.md` and `references/cards/config--libraries-deep.md` for deeper `config.yml` work
-- `references/cards/files--overlays.md` and `references/cards/overlays--core.md` for overlay work
-- `references/cards/files--collections.md` for generic collection orientation
-- `references/cards/collections--core.md` for collection structure and file boundaries
-- `references/cards/collections--ordering.md` for collection ordering, `sort_title`, and scheduling
-- `references/cards/collections--provider-tmdb.md` for TMDb collection work
-- `references/cards/collections--provider-trakt.md` for Trakt collection work
-- `references/cards/collections--provider-imdb.md` for IMDb collection work
-- `references/cards/collections--provider-plex.md` for Plex-local collection work
-- `references/cards/collections--provider-tautulli.md` for Tautulli collection work
-- `references/cards/files--playlists.md` for playlist work
-- `references/cards/playlists--core.md` for playlist sync and builder rules
-- `references/cards/defaults--core.md`, `references/cards/defaults--collections-deep.md`, and `references/cards/defaults--playlist-deep.md` for defaults work
-- `references/cards/metadata--matching.md` and `references/cards/metadata--hierarchy.md` for deep metadata work
-- `references/cards/dynamic--core.md` and `references/cards/dynamic--types.md` for dynamic collection work
-- `references/cards/templates--core.md` when templates or external templates are involved
-- `examples/gold/` first for collection generation, then `examples/community/curated/` only if a larger real-world style sample is needed
+- config: `references/cards/config--overview.md`, `config--file-blocks.md`, `config--libraries-deep.md`
+- defaults: `references/cards/defaults--core.md` plus the pack-specific card if needed
+- collections: `references/cards/collections--core.md`, `collections--ordering.md`, then only the provider card that matches the source
+- overlays: `references/cards/files--overlays.md`, `overlays--core.md`, `overlays--clean-art.md`
+- metadata: `references/cards/metadata--matching.md`, `metadata--hierarchy.md`
+- playlists: `references/cards/files--playlists.md`, `playlists--core.md`
+- dynamic: `references/cards/dynamic--core.md`, `dynamic--types.md`
+- templates: `references/cards/templates--core.md` only when templates or `external_templates` are involved
+- examples: start with one `examples/gold/*` snippet; use `examples/community/curated/*` only if the user needs a bigger real-world pattern
 
 ## Review checklist
 
