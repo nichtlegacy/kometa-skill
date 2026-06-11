@@ -10,6 +10,9 @@ What this library is good at:
 
 - building `config.yml` for Plex-connected Kometa setups
 - generating collection, overlay, metadata, playlist, and dynamic collection files
+- handling deeper defaults packs like ratings, streaming, resolution, languages, network, and studio
+- handling deeper provider cases across TMDb, Trakt, IMDb, MDBList, Letterboxd, AniDB, AniList, and MAL
+- grounding operations, asset workflows, poster clean-art repair, reporting, and log review
 - reviewing broken Kometa YAML and routing requests to the correct file type
 - grounding answers with smaller gold snippets before falling back to large community configs
 
@@ -59,6 +62,23 @@ The router picks the target Kometa file type first, then hands off to the smalle
 | [`kometa-playlists`](skills/kometa-playlists/SKILL.md) | `playlists:` files | cross-library playlists, user sync, playlist cleanup |
 | [`kometa-dynamic-collections`](skills/kometa-dynamic-collections/SKILL.md) | `dynamic_collections:` | fan-out by year, country, network, people, awards |
 | [`kometa-debug-review`](skills/kometa-debug-review/SKILL.md) | review flow | broken YAML, wrong file type, bad nesting, missing dependencies |
+
+## Coverage Snapshot
+
+Current repository snapshot:
+
+- 9 packaged skills
+- 93 reference cards
+- 82 gold snippets
+- 20 curated community examples
+- 102 eval cases with assertions
+
+High-depth areas right now:
+
+- `config.yml` wiring, operations, reports, and asset-first poster workflows
+- built-in defaults packs, especially overlays and file-reference tuning
+- collection providers and their edge cases, ordering rules, and dependency caveats
+- clean-art overlay repair and log-driven debugging
 
 ## What This Repo Contains
 
@@ -152,6 +172,23 @@ Best prompt grounding order for real work:
 
 If the model starts inventing large files from scratch, stop and give it one card plus one gold snippet first.
 
+## Deep Coverage Themes
+
+This repo is intentionally broad, but not flat. The strongest coverage today is around:
+
+- collection authoring depth
+  - provider-specific builder behavior
+  - ordering and ranking constraints
+  - templates, item updates, Arr flows, text-file builders, and smart-label patterns
+- overlay and poster workflows
+  - default packs and custom overlays
+  - asset-first clean-art guidance
+  - repair patterns for overlay label removal and already-overlaid posters
+- config and review workflows
+  - operations blocks
+  - report controls and missing-item reporting
+  - runtime log interpretation mapped back to the smallest real fix
+
 ## Local Maintenance
 
 Full refresh pipeline:
@@ -176,7 +213,7 @@ Expected result: `Validation passed`.
 Notes:
 
 - `mirror_kometa_docs.py` and `import_community_configs.py` need outbound GitHub access
-- `validate_repo.py` checks required skill files, mirror manifests, normalized index integrity, metadata sidecars, eval structure, and obvious secret leaks
+- `validate_repo.py` checks required skill files, mirror manifests, normalized index integrity, metadata sidecars, eval structure, obvious secret leaks, and skill length budgets
 
 ## Source Hierarchy
 
